@@ -1,0 +1,103 @@
+<%- include('_top', { title: 'Dashboard' }) %>
+
+<div class="adm-toolbar">
+  <p class="adm-muted">Welcome back, <strong><%= me.name %></strong>. Here is how your forms are doing.</p>
+  <form method="get" class="adm-range">
+    <label for="range" class="sr-only">Date range</label>
+    <select id="range" name="range" class="js-autosubmit">
+      <% RANGES.forEach(([k, l]) => { %><option value="<%= k %>"<%= k === range ? ' selected' : '' %>><%= l %></option><% }) %>
+    </select>
+  </form>
+</div>
+
+<section class="adm-kpis">
+  <a class="adm-kpi" href="/admin/leads/?range=<%= range %>">
+    <span class="adm-kpi__icon adm-kpi__icon--blue"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+    <span><small>Total Entries</small><strong><%= s.totalEntries %></strong></span>
+  </a>
+  <a class="adm-kpi" href="/admin/leads/?unread=1">
+    <span class="adm-kpi__icon adm-kpi__icon--yellow"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span>
+    <span><small>Unread Leads</small><strong><%= s.unread %></strong></span>
+  </a>
+  <div class="adm-kpi">
+    <span class="adm-kpi__icon adm-kpi__icon--teal"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span>
+    <span><small>Form Views</small><strong><%= s.totalViews.toLocaleString('en-IN') %></strong></span>
+  </div>
+  <a class="adm-kpi" href="/admin/leads/?status=enrolled&range=<%= range %>">
+    <span class="adm-kpi__icon adm-kpi__icon--green"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+    <span><small>Enrolled</small><strong><%= s.enrolled %></strong></span>
+  </a>
+  <a class="adm-kpi" href="/admin/leads/?status=spam&range=<%= range %>">
+    <span class="adm-kpi__icon adm-kpi__icon--red"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12 17 15.6z"/></svg></span>
+    <span><small>Spam Entries</small><strong><%= s.spamEntries %></strong></span>
+  </a>
+</section>
+
+<div class="adm-grid">
+  <div class="adm-col-main">
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Entries</h2><span class="adm-muted"><%= RANGES.find(([k]) => k === range)[1] %> · <%= s.today %> today</span></header>
+      <div class="adm-chart"><%- chartSvg %></div>
+
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>Form Name</th><th class="num">Entries</th><th class="num">Views</th><th class="num">Conversion</th><th>Last Entry</th><th>Trend</th></tr></thead>
+          <tbody>
+            <% if (!s.forms.length) { %><tr><td colspan="6" class="adm-empty">No entries yet. They will appear here as soon as someone fills in a form.</td></tr><% } %>
+            <% s.forms.forEach(f => { %>
+              <tr>
+                <td><a class="adm-strong" href="/admin/leads/?form=<%= encodeURIComponent(f.key) %>&range=<%= range %>"><%= f.name %></a><% if (f.unread) { %> <span class="adm-pill adm-pill--blue"><%= f.unread %> new</span><% } %></td>
+                <td class="num"><a href="/admin/leads/?form=<%= encodeURIComponent(f.key) %>&range=<%= range %>"><%= f.inRange %></a></td>
+                <td class="num"><%= f.views ? f.views.toLocaleString('en-IN') : '–' %></td>
+                <td class="num"><%= f.conversion === null ? '–' : f.conversion.toFixed(1) + '%' %></td>
+                <td class="adm-muted"><%= f.lastEntry ? ago(f.lastEntry) : '–' %></td>
+                <td><%- formSeries[f.key] %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <aside class="adm-col-side">
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Latest Leads</h2><a href="/admin/leads/">View all →</a></header>
+      <% if (!s.recent.length) { %><p class="adm-empty">No leads yet.</p><% } %>
+      <ul class="adm-recent">
+        <% s.recent.forEach(l => { %>
+          <li class="<%= l.read ? '' : 'is-unread' %>">
+            <a href="/admin/leads/<%= l.id %>/">
+              <span class="adm-avatar adm-avatar--sm"><%= (l.name || '?').slice(0, 1).toUpperCase() %></span>
+              <span class="adm-recent__body"><strong><%= l.name || '(no name)' %></strong><small><%= l.course || l.formName %></small></span>
+              <span class="adm-recent__time"><%= ago(l.createdAt) %></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Lead Status</h2><span class="adm-muted"><%= RANGES.find(([k]) => k === range)[1] %></span></header>
+      <% const totalSt = Object.values(s.statusCount).reduce((a, b) => a + b, 0) || 1; %>
+      <ul class="adm-bars">
+        <% STATUSES.forEach(st => { %>
+          <li><a href="/admin/leads/?status=<%= st.key %>&range=<%= range %>"><span><%= st.label %></span><b><%= s.statusCount[st.key] %></b></a><i style="--w:<%= (s.statusCount[st.key] / totalSt * 100).toFixed(1) %>%;--c:<%= st.color %>"></i></li>
+        <% }) %>
+      </ul>
+    </section>
+
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Top Courses</h2><span class="adm-muted">by enquiries</span></header>
+      <% if (!s.topCourses.length) { %><p class="adm-empty">No course enquiries in this period.</p><% } %>
+      <% const maxC = s.topCourses.length ? s.topCourses[0][1] : 1; %>
+      <ul class="adm-bars">
+        <% s.topCourses.forEach(([c, n]) => { %>
+          <li><a href="/admin/leads/?q=<%= encodeURIComponent(c) %>&range=<%= range %>"><span><%= c %></span><b><%= n %></b></a><i style="--w:<%= (n / maxC * 100).toFixed(1) %>%;--c:#034ea2"></i></li>
+        <% }) %>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<%- include('_bottom') %>

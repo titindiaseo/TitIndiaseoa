@@ -1,0 +1,22 @@
+<% const f = typeof form !== 'undefined' && form ? form : {}; const er = typeof errors !== 'undefined' && errors ? errors : {}; %>
+<form class="form js-ajax-form" action="/register/" method="post" data-redirect novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="field" for="<%= formId %>-user"><span>Username <i>*</i></span>
+    <input id="<%= formId %>-user" name="username" required minlength="3" maxlength="40" autocomplete="username" value="<%= f.username || '' %>">
+    <small class="field__error" data-for="username"><%= er.username || '' %></small>
+  </label>
+  <label class="field" for="<%= formId %>-email"><span>Email <i>*</i></span>
+    <input id="<%= formId %>-email" type="email" name="email" required autocomplete="email" value="<%= f.email || '' %>">
+    <small class="field__error" data-for="email"><%= er.email || '' %></small>
+  </label>
+  <label class="field" for="<%= formId %>-pw"><span>Password <i>*</i></span>
+    <input id="<%= formId %>-pw" type="password" name="password" required minlength="6" autocomplete="new-password">
+    <small class="field__error" data-for="password"><%= er.password || '' %></small>
+  </label>
+  <label class="field" for="<%= formId %>-pw2"><span>Confirm password <i>*</i></span>
+    <input id="<%= formId %>-pw2" type="password" name="confirm_password" required minlength="6" autocomplete="new-password">
+    <small class="field__error" data-for="confirm_password"><%= er.confirm_password || '' %></small>
+  </label>
+  <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Sign up</span><span class="spinner" aria-hidden="true"></span></button>
+  <div class="form__msg" role="status" aria-live="polite"></div>
+</form>

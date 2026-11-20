@@ -1,0 +1,18 @@
+<aside class="blog-side">
+  <div class="card card--pad">
+    <h3>Search</h3>
+    <form class="course-search course-search--sm" action="/blog/" method="get" role="search"><input type="search" name="s" placeholder="Search articles…" aria-label="Search articles"><button class="btn btn--primary btn--sm" type="submit">Go</button></form>
+  </div>
+  <div class="card card--pad">
+    <h3>Recent Posts</h3>
+    <ul class="side-list"><% recent.forEach(r => { %><li><a href="/<%= r.slug %>/"><%= r.title %></a></li><% }) %></ul>
+  </div>
+  <div class="card card--pad">
+    <h3>Categories</h3>
+    <ul class="side-list"><% Object.entries(categories).forEach(([k, v]) => { %><li><a href="/category/<%= k %>/"><%= v %></a></li><% }) %></ul>
+  </div>
+  <div class="card card--form">
+    <h3>Course Enquiry</h3>
+    <%- include('enquiry-form', { formId: 'side' }) %>
+  </div>
+</aside>

@@ -1,0 +1,19 @@
+<% const f = typeof form !== 'undefined' && form ? form : {}; const er = typeof errors !== 'undefined' && errors ? errors : {}; %>
+<form class="form js-ajax-form" action="/login/" method="post" data-redirect novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="next" value="<%= typeof next !== 'undefined' && next ? next : '' %>">
+  <label class="field" for="<%= formId %>-login"><span>Username or email <i>*</i></span>
+    <input id="<%= formId %>-login" name="login" required autocomplete="username" value="<%= f.login || '' %>">
+    <small class="field__error" data-for="login"><%= er.login || '' %></small>
+  </label>
+  <label class="field" for="<%= formId %>-pw"><span>Password <i>*</i></span>
+    <input id="<%= formId %>-pw" type="password" name="password" required autocomplete="current-password">
+    <small class="field__error" data-for="password"></small>
+  </label>
+  <div class="form__inline">
+    <label class="check"><input type="checkbox" name="remember"> Remember me</label>
+    <a href="/lost-password/">Lost your password?</a>
+  </div>
+  <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Sign in</span><span class="spinner" aria-hidden="true"></span></button>
+  <div class="form__msg" role="status" aria-live="polite"></div>
+</form>

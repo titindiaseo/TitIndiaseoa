@@ -1,0 +1,361 @@
+/**
+* -------------------
+* ## Login/Register PopUp
+* -------------------
+*/
+
+.edubin-login-form-popup {
+    position: fixed;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    z-index: -999;
+    -webkit-transform-origin: top center;
+    -ms-transform-origin: top center;
+    transform-origin: top center;
+    opacity: 0;
+}
+.edubin-login-form-popup.login-popup-visible {
+    opacity: 1;
+    z-index: 1055;
+    transition: opacity 0.15s linear;
+}
+.edubin-login-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -999;
+    opacity: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.edubin-login-popup-overlay.active {
+    opacity: .65;
+    z-index: 1050;
+    transition: opacity 0.15s linear;
+}
+.edubin-login-form-popup .edubin-login-form-inner {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+    max-width: 500px;
+    margin: 10% auto 10%;
+    position: relative;
+}
+.edubin-login-form-popup .edubin-login-popup-close {
+    position: absolute;
+    content: '';
+    right: 35px;
+    top: 17px;
+    z-index: 1;
+}
+.edubin-login-form-popup .edubin-login-popup-close button {
+    font-size: 14px;
+    color: var(--edubin-heading-color);
+    border: 0;
+    padding: 0;
+}
+.edubin-login-form-popup .edubin-login-popup-close button:hover {
+    color: var(--edubin-primary-color);
+}
+.edubin-login-form-popup.login-popup-visible .edubin-login-form-inner {
+    transform: none;
+}
+.edubin-login-form-popup .edubin-login-form-content {
+    padding: 70px 50px;
+    border-radius: 5px;
+    max-width: 470px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 0px solid rgba(0, 0, 0, 0.2);
+    outline: 0;
+}
+.edubin-login-form-inner input[type="password"], .edubin-login-form-inner input[type="email"], .edubin-login-form-inner input[type="text"] {
+    border: 1px solid var(--edubin-color-border);
+    height: 50px;
+    box-shadow: none;
+    padding: 0 20px;
+    outline: none;
+    border-radius: 5px;
+    color: var(--edubin-heading-color);
+    line-height: normal;
+    background: var(--edubin-color-white);
+    width: 100%;
+    font-family: var(--edubin-font-primary);
+}
+.edubin-login-form-inner input:-webkit-autofill, .edubin-login-form-inner input:-webkit-autofill:hover, .edubin-login-form-inner input:-webkit-autofill:focus, .edubin-login-form-inner input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+}
+.edubin-login-form-inner input::placeholder {
+    color: var(--edubin-color-body);
+}
+.edubin-login-form-inner .edubin-login-item {
+    margin-bottom: 30px;
+}
+.edubin-login-form-inner .remember-me-with-register {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.edubin-login-form-inner input[type="checkbox"].remember-user {
+    display: none;
+}
+.edubin-login-form-inner span.remember-me-text {
+    position: relative;
+    color: var(--edubin-heading-color);
+    font-size: 16px;
+    line-height: 24px;
+}
+.edubin-login-form-inner .lost_password {
+    position: relative;
+    color: var(--edubin-primary-color);
+    font-size: 16px;
+    line-height: 24px;
+    margin-left: 15px;
+}
+.edubin-login-form-inner .lost_password:hover {
+    color: var(--edubin-color-secondary);
+}
+.edubin-login-form-inner span.remember-me-text:before {
+    background: #fff;
+    color: var(--edubin-primary-color);
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    line-height: 17px;
+    text-align: center;
+    justify-content: center;
+    border: 1px solid var(--edubin-color-border);
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 10px;
+    margin-left: 0;
+    font-size: 0;
+    vertical-align: middle;
+    -webkit-transition: .1s;
+    -o-transition: .1s;
+    transition: .1s;
+    cursor: pointer;
+    border-radius: 2px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    -ms-border-radius: 2px;
+    -o-border-radius: 2px;
+    content: "\eb7b";
+    font-family: remixicon !important;
+    font-style: normal;
+    pointer-events: auto;
+}
+.edubin-login-form-inner input[type="checkbox"].remember-user:checked+span.remember-me-text:before {
+    font-size: 15px;
+    background: var(--edubin-primary-color);
+    color: #fff;
+    border-color: var(--edubin-primary-color);
+}
+.edubin-login-form-inner .edubin-login-register-button {
+    border-radius: 5px;
+    display: inline-block;
+    height: 50px;
+    line-height: 50px;
+    color: var(--edubin-color-white);
+    background: var(--edubin-primary-color);
+    padding: 0 30px;
+    transition: 0.4s;
+    font-family: var(--edubin-font-primary) !important;
+    border: 0 none;
+    width: 100%;
+    text-align: center;
+    position: relative;
+}
+.edubin-login-form-inner .edubin-login-register-button.button-login {
+    margin-top: 24px;
+}
+.edubin-login-form-inner input[type="submit"].edubin-submit-button {
+    display: inline-block;
+    background: var(--edubin-color-btn-bg);
+    border-color: var(--edubin-color-btn-border);
+    color: var(--edubin-color-btn-text);
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 17px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    transition: all 0.3s ease 0s;
+}
+.edubin-login-form-inner .edubin-login-register-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    width: 100%;
+}
+.edubin-login-form-inner .edubin-login-register-button:after {
+    content: "";
+    height: 100%;
+    width: 0;
+    background: var(--edubin-primary-color);
+    border-radius: 5px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+.edubin-login-form-inner .edubin-login-register-button:hover:after {
+    left: 0;
+    width: 100%;
+}
+.edubin-login-form-inner .edubin-login-form-tab-wrapper {
+    display: flex;
+    justify-content: center;
+}
+.edubin-login-form-inner .edubin-login-form-tab {
+    background: #F2F2F2;
+    display: inline-flex;
+    border-radius: 3px;
+    font-size: 15px;
+    font-family: var(--edubin-font-secondary);
+    font-weight: 600;
+    color: var(--edubin-heading-color);
+}
+.edubin-login-form-inner .edubin-login-form-tab span {
+    padding: 0 33px;
+    height: 40px;
+    line-height: 41px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.edubin-login-form-inner .edubin-login-form-tab span.active {
+    background: var(--edubin-heading-color);
+    color: var(--edubin-color-white);
+}
+.edubin-login-form-inner .edubin-login-form-tab span.login-item {
+    border-radius: 3px 0 0 3px;
+}
+.edubin-login-form-inner .edubin-login-form-tab span.register-item {
+    border-radius: 0 3px 3px 0;
+}
+.edubin-login-form-inner .edubin-register-box-text, .edubin-login-form-inner .edubin-login-box-text {
+    text-align: center;
+    margin-top: 42px;
+    margin-bottom: 42px;
+}
+.edubin-login-form-inner .edubin-register-box-text h3, .edubin-login-form-inner .edubin-login-box-text h3 {
+    font-size: 28px;
+    line-height: 40px;
+    color: var(--edubin-heading-color);
+    font-family: var(--edubin-font-secondary);
+    margin-bottom: 0;
+}
+.edubin-login-form-inner .edubin-login-text, .edubin-login-form-inner .edubin-register-text {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--edubin-heading-color);
+    margin-top: 5px;
+}
+.edubin-login-form-inner #edubin-login-form-trigger, .edubin-login-form-inner #edubin-register-form-trigger {
+    color: var(--edubin-primary-color);
+    cursor: pointer;
+}
+@media only screen and (max-width: 575px) {
+    .edubin-login-form-popup .edubin-login-form-content {
+        max-width: 100%;
+        padding: 30px;
+    }
+    .edubin-login-form-inner .edubin-register-box-text, .edubin-login-form-inner .edubin-login-box-text {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    .edubin-login-form-inner .edubin-register-box-text h3, .edubin-login-form-inner .edubin-login-box-text h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
+    .edubin-login-form-popup .edubin-login-popup-close {
+        right: 15px;
+    }
+}
+/*===============================================================
+ ##Login Join addon
+ =================================================================*/
+
+.login-join .login-join_wrapper {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    color: inherit;
+}
+.login-join .login-join_wrapper .join_link {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #08294D;
+    font-size: 13px;
+    padding: 16px 29px;
+    border-radius: 5px;
+    line-height: 1.1;
+}
+.login-join .login-join_wrapper .logout_link {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #08294D;
+    font-size: 13px;
+    padding: 16px 29px;
+    border-radius: 5px;
+    line-height: 1.1;
+}
+/*style 2*/
+
+.login-join ul {
+    list-style: none;
+    display: inline-block;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+.login-join ul li {
+    color: var(--edubin-content-color);
+    font-size: 15px;
+    display: inline-block;
+}
+.login-join li.top-seperator {
+    padding-left: 3px;
+    padding-right: 3px;
+}
+.login-join .login-register ul li a {
+    color: var(--edubin-content-color);
+    text-decoration: none;
+    font-size: 15px;
+    list-style: none;
+    display: inline-block;
+}
+.login-join a {
+    color: var(--edubin-content-color);
+    font-size: 15px;
+}
+.login-join .edubin-custom-user-profile {
+    display: inline-block;
+}
+.login-join .login-register.logout {
+    display: inline-block;
+}
+/* Logo*/
+
+.edubin-logotype-container h1 {
+    margin: 0;
+    font-size: 40px;
+}

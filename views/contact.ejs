@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Contact', tagline: 'Let us know what you want to know.' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Contact Us</span><h2>Get in touch with us</h2></div>
+    <div class="grid grid--3 offices">
+      <% site.offices.forEach(o => { %>
+        <div class="card card--pad office">
+          <h3><%= o.title %> <span class="muted">· <%= o.city %></span></h3>
+          <p><%- include('partials/icon', { name: 'pin' }) %> <%= o.address %></p>
+          <% o.phones.forEach(ph => { %><p><%- include('partials/icon', { name: 'phone' }) %> <a href="tel:<%= ph.replace(/\s/g, '') %>"><%= ph %></a></p><% }) %>
+          <p><%- include('partials/icon', { name: 'mail' }) %> <a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split split--even">
+    <div class="card card--form">
+      <h3>Send us a message</h3>
+      <form class="form js-ajax-form" action="/api/contact" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_back" value="<%= path %>">
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset class="field">
+          <legend>Full Name <i>*</i></legend>
+          <div class="form__grid">
+            <label><input name="first_name" required maxlength="60" autocomplete="given-name" placeholder="First" aria-label="First name"><small class="field__error" data-for="first_name"></small></label>
+            <label><input name="last_name" required maxlength="60" autocomplete="family-name" placeholder="Last" aria-label="Last name"><small class="field__error" data-for="last_name"></small></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Email <i>*</i></span><input type="email" name="email" required maxlength="150" autocomplete="email"><small class="field__error" data-for="email"></small></label>
+        <label class="field"><span>Mobile <i>*</i></span><input type="tel" name="mobile" required maxlength="20" autocomplete="tel"><small class="field__error" data-for="mobile"></small></label>
+        <label class="field"><span>Message</span><textarea name="message" rows="5" maxlength="3000"></textarea></label>
+        <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Submit</span><span class="spinner" aria-hidden="true"></span></button>
+        <div class="form__msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="map">
+      <iframe title="Map – <%= site.name %>" src="https://maps.google.com/maps?q=<%= encodeURIComponent(site.mapQuery) %>&t=m&z=14&output=embed&iwloc=near" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

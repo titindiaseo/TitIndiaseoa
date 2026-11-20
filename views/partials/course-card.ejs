@@ -1,0 +1,15 @@
+<article class="course-card">
+  <a href="/courses/<%= c.slug %>/" class="course-card__img">
+    <img src="<%= c.image %>" alt="<%= c.name %> course" loading="lazy" width="590" height="430">
+    <span class="course-card__badge"><%= courses.CATEGORIES[c.category].short %></span>
+  </a>
+  <div class="course-card__body">
+    <h3><a href="/courses/<%= c.slug %>/"><%= c.name %></a></h3>
+    <p><%= c.summary %></p>
+    <div class="course-card__meta">
+      <span><%- include('icon', { name: 'clock' }) %> <%= c.duration %></span>
+      <span><%- include('icon', { name: 'book' }) %> <%= c.modules.length %> Modules</span>
+    </div>
+    <a class="btn btn--outline btn--sm" href="/courses/<%= c.slug %>/">View Details</a>
+  </div>
+</article>

@@ -1,0 +1,175 @@
+<%- include('partials/header') %>
+
+<!-- Hero slider -->
+<section class="hero" aria-roledescription="carousel" aria-label="Highlights">
+  <% heroSlides.forEach((s, i) => { %>
+    <div class="hero__slide<%= i === 0 ? ' is-active' : '' %>" style="background-image:linear-gradient(90deg,rgba(7,22,48,.88),rgba(7,22,48,.35)),url('<%= s.image %>')" aria-hidden="<%= i === 0 ? 'false' : 'true' %>">
+      <div class="container hero__content">
+        <span class="eyebrow eyebrow--light">Trinkets Institute of Technology · Since <%= site.founded %></span>
+        <h1 class="hero__title"><span><%= s.pre %></span> <%= s.title %></h1>
+        <p class="hero__text">Industry oriented PG Diploma, software and design &amp; drafting courses, taught by working engineers, with placement assistance.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/contact/">Apply Now</a>
+          <a class="btn btn--ghost" href="/our-courses/">Our Courses</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+  <div class="hero__dots" role="tablist">
+    <% heroSlides.forEach((s, i) => { %><button type="button" class="<%= i === 0 ? 'is-active' : '' %>" aria-label="Slide <%= i + 1 %>" data-slide="<%= i %>"></button><% }) %>
+  </div>
+</section>
+
+<!-- Enquiry + About -->
+<section class="section">
+  <div class="container split">
+    <div class="split__main">
+      <span class="eyebrow">About Us</span>
+      <h2>Welcome to Trinkets Institute of Technology</h2>
+      <p>Trinkets Institute of Technology (TIT) is a Mumbai-based institute for engineering design training, operating since <%= site.founded %>. We are known for piping engineering and offer hands-on learning, expert faculty and industry-recognised certification.</p>
+      <p>Our courses suit both freshers and working professionals and cover piping, process design, electrical systems, HVAC, MEP, structural, instrumentation and the advanced software tools used by EPC companies – preparing students for real-world work and global job opportunities.</p>
+      <ul class="ticks">
+        <li><%- include('partials/icon', { name: 'check' }) %> ISO 9001:2015 certified institute</li>
+        <li><%- include('partials/icon', { name: 'check' }) %> Faculty from leading EPC companies</li>
+        <li><%- include('partials/icon', { name: 'check' }) %> Live projects, case studies &amp; site visits</li>
+        <li><%- include('partials/icon', { name: 'check' }) %> Dedicated placement services unit</li>
+      </ul>
+      <a class="btn btn--primary" href="/about-us/">About Us</a>
+    </div>
+    <aside class="split__side card card--form" id="enquiry">
+      <h3>Course Enquiry</h3>
+      <p class="muted">Get Information and Guidance</p>
+      <%- include('partials/enquiry-form', { formId: 'home' }) %>
+    </aside>
+  </div>
+</section>
+
+<!-- Recent placements -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Students</span>
+      <h2>Recent Placements</h2>
+    </div>
+    <div class="grid grid--3">
+      <% placements.forEach(p => { %>
+        <article class="placement">
+          <img src="<%= p.photo %>" alt="<%= p.name %>" loading="lazy" width="120" height="120">
+          <div>
+            <h3><%= p.name %></h3>
+            <p class="placement__role"><%= p.role %></p>
+            <p class="placement__co"><%= p.company %></p>
+            <div class="placement__meta"><span class="pill"><%= p.pkg %></span><span><%= p.qual %></span></div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container stats__grid">
+    <% stats.forEach(s => { %>
+      <div class="stat"><strong><span class="js-count" data-to="<%= s.value %>"><%= s.value %></span><%= s.suffix %></strong><span><%= s.label %></span></div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- Popular categories -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Categories</span>
+      <h2>Popular Categories</h2>
+    </div>
+    <div class="grid grid--3">
+      <% Object.values(courses.CATEGORIES).forEach(cat => { %>
+        <a class="cat-tile" href="<%= cat.page %>">
+          <img src="<%= cat.icon %>" alt="" width="64" height="64" loading="lazy">
+          <h3><%= cat.name %></h3>
+          <p><%= cat.blurb %></p>
+          <span class="cat-tile__count"><%= courses.inCategory(cat.id).length %> Courses →</span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Courses -->
+<% [['pg-diploma-course', 'PG Diploma Courses', featured.pg, '/our-courses/pg-diploma-courses/'], ['software-courses', 'Software Courses', featured.sw, '/our-courses/software-courses/'], ['designing-and-drafting-courses', 'Design and Drafting Courses', featured.dd, '/our-courses/design-and-drafting-courses/']].forEach(([anchor, heading, list, link], idx) => { %>
+  <section class="section<%= idx % 2 ? ' section--tint' : '' %>" id="<%= anchor %>">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div><span class="eyebrow">Courses</span><h2><%= heading %></h2></div>
+        <a class="btn btn--outline btn--sm" href="<%= link %>">View All Courses</a>
+      </div>
+      <div class="grid grid--3">
+        <% list.forEach(c => { %><%- include('partials/course-card', { c }) %><% }) %>
+      </div>
+    </div>
+  </section>
+<% }) %>
+
+<!-- Why choose -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head section-head--light">
+      <span class="eyebrow eyebrow--light">Why Us</span>
+      <h2>Why Choose Trinkets</h2>
+    </div>
+    <div class="grid grid--4">
+      <% features.forEach(f => { %>
+        <div class="feature">
+          <img src="<%= f.icon %>" alt="" width="56" height="56" loading="lazy">
+          <h3><%= f.title %></h3>
+          <p><%= f.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Institution CTA -->
+<section class="section">
+  <div class="container cta-band">
+    <div>
+      <span class="eyebrow">For You and Your Institution</span>
+      <h2>Training for students, colleges and companies</h2>
+      <p>Whether you are a fresher building a career, a college looking for industry-aligned curriculum, or a company upskilling its engineering team, we design training around your goals.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--primary" href="/corporate-training/">Explore More</a>
+      <a class="btn btn--outline" href="/services/">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- Video testimonials -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><span class="eyebrow">Testimonials</span><h2>Hear From Our Students</h2></div>
+      <a class="btn btn--outline btn--sm" href="/testimonials/">All Testimonials</a>
+    </div>
+    <div class="scroller">
+      <% videoTestimonials.slice(0, 11).forEach(v => { %><%- include('partials/video-card', { v }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Latest news -->
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><span class="eyebrow">Blog</span><h2>Latest News</h2></div>
+      <a class="btn btn--outline btn--sm" href="/blog/">View All</a>
+    </div>
+    <div class="grid grid--3">
+      <% latestPosts.forEach(p => { %><%- include('partials/post-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title }) %>
+<section class="section">
+  <div class="container prose">
+    <% if (imported && imported.html) { %>
+      <%- imported.html %>
+    <% } else { %>
+      <%- include('legal/' + slug) %>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>

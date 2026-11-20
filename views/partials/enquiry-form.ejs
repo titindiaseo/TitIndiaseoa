@@ -1,0 +1,43 @@
+<%
+  const fid = typeof formId !== 'undefined' ? formId : 'enq';
+  const pre = typeof preselect !== 'undefined' ? preselect : '';
+  const dark = typeof variant !== 'undefined' && variant === 'dark';
+%>
+<form class="form js-ajax-form<%= dark ? ' form--dark' : '' %>" action="/api/enquiry" method="post" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="_back" value="<%= path %>">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form__row">
+    <label class="field" for="<%= fid %>-name"><span>Name <i>*</i></span>
+      <input id="<%= fid %>-name" type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your full name">
+      <small class="field__error" data-for="name"></small>
+    </label>
+  </div>
+  <div class="form__row">
+    <label class="field" for="<%= fid %>-phone"><span>Phone <i>*</i></span>
+      <input id="<%= fid %>-phone" type="tel" name="phone" required maxlength="20" autocomplete="tel" placeholder="10-digit mobile number" inputmode="tel">
+      <small class="field__error" data-for="phone"></small>
+    </label>
+  </div>
+  <div class="form__row">
+    <label class="field" for="<%= fid %>-email"><span>Email <i>*</i></span>
+      <input id="<%= fid %>-email" type="email" name="email" required maxlength="150" autocomplete="email" placeholder="you@example.com">
+      <small class="field__error" data-for="email"></small>
+    </label>
+  </div>
+  <div class="form__row">
+    <label class="field" for="<%= fid %>-course"><span>Course <i>*</i></span>
+      <select id="<%= fid %>-course" name="course" required>
+        <option value="">Select a Course Category</option>
+        <% courses.ENQUIRY_OPTIONS.forEach(g => { %>
+          <optgroup label="<%= g.group %>">
+            <% g.options.forEach(o => { %><option value="<%= o %>"<%= o === pre ? ' selected' : '' %>><%= o %></option><% }) %>
+          </optgroup>
+        <% }) %>
+      </select>
+      <small class="field__error" data-for="course"></small>
+    </label>
+  </div>
+  <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Submit</span><span class="spinner" aria-hidden="true"></span></button>
+  <div class="form__msg" role="status" aria-live="polite"></div>
+</form>

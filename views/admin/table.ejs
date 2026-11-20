@@ -1,0 +1,32 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Date</th><% conf.cols.forEach(([, label]) => { %><th><%= label %></th><% }) %><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% if (!rows.length) { %><tr><td colspan="<%= conf.cols.length + 3 %>" class="muted">No records yet.</td></tr><% } %>
+      <% rows.forEach(r => { %>
+        <tr>
+          <td class="nowrap"><%= String(r.createdAt) < '2001' ? 'Old lead (WordPress)' : new Date(r.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+          <% conf.cols.forEach(([k]) => { %><td><%= r[k] || '' %></td><% }) %>
+          <td>
+            <% if (name === 'users') { %>
+              <form method="post" action="/admin/users/<%= r.id %>/role" class="inline-form">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <select name="role" class="js-autosubmit" <%= r.id === user.id ? 'disabled' : '' %>><option<%= r.role === 'student' ? ' selected' : '' %>>student</option><option<%= r.role === 'admin' ? ' selected' : '' %>>admin</option></select>
+              </form>
+            <% } else { %>
+              <form method="post" action="/admin/<%= name %>/<%= r.id %>/status" class="inline-form">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <select name="status" class="js-autosubmit"><% ['new','contacted','enrolled','closed','spam'].forEach(s => { %><option<%= (r.status || 'new') === s ? ' selected' : '' %>><%= s %></option><% }) %></select>
+              </form>
+            <% } %>
+          </td>
+          <td>
+            <form method="post" action="/admin/<%= name %>/<%= r.id %>/delete" class="inline-form js-confirm" data-confirm="Delete this record?">
+              <input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link link--danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

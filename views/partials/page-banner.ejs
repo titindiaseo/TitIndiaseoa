@@ -1,0 +1,11 @@
+<section class="page-banner">
+  <div class="container">
+    <h1><%= title %></h1>
+    <% if (typeof tagline !== 'undefined' && tagline) { %><p class="page-banner__tag"><%= tagline %></p><% } %>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <% (typeof crumbs !== 'undefined' ? crumbs : []).forEach(c => { %><span>›</span><a href="<%= c[1] %>"><%= c[0] %></a><% }) %>
+      <span>›</span><span aria-current="page"><%= title %></span>
+    </nav>
+  </div>
+</section>

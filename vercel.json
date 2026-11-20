@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "server.js": {
+      "includeFiles": "{mirror,views,content,data}/**",
+      "excludeFiles": "{public,storage,test,scripts}/**",
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(wp-content|wp-includes|wp-admin)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js|tit)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/main-sitemap.xsl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/xsl; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}

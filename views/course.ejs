@@ -1,0 +1,140 @@
+<%- include('partials/header') %>
+<%
+  const c = course;
+  const where = city && city !== 'online' ? cityName : null;
+  const faqs = [
+    [`What is the ${c.name} course about?`, c.summary + ' The syllabus covers ' + c.modules.slice(0, 5).join(', ').toLowerCase() + ' and more.'],
+    ['Who should enroll?', c.eligibility.join('; ') + '.'],
+    ['What jobs can I get after this course?', 'Typical roles include ' + c.careers.join(', ') + '.'],
+    ['How long is the course?', `${c.duration}. Weekday, weekend and online batches are available.`],
+    ['Do I get a certificate?', 'Yes. You receive a course completion certificate from Trinkets Institute of Technology, an ISO 9001:2015 certified institute.'],
+    ['Do you provide placement assistance?', 'Yes. Our Placement Services Unit helps with resume building, mock interviews and introductions to hiring partners.'],
+    where ? [`Can students from ${where} join?`, city === 'mumbai' || city === 'thane' || city === 'navi-mumbai' ? `Yes – our head office is in Mulund (W), Mumbai, easily reachable from ${where}. Online batches are also available.` : `Yes. Students from ${where} can join our live online batches or attend classroom training at our Mumbai centre.`] : null,
+  ].filter(Boolean);
+%>
+
+<section class="course-hero">
+  <div class="container course-hero__inner">
+    <div>
+      <nav class="breadcrumb breadcrumb--light" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>›</span><a href="/our-courses/">Our Courses</a><span>›</span><a href="<%= category.page %>"><%= category.name %></a><span>›</span><span aria-current="page"><%= title %></span>
+      </nav>
+      <span class="pill pill--light"><%= category.short %></span>
+      <h1><%= title %></h1>
+      <p class="course-hero__lead"><%= c.summary %></p>
+      <ul class="course-hero__meta">
+        <li><%- include('partials/icon', { name: 'clock' }) %> <span>Duration</span><strong><%= c.duration %></strong></li>
+        <li><%- include('partials/icon', { name: 'book' }) %> <span>Modules</span><strong><%= c.modules.length %></strong></li>
+        <li><%- include('partials/icon', { name: 'user' }) %> <span>Batch Size</span><strong>~10 Students</strong></li>
+        <li><%- include('partials/icon', { name: 'award' }) %> <span>Certificate</span><strong>Yes</strong></li>
+      </ul>
+      <div class="hero__actions">
+        <button type="button" class="btn btn--primary" data-open="enquiry-modal" data-course="<%= c.name %>">Enquire Now</button>
+        <a class="btn btn--ghost" href="#curriculum-form"><%- include('partials/icon', { name: 'download' }) %> Download Curriculum</a>
+      </div>
+    </div>
+    <div class="course-hero__img"><img src="<%= c.image %>" alt="<%= title %>" width="590" height="430"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container course-layout">
+    <div class="course-main">
+      <nav class="tabs tabs--sticky" aria-label="Course sections">
+        <a href="#overview">Overview</a><a href="#curriculum">Curriculum</a><a href="#eligibility">Eligibility</a><a href="#careers">Careers</a><a href="#faq">FAQ</a>
+      </nav>
+
+      <article id="overview" class="prose">
+        <% if (imported && imported.html) { %>
+          <%- imported.html %>
+        <% } else { %>
+          <h2><%= where ? `${c.name} Course in ${where}` : `About the ${c.name} Course` %></h2>
+          <p><%= c.overview %></p>
+          <% if (where) { %><p>Trinkets Institute of Technology has trained engineers since <%= site.founded %> and is one of the most trusted names for <%= c.name %> training. <%= city === 'mumbai' ? 'Classes are held at our Mulund (W) centre with small batches of around 10 students for personal attention.' : `Students from ${where} can join our live online batches or attend classroom sessions at our Mumbai centre, with the same faculty, material and placement support.` %></p><% } %>
+          <% if (c.scope) { %>
+            <h3>Field Scope and Importance</h3>
+            <ul><% c.scope.forEach(s => { %><li><%= s %></li><% }) %></ul>
+          <% } %>
+          <% if (c.workflow) { %>
+            <h3>How the Work Is Done</h3>
+            <ol class="steps"><% c.workflow.forEach(([h, t]) => { %><li><strong><%= h %></strong><span><%= t %></span></li><% }) %></ol>
+          <% } %>
+          <h3>Key Skills &amp; Features</h3>
+          <ul class="ticks">
+            <li><%- include('partials/icon', { name: 'check' }) %> Industry-relevant, project-based training</li>
+            <li><%- include('partials/icon', { name: 'check' }) %> Software covered: <%= c.software.join(', ') %></li>
+            <li><%- include('partials/icon', { name: 'check' }) %> Codes &amp; standards used by EPC companies</li>
+            <li><%- include('partials/icon', { name: 'check' }) %> Case studies and live project exercises</li>
+            <li><%- include('partials/icon', { name: 'check' }) %> Small batches of around 10 students</li>
+          </ul>
+        <% } %>
+      </article>
+
+      <section id="curriculum" class="block">
+        <h2>Course Curriculum</h2>
+        <div class="accordion">
+          <% c.modules.forEach((m, i) => { %>
+            <details<%= i === 0 ? ' open' : '' %>><summary><span class="accordion__num"><%= String(i + 1).padStart(2, '0') %></span> <%= m %></summary><p>Module <%= i + 1 %> of <%= c.modules.length %> – theory sessions followed by practical exercises on <%= m.toLowerCase() %>.</p></details>
+          <% }) %>
+        </div>
+      </section>
+
+      <section id="eligibility" class="block">
+        <h2>Eligibility</h2>
+        <ul class="ticks"><% c.eligibility.forEach(e => { %><li><%- include('partials/icon', { name: 'check' }) %> <%= e %></li><% }) %></ul>
+      </section>
+
+      <section id="careers" class="block">
+        <h2>Career Opportunities</h2>
+        <div class="chips"><% c.careers.forEach(r => { %><span class="chip"><%= r %></span><% }) %></div>
+        <p>Graduates work in oil &amp; gas, chemicals, fertilisers, pharmaceuticals, power and infrastructure – with EPC companies and consultants in India and abroad.</p>
+      </section>
+
+      <section id="faq" class="block">
+        <h2>Frequently Asked Questions</h2>
+        <div class="accordion">
+          <% faqs.forEach(([q, a]) => { %><details><summary><%= q %></summary><p><%= a %></p></details><% }) %>
+        </div>
+      </section>
+
+      <% if (cityPages.length > 1) { %>
+        <section class="block">
+          <h2><%= c.name %> Course in Other Cities</h2>
+          <div class="chips"><% cityPages.forEach(p => { if (p.slug === slug) return; %><a class="chip chip--link" href="/courses/<%= p.slug %>/"><%= p.name %></a><% }) %></div>
+        </section>
+      <% } %>
+    </div>
+
+    <aside class="course-side">
+      <div class="card card--form" id="curriculum-form">
+        <h3><%- include('partials/icon', { name: 'download' }) %> Download Curriculum</h3>
+        <form class="form js-ajax-form" action="/api/curriculum" method="post" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_back" value="<%= path %>">
+          <input type="hidden" name="course_slug" value="<%= slug %>">
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <label class="field"><span>Full Name <i>*</i></span><input name="full_name" required maxlength="100" autocomplete="name"><small class="field__error" data-for="full_name"></small></label>
+          <label class="field"><span>Email <i>*</i></span><input type="email" name="email" required autocomplete="email"><small class="field__error" data-for="email"></small></label>
+          <label class="field"><span>Mobile <i>*</i></span><input type="tel" name="mobile" required autocomplete="tel"><small class="field__error" data-for="mobile"></small></label>
+          <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Download</span><span class="spinner" aria-hidden="true"></span></button>
+          <div class="form__msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="card card--pad side-contact">
+        <h3>Have Questions?</h3>
+        <p><a href="tel:<%= site.phoneRaw %>"><%- include('partials/icon', { name: 'phone' }) %> <%= site.phone %></a></p>
+        <p><a href="mailto:<%= site.email %>"><%- include('partials/icon', { name: 'mail' }) %> <%= site.email %></a></p>
+        <a class="btn btn--outline btn--block" href="<%= site.social.whatsapp %>" target="_blank" rel="noopener"><%- include('partials/icon', { name: 'whatsapp' }) %> Chat on WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head section-head--row"><div><span class="eyebrow">More <%= category.short %></span><h2>Related Courses</h2></div><a class="btn btn--outline btn--sm" href="<%= category.page %>">View All</a></div>
+    <div class="grid grid--3"><% related.forEach(rc => { %><%- include('partials/course-card', { c: rc }) %><% }) %></div>
+  </div>
+</section>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

@@ -1,0 +1,100 @@
+<%- include('_top', { title: 'Lead details' }) %>
+<% const st = statusInfo(l.status); const wa = waLink(l.phone); %>
+
+<div class="adm-toolbar">
+  <a href="/admin/leads/" class="adm-back">← All leads</a>
+  <span class="adm-ml-auto adm-pager adm-pager--inline">
+    <% if (prev) { %><a href="/admin/leads/<%= prev.id %>/">‹ Older</a><% } %>
+    <% if (next) { %><a href="/admin/leads/<%= next.id %>/">Newer ›</a><% } %>
+  </span>
+</div>
+
+<div class="adm-grid">
+  <div class="adm-col-main">
+    <section class="adm-card adm-lead">
+      <header class="adm-lead__head">
+        <span class="adm-avatar adm-avatar--lg"><%= (l.name || '?').slice(0, 1).toUpperCase() %></span>
+        <div>
+          <h2><%= l.name || '(no name)' %></h2>
+          <p class="adm-muted"><%= l.formName %> · <%= fmtDate(l.createdAt) %></p>
+        </div>
+        <span class="adm-status adm-ml-auto" style="--c:<%= st.color %>"><%= st.label %></span>
+      </header>
+
+      <div class="adm-actions">
+        <% if (l.phone) { %><a class="adm-btn adm-btn--primary" href="tel:<%= l.phone.replace(/[^\d+]/g, '') %>">📞 Call</a><% } %>
+        <% if (wa) { %><a class="adm-btn adm-btn--wa" href="<%= wa %>?text=<%= encodeURIComponent(`Hi ${l.name || ''}, thank you for your enquiry${l.course ? ' about ' + l.course : ''} at Trinkets Institute of Technology.`) %>" target="_blank" rel="noopener">WhatsApp</a><% } %>
+        <% if (l.email) { %><a class="adm-btn adm-btn--ghost" href="mailto:<%= l.email %>?subject=<%= encodeURIComponent((l.course || 'Your enquiry') + ' – Trinkets Institute of Technology') %>">✉ Email</a><% } %>
+        <button type="button" class="adm-btn adm-btn--ghost js-copy" data-copy="<%= [l.name, l.phone, l.email, l.course].filter(Boolean).join(' | ') %>">Copy details</button>
+      </div>
+
+      <dl class="adm-fields">
+        <div><dt>Name</dt><dd><%= l.name || '–' %></dd></div>
+        <div><dt>Phone</dt><dd><%= l.phone || '–' %></dd></div>
+        <div><dt>Email</dt><dd><%= l.email || '–' %></dd></div>
+        <div><dt>Course</dt><dd><%= l.course || '–' %></dd></div>
+        <% if (l.company) { %><div><dt>Company</dt><dd><%= l.company %></dd></div><% } %>
+        <% if (l.teamSize) { %><div><dt>Team size</dt><dd><%= l.teamSize %></dd></div><% } %>
+        <% if (l.message) { %><div class="adm-fields__wide"><dt>Message</dt><dd class="adm-pre"><%= l.message %></dd></div><% } %>
+        <% if (l.extra) { Object.entries(l.extra).forEach(([k, v]) => { if (!v) return; %><div><dt><%= k %></dt><dd><%= v %></dd></div><% }) } %>
+        <div class="adm-fields__wide"><dt>Submitted on</dt><dd><% if (l.page) { %><a href="<%= l.page %>" target="_blank" rel="noopener"><%= l.pageTitle || l.page %></a><% } else { %>–<% } %></dd></div>
+      </dl>
+    </section>
+
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Notes</h2><span class="adm-muted">visible to admins only</span></header>
+      <form method="post" class="adm-note-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <textarea name="note" rows="3" maxlength="2000" placeholder="e.g. Called – wants weekend batch, will visit on Saturday" required></textarea>
+        <button class="adm-btn adm-btn--primary">Add note</button>
+      </form>
+      <% if (!l.notes.length) { %><p class="adm-empty">No notes yet.</p><% } %>
+      <ul class="adm-notes">
+        <% l.notes.slice().reverse().forEach(n => { %>
+          <li><p class="adm-pre"><%= n.text %></p><small><strong><%= n.by %></strong> · <%= fmtDate(n.at) %></small></li>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+
+  <aside class="adm-col-side">
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Manage</h2></header>
+      <form method="post" class="adm-stack">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="adm-label">Status
+          <select name="status" class="js-autosubmit">
+            <% STATUSES.forEach(s => { %><option value="<%= s.key %>"<%= s.key === l.status ? ' selected' : '' %>><%= s.label %></option><% }) %>
+          </select>
+        </label>
+      </form>
+      <div class="adm-stack">
+        <form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="starred" value="<%= l.starred ? '0' : '1' %>"><button class="adm-btn adm-btn--ghost adm-btn--block"><%= l.starred ? '★ Remove star' : '☆ Star this lead' %></button></form>
+        <form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="read" value="0"><button class="adm-btn adm-btn--ghost adm-btn--block">Mark as unread</button></form>
+        <% if (l.status !== 'spam') { %><form method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="status" value="spam"><button class="adm-btn adm-btn--ghost adm-btn--block">Mark as spam</button></form><% } %>
+        <% if (isSuper) { %>
+          <form method="post" action="/admin/leads/<%= l.id %>/delete" class="js-confirm" data-confirm="Delete this lead permanently? This cannot be undone."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="adm-btn adm-btn--danger adm-btn--block">Delete lead</button></form>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Activity</h2></header>
+      <ul class="adm-timeline">
+        <% l.history.slice().reverse().forEach(h => { %><li><strong><%= h.action %></strong><small><%= h.by %> · <%= fmtDate(h.at) %></small></li><% }) %>
+        <li><strong>Lead received</strong><small><%= l.formName %> · <%= fmtDate(l.createdAt) %></small></li>
+      </ul>
+    </section>
+
+    <section class="adm-card">
+      <header class="adm-card__head"><h2>Technical details</h2></header>
+      <dl class="adm-meta">
+        <dt>Lead ID</dt><dd><code><%= l.id %></code></dd>
+        <% if (l.ip) { %><dt>IP address</dt><dd><%= l.ip %></dd><% } %>
+        <% if (l.userAgent) { %><dt>Browser</dt><dd class="adm-small"><%= l.userAgent %></dd><% } %>
+      </dl>
+    </section>
+  </aside>
+</div>
+
+<%- include('_bottom') %>

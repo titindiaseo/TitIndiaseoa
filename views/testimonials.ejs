@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Testimonials', tagline: 'Student Success Stories' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Video Testimonials</span><h2>Hear It From Our Students</h2></div>
+    <div class="grid grid--4">
+      <% videoTestimonials.forEach(v => { %><%- include('partials/video-card', { v }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Reviews</span><h2>Student Success Stories</h2></div>
+    <div class="masonry">
+      <% testimonials.forEach(t => { %>
+        <blockquote class="quote">
+          <p><%= t.text %></p>
+          <footer><span class="avatar"><%= t.name.split(' ').map(w => w[0]).slice(0, 2).join('') %></span><div><strong><%= t.name %></strong><span><%= t.course %></span></div></footer>
+        </blockquote>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

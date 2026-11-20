@@ -1,0 +1,3500 @@
+/*===== Common CSS ======= */
+
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+article, aside, details, figcaption, figure, footer, header, nav, section, summary {
+    display: block;
+}
+audio, canvas, video {
+    display: inline-block;
+}
+audio:not([controls]) {
+    display: none;
+    height: 0;
+}
+[hidden] {
+    display: none;
+}
+.hidden {
+  display: none;
+}
+a {
+    color: var(--edubin-link-color);
+    text-decoration: none;
+    outline: none;
+    transition: 0.3s;
+}
+a:hover, a:focus, a:active {
+    text-decoration: none;
+    outline: none;
+    color: var(--edubin-primary-color);
+}
+a:focus {
+    outline: none;
+}
+address {
+    margin: 0 0 24px;
+}
+abbr[title] {
+    border-bottom: 1px dotted;
+}
+b, strong {
+    font-weight: 600;
+    color: var(--edubin-heading-color);
+}
+mark {
+    background: var(--edubin-primary-color);
+    color: #ffffff;
+}
+code, kbd, pre, samp {
+    font-size: var(--edubin-font-size-b3);
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+}
+code {
+    color: var(--edubin-heading-color);
+}
+kbd {
+    background: var(--edubin-heading-color);
+    color: var(--edubin-color-white);
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.2rem;
+}
+ins {
+    color: var(--edubin-heading-color);
+}
+pre, pre.wp-block-code {
+    font-size: 15px !important;
+    margin: 40px 0 !important;
+    overflow: auto;
+    padding: 20px !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    color: var(--edubin-color-body) !important;
+    background: var(--edubin-color-light);
+    border-radius: 4px;
+    border: 1px solid var(--edubin-color-border);
+}
+small {
+    font-size: smaller;
+}
+sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+sup {
+    top: -0.5em;
+}
+sub {
+    bottom: -0.25em;
+}
+dl {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+dd {
+    margin: 0 15px 15px;
+}
+dt {
+    font-weight: bold;
+    color: var(--edubin-heading-color);
+}
+menu, ol, ul {
+    margin: 16px 0;
+    padding: 0 0 0 40px;
+}
+nav ul, nav ol {
+    list-style: none;
+    list-style-image: none;
+}
+li>ul, li>ol {
+    margin: 0;
+}
+ol ul {
+    margin-bottom: 0;
+}
+embed, iframe, object {
+    max-width: 100%;
+}
+img {
+    -ms-interpolation-mode: bicubic;
+    border: 0;
+    vertical-align: middle;
+    max-width: 100%;
+    height: auto;
+}
+svg:not(:root) {
+    overflow: hidden;
+}
+figure {
+    margin: 0 0 10px;
+}
+form {
+    margin: 0;
+}
+fieldset {
+    border: 1px solid var(--edubin-color-border);
+    margin: 0 2px;
+    min-width: inherit;
+    padding: 0.35em 0.625em 0.75em;
+}
+legend {
+    border: 0;
+    padding: 0;
+    white-space: normal;
+}
+button, input, select, textarea {
+    font-size: 100%;
+    margin: 0;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+button, input {
+    line-height: normal;
+}
+button, html input[type="button"], input[type="reset"], input[type="submit"] {
+    -webkit-appearance: button;
+    -moz-appearance: button;
+    appearance: button;
+    cursor: pointer;
+}
+button[disabled], input[disabled] {
+    cursor: default;
+}
+input[type="checkbox"], input[type="radio"] {
+    padding: 0;
+}
+input[type="search"] {
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    appearance: textfield;
+    padding-right: 2px;
+    width: 270px;
+}
+input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+button::-moz-focus-inner, input::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+}
+textarea {
+    overflow: auto;
+    vertical-align: top;
+}
+caption, th, td {
+    font-weight: normal;
+}
+table thead th {
+    font-weight: 600;
+}
+td, .wp-block-calendar tfoot td {
+    border: 1px solid var(--edubin-color-border);
+    padding: 7px 10px;
+}
+del {
+    color: #333;
+}
+hr {
+    background-size: 4px 4px;
+    border: 0;
+    height: 1px;
+    margin: 0 0 24px;
+    opacity: 0.6;
+}
+table a, table a:link, table a:visited {
+    text-decoration: underline;
+}
+dt {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+dd {
+    margin: 0 15px 15px;
+}
+caption {
+    caption-side: top;
+}
+dfn, cite, em {
+    font-style: italic;
+}
+/* BlockQuote  */
+
+blockquote, q {
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+    quotes: none;
+}
+blockquote:before, blockquote:after, q:before, q:after {
+    content: "";
+    content: none;
+}
+.wp-block-quote.is-large, .wp-block-quote.is-style-large, .wp-block-quote.is-style-plain, blockquote {
+    background: #fdf8f4;
+    padding: 50px 80px 35px 35px !important;
+    font-style: normal;
+    margin: 65px 0 30px;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    border-left: 5px solid var(--edubin-primary-color);
+    border-radius: 5px;
+}
+.wp-block-column blockquote.wp-block-quote {
+    padding: 10px 15px !important;
+}
+.wp-block-column blockquote.wp-block-quote:after {
+    display: none;
+}
+/* BlockQuote  */
+
+blockquote, q {
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+    hyphens: none;
+    quotes: none;
+}
+blockquote:before, blockquote:after, q:before, q:after {
+    content: "";
+    content: none;
+}
+.wp-block-quote.is-large, .wp-block-quote.is-style-large, .wp-block-quote.is-style-plain, blockquote {
+    background: #f3f3f8;
+    border: 0 !important;
+    padding: 35px 40px 35px 105px !important;
+    font-style: normal;
+    margin: 30px 0 30px;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+}
+.wp-block-column blockquote.wp-block-quote {
+    padding: 10px 15px !important;
+}
+.wp-block-column blockquote.wp-block-quote:after {
+    display: none;
+}
+blockquote:after {
+    position: absolute;
+    content: "\f13c";
+    font-family: 'flaticon_edubin';
+    font-size: 35px;
+    color: var(--edubin-primary-color);
+    top: 30px;
+    left: 40px;
+}
+.wp-block-column blockquote:after {
+    right: -5px;
+}
+blockquote, .wp-block-pullquote.is-style-solid-color blockquote p, .wp-block-quote.is-large:not(.is-style-plain) p, .wp-block-quote.is-style-large:not(.is-style-plain) p, blockquote p {
+    color: var(--edubin-color-body);
+    font-size: 17px;
+}
+.wp-block-pullquote.is-style-solid-color blockquote p, .wp-block-quote.is-large:not(.is-style-plain) p, .wp-block-quote.is-style-large:not(.is-style-plain) p, blockquote p {
+    margin-bottom: 0;
+}
+blockquote cite, blockquote p cite, blockquote p code, .wp-block-quote.is-large:not(.is-style-plain) cite, .wp-block-quote.is-large:not(.is-style-plain) footer, .wp-block-quote.is-style-large:not(.is-style-plain) cite, .wp-block-quote.is-style-large:not(.is-style-plain) footer, .wp-block-quote cite, blockquote cite {
+    display: flex;
+    margin-top: 8px;
+    font-family: var(--edubin-font-secondary);
+    font-weight: var(--edubin-p-medium);
+    font-size: var(--edubin-h5);
+    line-height: var(--edubin-h5-lineHeight);
+}
+blockquote cite a {
+    color: var(--edubin-heading-color);
+}
+blockquote.wp-block-quote.has-text-align-right cite {
+    justify-content: flex-end;
+}
+blockquote strong, blockquote b {
+    font-weight: 700;
+}
+@media only screen and (max-width: 991px) {
+    .wp-block-quote.is-large, .wp-block-quote.is-style-large, .wp-block-quote.is-style-plain, blockquote {
+        padding: 35px 30px 35px 100px !important;
+        margin: 40px 0 30px;
+    }
+    blockquote:after {
+        font-size: 30px;
+        left: 30px;
+    }
+}
+/* Placeholder */
+
+::-webkit-input-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+:-moz-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+::-moz-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+    opacity: 1;
+}
+:-ms-input-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+/* Placeholder */
+
+::-webkit-input-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+:-moz-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+::-moz-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+    opacity: 1;
+}
+:-ms-input-placeholder {
+    color: var(--edubin-color-placeholder);
+    font-family: var(--edubin-font-primary);
+    font-weight: 400;
+}
+/**
+* Typography
+*/
+
+* {
+    box-sizing: border-box;
+}
+html {
+    margin: 0;
+    padding: 0;
+}
+body {
+    overflow-x: hidden;
+    font-size: var(--edubin-font-size-b1);
+    line-height: var(--edubin-line-height-b1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--edubin-font-primary);
+    color: var(--edubin-color-body);
+    background-color: var(--edubin-background-color);
+    margin: 0;
+    padding: 0;
+}
+body.modal-open {
+    padding: 0 !important;
+}
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, address, pre, menu, ol, ul, table, hr {
+    margin: 0;
+    margin-bottom: 20px;
+}
+.display-one {
+    font-size: 112px;
+}
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    word-break: break-word;
+    font-family: var(--edubin-font-secondary);
+    color: var(--edubin-heading-color);
+}
+h1, .h1 {
+    font-size: var(--edubin-h1);
+    line-height: var(--edubin-h1-lineHeight);
+}
+h2, .h2 {
+    font-size: var(--edubin-h2);
+    line-height: var(--edubin-h2-lineHeight);
+}
+h3, .h3 {
+    font-size: var(--edubin-h3);
+    line-height: var(--edubin-h3-lineHeight);
+}
+h4, .h4 {
+    font-size: var(--edubin-h4);
+    line-height: var(--edubin-h4-lineHeight);
+}
+h5, .h5 {
+    font-size: var(--edubin-h5);
+    line-height: var(--edubin-h5-lineHeight);
+}
+h6, .h6 {
+    font-size: var(--edubin-h6);
+    line-height: var(--edubin-h6-lineHeight);
+}
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, .h1 a, .h2 a, .h3 a, .h4 a, .h5 a, .h6 a {
+    color: inherit;
+    transition: 0.5s;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    h1, .h1 {
+        font-size: 38px;
+    }
+    h2, .h2 {
+        font-size: 32px;
+    }
+    h3, .h3 {
+        font-size: 28px;
+    }
+}
+@media only screen and (max-width: 767px) {
+    h1, .h1 {
+        font-size: 34px;
+    }
+    h2, .h2 {
+        font-size: 28px;
+    }
+    h3, .h3 {
+        font-size: 24px;
+    }
+    h4, .h4 {
+        font-size: 20px;
+    }
+}
+h1, .h1, h2, .h2, h3, .h3 {
+    font-weight: var(--edubin-p-bold);
+}
+h4, .h4 {
+    font-weight: var(--edubin-p-semi-bold);
+}
+h5, .h5 {
+    font-weight: var(--edubin-p-semi-bold);
+}
+h6, .h6 {
+    font-weight: var(--edubin-p-semi-bold);
+}
+p {
+    margin: 0 0 1.5em;
+}
+@media only screen and (max-width: 767px) {
+    p {
+        margin: 0 0 20px;
+    }
+}
+p.has-large-font-size {
+    line-height: 1.2;
+    font-size: 36px;
+}
+p.has-medium-font-size {
+    font-size: 24px;
+    line-height: 36px;
+}
+p.has-small-font-size {
+    font-size: 13px;
+}
+p.has-very-light-gray-color {
+    color: var(--edubin-color-white);
+}
+p.has-background {
+    padding: 20px 30px;
+}
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0 0 40px;
+    width: 100%;
+}
+table a, table a:link, table a:visited {
+    text-decoration: none;
+}
+cite, .wp-block-pullquote cite, .wp-block-pullquote.is-style-solid-color blockquote cite, .wp-block-quote cite {
+    color: var(--edubin-heading-color);
+}
+var {
+    font-family: "Courier 10 Pitch", Courier, monospace;
+}
+.text-center {
+    text-align: center !important;
+}
+.text-start {
+    text-align: left !important
+}
+.text-end {
+    text-align: right !important
+}
+.edubin-flex-left {
+    justify-content: left !important
+}
+.edubin-flex-right {
+    justify-content: center !important
+}
+.edubin-flex-right {
+    justify-content: right !important
+}
+/*===== Footer =====*/
+
+.site-footer .widget ul li a {
+    font-size: 15px;
+}
+body .edubin-footer .elementor-widget-container .site-footer ul.menu li a:hover {
+    color: var(--edubin-primary-color);
+}
+.site-footer .widget ul.menu li {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+.site-footer .widget ul li {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+body .site-footer .two-column-menu.widget ul.menu li {
+    padding: 4px 0 4px 14px;
+    list-style: none;
+    color: #edf0f2;
+    display: inline-block;
+    vertical-align: top;
+    width: 48%;
+    position: relative;
+    transition: all 0.5s ease;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+body .site-footer.hide-menu-icon .two-column-menu.widget ul.menu li {
+    padding: 4px 0 4px 0;
+}
+/*---------------------------
+    List Style 
+---------------------------*/
+
+ul, ol {
+    padding-left: 18px;
+}
+ul {
+    list-style: disc;
+    margin-bottom: 30px;
+    padding-left: 20px;
+}
+@media only screen and (max-width: 767px) {
+    ul.liststyle.bullet li {
+        padding-left: 19px;
+    }
+}
+ul li {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+ul li a {
+    text-decoration: none;
+}
+ul li a:hover {
+    color: var(--edubin-primary-color);
+}
+ul ul {
+    margin-bottom: 0;
+}
+ol {
+    margin-bottom: 30px;
+}
+ol li {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+ol li a {
+    color: var(--heading-color);
+    text-decoration: none;
+}
+ol li a:hover {
+    color: var(--edubin-primary-color);
+}
+ol ul {
+    padding-left: 30px;
+}
+hr {
+    display: block;
+    height: 0;
+    margin: 15px 0;
+    border-top: 1px solid var(--edubin-color-border);
+    background: transparent;
+}
+.edubin-shop-single-product .inner .edubin-single-product-thumb-wrapper .product-hover-info ul, .blog-meta, .blog-main-content .gallery, .column-gallery, .widget ul, .cart-summary .cart-summary-inner, .footer-style-default .information-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+ul li a, ol li a, #scrollUp, .form-group input, .form-group textarea, .mainmenu-nav .mainmenu li.has-droupdown .submenu li a {
+    transition: var(--edubin-transition);
+}
+.bgImagePosition, .bg-image {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+a, button, img, input {
+    -webkit-transition: all 0.3s ease 0s;
+    -o-transition: all 0.3s ease 0s;
+    transition: all 0.3s ease 0s;
+}
+article, aside, figcaption, figure, footer, header, nav, section {
+    display: block;
+}
+
+
+.has-text-align-left {
+    text-align: left;
+}
+.has-text-align-center {
+    text-align: center;
+}
+.has-text-align-right {
+    text-align: right;
+}
+.wp-caption {
+    margin-bottom: 1.5em;
+    max-width: 100%;
+}
+.wp-caption-text {
+    text-align: center;
+    margin: 0.8075em 0 0;
+}
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute !important;
+    width: 1px;
+    word-wrap: normal !important;
+}
+.gallery-caption {
+    display: block;
+}
+.bypostauthor {
+    display: block;
+}
+.alignleft {
+    display: inline;
+    float: left;
+    margin-right: 1.5em !important;
+}
+.alignright {
+    display: inline;
+    float: right;
+    margin-left: 1.5em !important;
+}
+.aligncenter {
+    clear: both;
+    display: block;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center;
+}
+button, input[type="button"], input[type="reset"], input[type="submit"] {
+    background: #e6e6e6;
+    color: rgba(0, 0, 0, 0.8);
+}
+button, input[type="button"], input[type="reset"], select, textarea, input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"], input[type="number"], input[type="tel"], input[type="range"], input[type="date"], input[type="month"], input[type="week"], input[type="time"], input[type="datetime"], input[type="datetime-local"], input[type="color"], textarea {
+    border: 1px solid var(--edubin-color-border);
+    border-radius: 0;
+    padding: 13px 12px;
+    background-color: transparent;
+}
+input[type="submit"] {
+    border: none;
+}
+button:focus, input[type="button"]:focus, input[type="reset"]:focus, input[type="submit"]:focus, select:focus, textarea:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="url"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="number"]:focus, input[type="tel"]:focus, input[type="range"]:focus, input[type="date"]:focus, input[type="month"]:focus, input[type="week"]:focus, input[type="time"]:focus, input[type="datetime"]:focus, input[type="datetime-local"]:focus, input[type="color"]:focus, textarea:focus, .widget_product_search .woocommerce-product-search input[type=search]:focus, .widget_search .search-form input[type=search]:focus {
+    outline: 0;
+}
+textarea {
+    width: 100%;
+}
+table {
+    background-color: transparent;
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+caption {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    color: #777;
+}
+th {
+    text-align: left;
+}
+.required {
+    color: inherit !important;
+}
+.content-area {
+    width: 100%;
+}
+.edubin-display-flex {
+    display: -webkit-flex;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.wp-block-button__link {
+    margin-bottom: 15px;
+}
+.entry-header {
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+}
+.edubin-navbar {
+    position: relative;
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -ms-flex-align: center;
+    -webkit-box-align: center;
+    align-items: center;
+    -ms-flex-pack: justify;
+    -webkit-box-pack: justify;
+    justify-content: space-between;
+    padding: .5rem 1rem;
+}
+.container, .edubin-container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto
+}
+.container-fluid, .edubin-container-fluid {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto
+}
+.edubin-order-1 {
+    -ms-flex-order: 1;
+    -webkit-box-ordinal-group: 2;
+    order: 1
+}
+.edubin-order-2 {
+    -ms-flex-order: 2;
+    -webkit-box-ordinal-group: 3;
+    order: 2
+}
+.edubin-d-flex {
+    display: -webkit-box!important;
+    display: -webkit-flex!important;
+    display: -ms-flexbox!important;
+    display: flex!important
+}
+.edubin-justify-content-center {
+    -ms-flex-pack: center!important;
+    -webkit-box-pack: center!important;
+    justify-content: center!important
+}
+.edubin-justify-content-end {
+    -ms-flex-pack: flex-end!important;
+    -webkit-box-pack: flex-end!important;
+    justify-content: flex-end!important
+}
+.edubin-col-xl-1, .edubin-col-xl-2, .edubin-col-xl-3, .edubin-col-xl-4, .edubin-col-xl-5, .edubin-col-xl-6, .edubin-col-xl-7, .edubin-col-xl-8, .edubin-col-xl-9, .edubin-col-xl-10, .edubin-col-xl-11, .edubin-col-xl-12, .edubin-col-lg-1, .edubin-col-lg-2, .edubin-col-lg-3, .edubin-col-lg-4, .edubin-col-lg-5, .edubin-col-lg-el-5, .edubin-col-lg-6, .edubin-col-lg-7, .edubin-col-lg-8, .edubin-col-lg-9, .edubin-col-lg-10, .edubin-col-lg-11, .edubin-col-lg-12, .edubin-col-md-1, .edubin-col-md-2, .edubin-col-md-3, .edubin-col-md-4, .edubin-col-md-5, .edubin-col-md-6, .edubin-col-md-7, .edubin-col-md-8, .edubin-col-md-9, .edubin-col-md-10, .edubin-col-md-11, .edubin-col-md-12, .edubin-col-sm-1, .edubin-col-sm-2, .edubin-col-sm-3, .edubin-col-sm-4, .edubin-col-sm-5, .edubin-col-sm-6, .edubin-col-sm-7, .edubin-col-sm-8, .edubin-col-sm-9, .edubin-col-sm-10, .edubin-col-sm-11, .edubin-col-sm-12, .edubin-col-1, .edubin-col-2, .edubin-col-3, .edubin-col-4, .edubin-col-5, .edubin-col-6, .edubin-col-7, .edubin-col-8, .edubin-col-9, .edubin-col-10, .edubin-col-11, .edubin-col-12 {
+    position: relative;
+    width: 100%;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px
+}
+.edubin-col-1 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 8.33333333%
+}
+.edubin-col-2 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 16.66666667%
+}
+.edubin-col-3 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 25%
+}
+.edubin-col-4 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 33.33333333%
+}
+.edubin-col-5 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 41.66666667%
+}
+.edubin-col-6 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 50%
+}
+.edubin-col-7 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 58.33333333%
+}
+.edubin-col-8 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 66.66666667%
+}
+.edubin-col-9 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 75%
+}
+.edubin-col-10 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 83.33333333%
+}
+.edubin-col-11 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 91.66666667%
+}
+.edubin-col-12 {
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 auto;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
+    width: 100%
+}
+.row, .edubin-row {
+    display: -ms-flexbox;
+    display: -webkit-box;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+    margin-bottom: -30px
+}
+.edubin-row>* {
+    margin-bottom: 30px!important
+}
+.edubin-main-content-inner.edubin-row {
+    margin-bottom: 0px!important
+}
+.edubin-main-content-inner.edubin-row>* {
+    margin-bottom: 0px!important
+}
+.edubin-d-none {
+    display: none !important;
+}
+@media (min-width: 1200px) {
+    .edubin-d-xl-block {
+        display: block !important;
+    }
+}
+.edubin-align-items-center {
+    -ms-flex-align: center;
+    -webkit-box-align: center;
+    align-items: center;
+}
+.edubin-text-center {
+    text-align: center;
+}
+h1.entry-title, h2.entry-title {
+    margin: 0 0 20px;
+}
+.tpc-sidebar-widget .widget-area-wrapper {
+    padding: 35px 0;
+}
+.tpc-sidebar-widget .widget-area-wrapper:first-child {
+    padding-top: 0;
+}
+.widget-area section.widget {
+    padding: 0 0 30px 0;
+}
+.widget-area .widget_block h2, .widget-area h2.widget-title {
+    font-weight: var(--edubin-p-semi-bold);
+    font-size: var(--edubin-h4);
+    line-height: var(--edubin-h4-lineHeight);
+    margin-bottom: 35px;
+}
+.edubin-main-content-inner .widget-area ol.wp-block-latest-comments {
+    padding-left: 0;
+}
+.edubin-main-content-inner .wp-block-search .wp-block-search__label {
+    display: none;
+}
+.edubin-main-content-inner .wp-block-search__button-outside.wp-block-search__text-button.wp-block-search, .edubin-main-content-inner .wp-block-search .wp-block-search__input {
+    margin-bottom: 0;
+    border-radius: 100px;
+}
+h1.entry-title a, h2.entry-title a, .edubin-main-content-inner .widget-area h2 a {
+    text-decoration: none;
+}
+.entry-meta {
+    margin-bottom: 20px;
+}
+.table-bordered {
+    border: 1px solid var(--edubin-color-border);
+}
+.table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+.table>caption+thead>tr:first-child>td, .table>caption+thead>tr:first-child>th, .table>colgroup+thead>tr:first-child>td, .table>colgroup+thead>tr:first-child>th, .table>thead:first-child>tr:first-child>td, .table>thead:first-child>tr:first-child>th {
+    border-top: 0;
+}
+.table-bordered>thead>tr>td, .table-bordered>thead>tr>th {
+    border-bottom-width: 2px;
+}
+.table-bordered>tbody>tr>td, .table-bordered>tbody>tr>th, .table-bordered>tfoot>tr>td, .table-bordered>tfoot>tr>th, .table-bordered>thead>tr>td, .table-bordered>thead>tr>th {
+    border: 1px solid var(--edubin-color-border);
+}
+.table>thead>tr>th {
+    vertical-align: bottom;
+    border-bottom: 1px solid var(--edubin-color-border);
+}
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+    padding: 12px;
+    line-height: 1.42857143;
+    vertical-align: top;
+    border-top: 1px solid var(--edubin-color-border);
+    text-align: center;
+}
+.table-striped>tbody>tr:nth-of-type(odd) {
+    background-color: #f9f9f9;
+}
+.edit-link {
+    display: block;
+    margin-top: 15px;
+}
+.edubin-single-post .entry-header h1 {
+    margin-top: 0;
+}
+.edubin-comments-area .comment-respond, .edubin-related-posts-wrapper {
+    margin-top: 70px;
+}
+.edubin-comments-area {
+    margin-top: 50px;
+}
+.edubin-related-posts-wrapper h3 {
+    font-size: 22px;
+    border-bottom: 1px solid var(--edubin-color-border);
+    padding-bottom: 20px;
+    margin-bottom: 31px;
+}
+.edubin-comments-area h2.comments-title, .edubin-comments-area h3.edubin-title {
+    border-bottom: 0;
+    padding-bottom: 0px;
+    margin-bottom: 30px;
+    font-size: 28px;
+    line-height: 38px;
+}
+.edubin-comments-area h3.edubin-title {
+    margin-bottom: 20px;
+}
+.edubin-comments-area p.comment-notes {
+    margin-bottom: 30px;
+}
+.edubin-comments-area p.no-comments {
+    color: #ffffff;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: var(--edubin-primary-color);
+}
+.edubin-comments-area #cancel-comment-reply-link {
+    opacity: .8;
+}
+.edubin-comments-area #cancel-comment-reply-link:hover {
+    opacity: 1;
+}
+.edubin-author-bio {
+    border-top: 1px solid var(--edubin-color-border);
+    display: flex;
+    padding: 50px 0 50px;
+    border-bottom: 1px solid var(--edubin-color-border);
+}
+.edubin-author-bio .edubin-author-thumb img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 100%;
+}
+.edubin-author-bio .edubin-author-details {
+    width: calc(100% - 100px);
+    padding-left: 30px;
+}
+.edubin-author-bio .edubin-author-details h5 {
+    font-size: 20px;
+    line-height: 32px;
+    margin: 0 0 10px;
+}
+.edubin-author-bio .edubin-author-details a {
+    text-decoration: none;
+}
+.edubin-author-bio .edubin-author-details .edubin-author-info p:last-child {
+    margin-bottom: 20px;
+}
+.edubin-author-bio .edubin-author-social-info {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+.edubin-author-bio .edubin-author-social-info a {
+    margin: 0 15px;
+    color: var(--edubin-primary-color);
+    font-size: 14px;
+}
+.edubin-comments-area .logged-in-as a {
+    color: var(--edubin-heading-color);
+}
+.edubin-editor-social-info, .edubin-social-share-icons-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    list-style: none !important;
+}
+.edubin-editor-social-info a, .edubin-social-share-icons-wrapper li {
+    margin: 0 0 0 15px !important;
+}
+.edubin-editor-social-info a:first-child {
+    margin: 0 0 0 0 !important;
+}
+.edubin-editor-social-info a, .edubin-social-share-icons-wrapper li a {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--edubin-heading-color);
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+}
+.edubin-editor-social-info a:hover {
+    color: var(--edubin-primary-color);
+}
+.edubin-woocommerce-shop-top p.woocommerce-result-count {
+    margin: 0;
+    color: var(--edubin-heading-color);
+    font-family: var(--edubin-font-secondary);
+    font-weight: var(--edubin-p-semi-bold);
+}
+@media only screen and (max-width: 767px) {
+    .edubin-author-bio .edubin-author-details {
+        padding-left: 20px;
+    }
+    .edubin-single-post-nav.edubin-next-post a {
+        justify-content: flex-start;
+    }
+    .edubin-single-post-nav a span {
+        -webkit-line-clamp: inherit;
+    }
+}
+@media only screen and (max-width: 575px) {
+    .edubin-author-bio {
+        display: block;
+    }
+    .edubin-author-bio .edubin-author-details {
+        padding-left: 0px;
+        width: 100%;
+        margin-top: 20px;
+    }
+}
+body.admin-bar .fancybox-toolbar {
+    top: 32px;
+}
+@-webkit-keyframes edubin-spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(359deg);
+        transform: rotate(359deg);
+    }
+}
+@keyframes edubin-spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(359deg);
+        transform: rotate(359deg);
+    }
+}
+@keyframes edubin-radius-change {
+    0% {
+        border-radius: 0px 0px 0px 0px;
+    }
+    40% {
+        border-radius: 50px 0px 100px 0px;
+    }
+    80% {
+        border-radius: 0px 50px 0px 100px;
+    }
+    100% {
+        border-radius: 0px 0px 0px 0px;
+    }
+}
+@-webkit-keyframes edubin-radius-change2 {
+    0% {
+        border-radius: 0px 0px 0px 0px;
+    }
+    25% {
+        border-radius: 50px 0px;
+    }
+    50% {
+        border-radius: 0px 0px 0px 0px;
+    }
+    75% {
+        border-radius: 0px 50px;
+    }
+    100% {
+        border-radius: 50px 0px;
+    }
+}
+@keyframes edubin-radius-change2 {
+    0% {
+        border-radius: 0px 0px 0px 0px;
+    }
+    25% {
+        border-radius: 50px 0px;
+    }
+    50% {
+        border-radius: 0px 0px 0px 0px;
+    }
+    75% {
+        border-radius: 0px 50px;
+    }
+    100% {
+        border-radius: 50px 0px;
+    }
+}
+.edubin-fade {
+    -webkit-transition: opacity 0.15s linear;
+    -o-transition: opacity 0.15s linear;
+    transition: opacity 0.15s linear;
+}
+.edubin-fade:not(.active) {
+    opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .edubin-fade {
+        -webkit-transition: none;
+        -o-transition: none;
+        transition: none;
+    }
+}
+.w-100 {
+    width: 100% !important;
+}
+/*===== Row columns ordering =====*/
+
+@media (max-width: 991.98px) {
+    .edubin-order-row {
+        display: flex;
+        flex-direction: column;
+    }
+    .edubin-order-first {
+        order: 1;
+    }
+    .edubin-order-last {
+        order: 2;
+    }
+}
+@media (min-width: 992px) {
+    .edubin-order-row {
+        display: flex;
+        flex-direction: row;
+    }
+    .edubin-order-first {
+        order: 2;
+    }
+    .edubin-order-last {
+        order: 1;
+    }
+}
+.wp-calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-top: 10px;
+}
+table#wp-calendar {
+    caption-side: bottom;
+    border-collapse: collapse;
+    width: 100%;
+    float: none;
+    border: 0;
+    margin-bottom: 0;
+}
+#wp-calendar caption {
+    text-align: center;
+    margin-top: 5px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    padding-top: 0;
+    color: var(--edubin-heading-color);
+    font-size: 18px;
+    caption-side: top;
+    font-weight: 500;
+}
+#wp-calendar #next a, #wp-calendar #prev a {
+    font-size: 13px;
+    font-weight: 600;
+}
+#wp-calendar thead {
+    font-size: 14px;
+}
+#wp-calendar thead th {
+    padding-bottom: 10px;
+    text-align: center;
+}
+#wp-calendar.table>thead>tr>th {
+    border: 0;
+    font-weight: 600;
+}
+#wp-calendar.table-striped>tbody>tr:nth-of-type(odd) {
+    background: transparent;
+}
+#wp-calendar tbody {
+    color: var(--edubin-heading-color);
+}
+#wp-calendar tbody td {
+    background: #fdfdfd;
+    border: 1px solid var(--edubin-color-border);
+    text-align: center;
+    padding: 8px 0;
+    transition: 0.3s;
+    color: var(--edubin-color-body);
+}
+#wp-calendar tbody td a {
+    color: var(--edubin-heading-color);
+}
+#wp-calendar tbody td:hover, #wp-calendar tbody td:hover a {
+    background: var(--edubin-primary-color);
+    color: var(--edubin-color-white);
+    border-color: var(--edubin-primary-color);
+}
+#wp-calendar tbody .pad, #wp-calendar tbody .pad:hover {
+    background: none;
+}
+#wp-calendar tfoot #next {
+    font-size: 10px;
+    text-transform: uppercase;
+    text-align: right;
+}
+#wp-calendar tfoot #prev {
+    font-size: 10px;
+    text-transform: uppercase;
+    padding-top: 10px;
+}
+.wp-block-image figcaption {
+    color: #575757;
+    line-height: 28px;
+    font-size: 15px;
+}
+.wp-block-image figcaption a {
+    color: var(--edubin-primary-color);
+}
+.wp-block-button a:hover {
+    color: inherit;
+}
+.wp-block-button.is-style-squared .wp-block-button__link {
+    color: #fff !important;
+    border-radius: 0;
+}
+.wp-block-cover-text {
+    color: var(--edubin-color-white) !important;
+}
+.wp-block-cover {
+    margin-bottom: 30px;
+}
+.wp-block-categories .postform, .wp-block-archives select {
+    margin-bottom: 15px;
+}
+.wp-block-latest-comments footer {
+    clear: inherit;
+}
+.wp-block-search .wp-block-search__inside-wrapper {
+    position: relative;
+}
+.wp-block-search .wp-block-search__label {
+    margin-bottom: 8px;
+}
+.wp-block-search__input {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    padding: 0 15px;
+}
+.wp-block-search__button-outside.wp-block-search__text-button.wp-block-search {
+    margin-bottom: 30px;
+}
+.wp-block-search__button-outside .wp-block-search__button {
+    font-size: 15px;
+    position: absolute;
+    border: none;
+    background: var(--edubin-primary-color);
+    right: 0;
+    top: 0px;
+    height: 50px;
+    color: #ffff;
+    padding: 0px 25px;
+    border-radius: 0px 100px 100px 0px;
+}
+.has-background .wp-block-group__inner-container {
+    padding: 20px;
+    margin-bottom: 25px;
+}
+.wp-block-media-text.alignfull.has-media-on-the-right.has-background.is-stacked-on-mobile {
+    margin-bottom: 20px;
+}
+.wp-block-pullquote {
+    border-top: 4px solid var(--edubin-color-body) !important;
+    border-bottom: 4px solid var(--edubin-color-body) !important;
+}
+.blocks-gallery-caption {
+    margin-bottom: 10px !important;
+}
+.gallery {
+    margin-bottom: 10px;
+}
+.gallery-caption {
+    display: block;
+}
+@media (max-width: 575px) {
+    .gallery-columns-1 .gallery-item, .gallery-columns-2 .gallery-item, .gallery-columns-3 .gallery-item, .gallery-columns-4 .gallery-item, .gallery-columns-5 .gallery-item, .gallery-columns-6 .gallery-item, .gallery-columns-7 .gallery-item, .gallery-columns-8 .gallery-item, .gallery-columns-9 .gallery-item {
+        max-width: 100%;
+    }
+}
+/* ===== Button  ===== */
+
+.edubin-btn {
+    display: inline-block;
+    background: var(--edubin-color-btn-bg);
+    border-color: var(--edubin-color-btn-border);
+    color: var(--edubin-color-btn-text);
+    border-radius: 3px;
+    padding: 17px 35px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    transition: all 0.3s ease 0s;
+}
+.edubin-btn.edubin-btn-size-small {
+    padding: 15px 20px;
+}
+.edubin-btn.edubin-btn-size-medium {
+    padding: 17px 35px;
+}
+.edubin-btn.edubin-btn-size-large {
+    padding: 20px 50px;
+}
+.edubin-btn.edubin-full-btn {
+    width: 100%;
+    text-align: center;
+    border-radius: 3px;
+    padding: 17px 35px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    transition: all 0.3s ease 0s;
+    background: var(--edubin-color-btn-bg);
+    border-color: var(--edubin-color-btn-border);
+    color: var(--edubin-color-btn-text);
+}
+.edubin-btn.edubin-full-btn:hover {
+    background: var(--edubin-color-btn-bg-hover);
+    border-color: var(--edubin-color-btn-border-hover);
+    color: var(--edubin-color-btn-text-hover);
+}
+.edubin-btn svg {
+    fill: #fff;
+    transition: all 0.3s ease 0s;
+}
+.edubin-btn:hover, .edubin-btn:focus, .edubin-btn:active {
+    background: var(--edubin-color-btn-bg-hover);
+    border-color: var(--edubin-color-btn-border-hover);
+    color: var(--edubin-color-btn-text-hover);
+}
+.edubin-btn:hover svg {
+    fill: #fff;
+}
+.edubin-btn-2 {
+    border-radius: 100px;
+}
+.edubin-btn-icon i {
+    padding-left: 10px;
+    position: relative;
+    font-size: 11px;
+}
+.edubin-btn-icon svg {
+    height: 15px;
+    position: relative;
+    top: 2px;
+}
+.edubin-button-icon-position-before svg, .edubin-button-icon-position-before, .edubin-button-icon-position-before svg, .edubin-button-icon-position-after {
+    display: flex;
+    align-items: center;
+}
+.edubin-button-icon-position-before svg, .edubin-button-icon-position-before i {
+    padding-right: 10px;
+    padding-left: 0;
+}
+.edubin-button-icon-position-after svg, .edubin-button-icon-position-after i {
+    padding-left: 10px;
+    padding-right: 0;
+}
+/* Style 2 */
+
+.edubin-btn.style-2 {
+    font-size: 16px;
+    line-height: 30px;
+    color: var(--edubin-primary-color);
+}
+.edubin-btn.style-2 i, .edubin-btn-icon.style-2 svg {
+    transition: all 0.3s linear;
+    vertical-align: middle;
+    color: var(--edubin-primary-color);
+    fill: var(--edubin-primary-color);
+}
+.edubin-btn-icon.style-2 svg {
+    fill: var(--edubin-primary-color);
+    vertical-align: unset;
+}
+.edubin-btn.style-2:hover i, .edubin-btn.style-2:hover svg {
+    transform: translateX(5px);
+}
+.edubin-button-icon-position-before svg, .edubin-button-icon-position-before i {
+    padding-right: 10px;
+}
+.edubin-button-icon-position-after svg, .edubin-button-icon-position-after i {
+    padding-left: 10px;
+}
+@media only screen and (max-width: 767px) {
+    .tpc-course-details-page-content .learndash-wrapper #btn-join, a.edu-btn, button.edu-btn {
+        padding: 0 20px;
+        font-size: 14px;
+        height: 50px;
+        line-height: 52px;
+    }
+}
+.woocommerce-Reviews .edubin-button-item:hover:after, p.edubin-cart-shop-page-link a:hover:after, .edubin-woo-mini-cart-inner p.woocommerce-mini-cart__buttons .button.checkout:hover:after, .tpc-course-details-page-content .learndash-wrapper #btn-join:hover:after, a.edu-btn:hover:after, button.edu-btn:hover:after, .edubin-mailchimp-subscribe-btn.style-1:hover:after, .edubin-mailchimp-subscribe-btn.style-2:hover:after {
+    left: 0;
+    width: 100%;
+}
+a.edu-btn.btn-large, button.edu-btn.btn-large {
+    padding: 0 40px;
+}
+a.edu-btn.btn-large i, button.edu-btn.btn-large i {
+    top: 0;
+    padding-left: 10px;
+}
+a.edu-btn.btn-medium, button.edu-btn.btn-medium {
+    line-height: 1;
+    padding: 15px 25px;
+    border-radius: 100px;
+}
+a.edu-btn.btn-small, button.edu-btn.btn-small {
+    line-height: 1;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+a.edu-btn.left-icon i, button.edu-btn.left-icon i {
+    padding-left: 0;
+    padding-right: 10px;
+}
+a.edu-btn.btn-secondary, button.edu-btn.btn-secondary {
+    background: var(--edubin-color-secondary);
+    color: var(--edubin-color-white);
+}
+a.edu-btn.btn-secondary:hover, button.edu-btn.btn-secondary:hover {
+    color: var(--edubin-color-white);
+    background: var(--edubin-primary-color);
+}
+a.edu-btn.btn-secondary1, button.edu-btn.btn-secondary1 {
+    background: var(--edubin-color-secondary);
+    color: var(--edubin-color-white);
+}
+a.edu-btn.btn-secondary1:hover, button.edu-btn.btn-secondary1:hover {
+    color: var(--edubin-heading-color);
+    background: var(--edubin-color-white);
+}
+a.edu-btn.btn-border, button.edu-btn.btn-border {
+    background: var(--edubin-primary-color);
+    border: 1px solid var(--edubin-color-border);
+    padding: 15px 35px;
+    border-radius: 100px;
+}
+a.edu-btn.btn-border:after, button.edu-btn.btn-border:after {
+    display: none;
+}
+a.edu-btn.btn-border:hover, button.edu-btn.btn-border:hover {
+    background: var(--edubin-color-thirty);
+    border-color: var(--edubin-color-thirty);
+    color: var(--edubin-color-white);
+}
+a.edu-btn.btn-border-curved, button.edu-btn.btn-border-curved {
+    border-radius: 30px 5px;
+    background-color: transparent;
+    border: 1px solid var(--edubin-color-border);
+    color: var(--edubin-color-white);
+    padding: 0 25px;
+}
+a.edu-btn.btn-border-curved:after, button.edu-btn.btn-border-curved:after {
+    display: none;
+}
+a.edu-btn.btn-border-curved:hover, button.edu-btn.btn-border-curved:hover {
+    border-radius: 5px 30px;
+    border-color: var(--edubin-primary-color);
+    color: var(--edubin-primary-color);
+}
+a.edu-btn.btn-round, button.edu-btn.btn-round {
+    background-color: var(--edubin-color-white);
+    color: var(--edubin-heading-color) !important;
+    border-radius: 30px;
+}
+a.edu-btn.btn-round:hover, button.edu-btn.btn-round:hover {
+    color: var(--edubin-color-white) !important;
+}
+a.main-header-btn.btn-radius {
+    border-radius: 25px;
+}
+.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a.btn-transparent, a.btn-transparent, button.btn-transparent {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--edubin-color-01);
+    display: inline-block;
+    position: relative;
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+}
+.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a.btn-transparent.color-primary {
+    color: var(--edubin-primary-color);
+}
+a.btn-transparent i, button.btn-transparent i {
+    padding-left: 6px;
+    top: -1px;
+    position: relative;
+    font-size: 12px;
+}
+a.btn-transparent::after, button.btn-transparent::after {
+    position: absolute;
+    content: "";
+    left: auto;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--edubin-primary-color);
+    -webkit-transition: 0.3s;
+    transition: 0.3s;
+}
+.elementor-widget-heading .elementor-heading-title[class*=elementor-size-]>a.btn-transparent:hover, a.btn-transparent:hover, button.btn-transparent:hover {
+    color: var(--edubin-primary-color);
+}
+a.btn-transparent:hover::after, button.btn-transparent:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+.button-group {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: -5px;
+}
+.button-group a {
+    margin: 5px;
+}
+.btn-gradient {
+    background: -webkit-linear-gradient(right, var(--edubin-color-secondary) 0%, var(--edubin-primary-color) 100%) !important;
+    background: var(--edubin-primary-color) !important;
+}
+.btn-gradient::after {
+    background: -webkit-linear-gradient(right, var(--edubin-primary-color) 0%, var(--edubin-color-secondary) 100%) !important;
+    background: linear-gradient(-90deg, var(--edubin-primary-color) 0%, var(--edubin-color-secondary) 100%) !important;
+}
+a.edu-btn i, button.edu-btn i {
+    padding-left: 8px;
+    position: relative;
+    font-size: 15px;
+    top: 2px;
+}
+@media only screen and (max-width: 767px) {
+    a.edu-btn i, button.edu-btn i {
+        font-size: 9px;
+    }
+}
+.edubin-button-widget-wrapper {
+    display: flex;
+}
+.edubin-button-item {
+    text-align: center;
+    border-radius: 5px;
+    display: inline-block;
+    line-height: 1;
+    color: var(--edubin-color-white);
+    background: var(--edubin-primary-color);
+    padding: 15px 30px;
+    font-size: 15px;
+    font-weight: 500;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    font-family: var(--edubin-font-secondary);
+    border: 0 none;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+.edubin-button-item.edubin-button-size-small {
+    height: 40px;
+    line-height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+}
+.edubin-button-item.edubin-button-size-medium {
+    height: 50px;
+    line-height: 51px;
+    padding: 0 25px;
+}
+.edubin-button-item.edubin-button-size-large {
+    padding: 0 40px;
+}
+.edubin-button-item.edubin-button-style-two, .edubin-button-item.edubin-button-style-three {
+    background: var(--edubin-color-secondary);
+}
+.edubin-button-item.default-style:after {
+    content: "";
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+.edubin-button-item.edubin-button-style-default.default-style:after, .edubin-button-item.edubin-button-style-two.default-style:after, .edubin-button-item.edubin-button-style-four.default-style:after, .edubin-button-item.edubin-button-style-curved.default-style:after {
+    background: var(--edubin-primary-color);
+}
+.edubin-button-item i {
+    padding-left: 6px;
+    position: relative;
+    font-size: 11px;
+}
+.edubin-button-icon-position-after i {
+    padding-left: 10px;
+    position: relative;
+    font-size: 11px;
+}
+.edubin-button-item:hover, .edubin-button-item:focus, .edubin-button-item:active {
+    color: var(--edubin-color-white);
+}
+.edubin-button-item.default-style:hover:after {
+    left: 0;
+    width: 100%;
+}
+.edubin-button-item.edubin-button-style-curved {
+    border-radius: 30px 5px;
+}
+.edubin-button-item.edubin-button-style-curved:hover {
+    border-radius: 5px 30px;
+}
+.edubin-button-item.edubin-button-style-three.default-style:hover {
+    color: var(--edubin-heading-color) !important;
+}
+.edubin-button-item.edubin-button-style-three.default-style:after {
+    background: var(--edubin-color-white);
+}
+.edubin-button-item.edubin-button-style-four.default-style {
+    background: #f0f4f5;
+    color: var(--edubin-primary-color);
+}
+.edubin-button-item.edubin-button-style-four.default-style:hover {
+    color: var(--edubin-color-white);
+}
+.edubin-button-item.edubin-button-style-five.default-style {
+    color: var(--edubin-heading-color);
+    background: var(--edubin-color-white);
+}
+.edubin-button-item.edubin-button-style-five:hover {
+    color: var(--edubin-color-white);
+}
+.edubin-button-item.edubin-button-style-five.default-style:after {
+    background: var(--edubin-color-secondary);
+}
+@media only screen and (max-width: 767px) {
+    .edubin-button-item {
+        padding: 0 20px;
+        font-size: 14px;
+        height: 50px;
+        line-height: 52px;
+    }
+    .edubin-button-item i {
+        font-size: 9px;
+    }
+}
+/*
+ * if page layout is boxed and pade sidebar is either
+ * left-sidebar or right-sidebar except no-sidebar.
+ */
+
+.elementor-edit-area {
+    width: 100%;
+}
+.elementor_library-template-default .entry-footer {
+    display: none;
+}
+.elementor-template-full-width .tpc-site-content-inner.edubin-container-fluid {
+    padding-right: 0;
+    padding-left: 0;
+}
+.elementor-template-full-width .tpc-site-content-inner>.edubin-row {
+    display: inherit;
+    -ms-flex-wrap: inherit;
+    flex-wrap: inherit;
+    margin-right: 0;
+    margin-left: 0;
+}
+.elementor-page .edubin-single-page {
+    margin-bottom: inherit;
+    -webkit-box-shadow: inherit;
+    box-shadow: inherit;
+    background-color: inherit;
+    border-radius: inherit;
+    padding: inherit;
+}
+.elementor-page .page-content, .elementor-page .entry-content, .elementor-page .entry-summary {
+    margin-top: 0;
+}
+.elementor-page.edubin-page-sidebar-disable .edubin-page-container.edubin-container {
+    max-width: 100%;
+}
+.elementor-page.edubin-page-sidebar-disable .edubin-page-container.edubin-container .entry-footer .edit-link {
+    max-width: 1170px;
+    margin: 0 auto;
+}
+.elementor-page .edubin-fullwidth-page-container .content-area.edubin-col-lg-12, .elementor-page .edubin-container .content-area.edubin-col-lg-12 {
+    padding: 0;
+}
+.edubin-sticky-header-wrapper.edubin-header-sticky-active .edubin-hide-at-sticky {
+    display: none;
+}
+/**
+* -------------------
+* # Sal Animation
+* -------------------
+*/
+
+@-webkit-keyframes edubin--slide-up {
+    0% {
+        -webkit-transform: translate3d(0, 3rem, 0);
+        transform: translate3d(0, 3rem, 0);
+        opacity: 0;
+        filter: alpha(opacity=0);
+        transition-property: opacity, transform;
+        transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    100% {
+        opacity: 1;
+        filter: alpha(opacity=100);
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+@keyframes edubin--slide-up {
+    0% {
+        -webkit-transform: translate3d(0, 3rem, 0);
+        transform: translate3d(0, 3rem, 0);
+        opacity: 0;
+        filter: alpha(opacity=0);
+        transition-property: opacity, transform;
+        transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    100% {
+        opacity: 1;
+        filter: alpha(opacity=100);
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+.edubin--slide-up {
+    animation-name: edubin--slide-up;
+}
+[data-sal].sal-animate {
+    animation-name: edubin--slide-up;
+    animation-duration: 1.25s;
+}
+.edubin-course-filter-type-cat-filter [data-sal], .edubin-course-filter-type-cat-filter [data-sal].sal-animate, .edubin-filter-type-tab-filter [data-sal], .edubin-filter-type-tab-filter [data-sal].sal-animate {
+    animation-name: unset;
+    animation-duration: unset;
+}
+/**
+* -------------------
+* # Responsive CSS
+* -------------------
+*/
+
+.edubin-header-area i.flaticon-more{
+    font-size: 20px;
+    top: 5px;
+    position: relative;
+}
+@media screen and (max-width: 1199px) {
+    .edubin-header-area.edubin-navbar .site-branding, .edubin-mobile-menu .edubin-mobile-hamburger-menu {
+        height: 80px;
+        line-height: 80px;
+    }
+    .edubin-header-area .edubin-theme-nav.edubin-navbar-collapse {
+        display: none;
+    }
+    nav.main-navigation.edubin-navbar-collapse.edubin-elementor-nav {
+        display: none;
+    }
+    .edubin-header-area .quote-icon.edubin-theme-nav-responsive {
+        display: block;
+    }
+    .edubin-mobile-menu {
+        display: block;
+    }
+    .edubin-default-header-nav {
+        display: flex;
+        justify-content: flex-end;
+    }
+    .edubin-mobile-menu-item, .edubin-elementor-mobile-menu-item {
+        display: block;
+    }
+    .edubin-mobile-menu .edubin-mobile-menu-nav-wrapper .logo-wrapper .site-white-logo {
+        display: none;
+    }
+}
+@media screen and (max-width: 991px) {
+    .edubin-header-area .edubin-container {
+        position: relative;
+    }
+    .edubin-header-area>.edubin-container, .edubin-header-area>.edubin-container-fluid {
+        -ms-flex-align: flex-start;
+        -webkit-box-align: start;
+        align-items: flex-start;
+    }
+    .edubin-comment-list li>ol.children {
+        margin-left: 15px;
+    }
+    .edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-header-area ul.edubin-navbar-nav>li>a {
+        padding: 0 10px;
+    }
+    aside#secondary.widget-area {
+        margin-top: 30px;
+    }
+}
+@media screen and (max-width: 782px) {
+    body.admin-bar .edubin-mobile-menu-nav-wrapper {
+        padding: 46px 0px 0px;
+    }
+    body.admin-bar .edubin-sticky-header-wrapper.edubin-header-sticky-active, body.admin-bar .site-header.edubin-header-sticky-active {
+        top: 46px;
+    }
+}
+@media screen and (max-width: 600px) {
+    body.admin-bar .edubin-mobile-menu-nav-wrapper {
+        padding: 0px;
+    }
+}
+@media only screen and (max-width: 767px) {
+    .widget_archive ul.children li, .widget_categories ul.children li, .widget_pages ul.children li, .widget_meta ul.children li, .widget_nav_menu ul ul.sub-menu li {
+        padding-left: 15px;
+    }
+    .edubin-single-post .edubin-single-post-meta-info {
+        margin: 0 0 15px;
+    }
+}
+@media (max-width: 600px) {
+    body.admin-bar .edubin-sticky-header-wrapper.edubin-header-sticky-active, body.admin-bar .site-header.edubin-header-sticky-active {
+        top: 0;
+    }
+}
+@media (max-width: 580px) {
+    .edubin-comment-list li>ol.children {
+        margin-left: 0px;
+    }
+    .widget_archive ul.children li, .widget_categories ul.children li, .widget_pages ul.children li, .widget_meta ul.children li, .widget_nav_menu ul ul.sub-menu li {
+        padding-left: 10px;
+    }
+}
+@media (min-width: 576px) {
+    .edubin-col-sm-1 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 8.333333%;
+        flex: 0 0 8.333333%;
+        max-width: 8.333333%;
+    }
+    .edubin-col-sm-2 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 16.666667%;
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
+    }
+    .edubin-col-sm-3 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+    .edubin-col-sm-4 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 33.333333%;
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+    .edubin-col-sm-5 {
+        -ms-flex: 0 0 41.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 41.66666667%;
+        max-width: 41.66666667%;
+    }
+    .edubin-col-sm-6 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .edubin-col-sm-7 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 58.33333333%;
+        flex: 0 0 58.33333333%;
+        max-width: 58.33333333%;
+    }
+    .edubin-col-sm-8 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 66.666667%;
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+    .edubin-col-sm-9 {
+        -ms-flex: 0 0 75%;
+        -webkit-box-flex: 0;
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+    .edubin-col-sm-10 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 83.333333%;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+    .edubin-col-sm-11 {
+        -ms-flex: 0 0 91.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 91.66666667%;
+        max-width: 91.66666667%;
+    }
+    .edubin-col-sm-12 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+@media (min-width: 768px) {
+    .edubin-col-md-1 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 8.333333%;
+        flex: 0 0 8.333333%;
+        max-width: 8.333333%;
+    }
+    .edubin-col-md-2 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 16.666667%;
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
+    }
+    .edubin-col-md-3 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+    .edubin-col-md-4 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 33.333333%;
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+    .edubin-col-md-5 {
+        -ms-flex: 0 0 41.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 41.66666667%;
+        max-width: 41.66666667%;
+    }
+    .edubin-col-md-6 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .edubin-col-md-7 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 58.33333333%;
+        flex: 0 0 58.33333333%;
+        max-width: 58.33333333%;
+    }
+    .edubin-col-md-8 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 66.666667%;
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+    .edubin-col-md-9 {
+        -ms-flex: 0 0 75%;
+        -webkit-box-flex: 0;
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+    .edubin-col-md-10 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 83.333333%;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+    .edubin-col-md-11 {
+        -ms-flex: 0 0 91.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 91.66666667%;
+        max-width: 91.66666667%;
+    }
+    .edubin-col-md-12 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .edubin-404-page-header {
+        font-size: 40px;
+        line-height: 50px;
+    }
+    blockquote.wp-block-quote:before {
+        width: 10px;
+    }
+}
+@media (min-width: 992px) {
+    .edubin-error-404.not-found {
+        margin-top: -100px;
+    }
+    .edubin-col-lg-1 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 8.333333%;
+        flex: 0 0 8.333333%;
+        max-width: 8.333333%;
+    }
+    .edubin-col-lg-2 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 16.666667%;
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
+    }
+    .edubin-col-lg-3 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+    .edubin-col-lg-4 {
+        -ms-flex: 0 0 33.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+    .edubin-col-lg-5 {
+        -ms-flex: 0 0 41.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 41.66666667%;
+        max-width: 41.66666667%;
+    }
+    .edubin-col-lg-el-5 {
+        -ms-flex: 0 0 20%;
+        -webkit-box-flex: 0;
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+    .edubin-col-lg-6 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .edubin-col-lg-7 {
+        -ms-flex: 0 0 58.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 58.333333%;
+        max-width: 58.333333%;
+    }
+    .edubin-col-lg-8 {
+        -ms-flex: 0 0 66.666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+    .edubin-col-lg-9 {
+        -ms-flex: 0 0 75%;
+        -webkit-box-flex: 0;
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+    .edubin-col-lg-10 {
+        -ms-flex: 0 0 83.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+    .edubin-col-lg-11 {
+        -ms-flex: 0 0 91.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 91.66666667%;
+        max-width: 91.66666667%;
+    }
+    .edubin-col-lg-12 {
+        -ms-flex: 0 0 100%;
+        -webkit-box-flex: 0;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+@media (min-width: 1200px) {
+    body .e-con>.e-con-inner {
+        max-width: var(--edubin-elementor-container-width);
+    }
+    .container, .edubin-container {
+        max-width: var(--edubin-elementor-container-width);
+    }
+    .edubin-404-page-header {
+        font-size: 48px;
+        line-height: 58px;
+        margin-bottom: 24px;
+        margin-top: 23px;
+    }
+    .edubin-404-page-details {
+        font-size: 24px;
+        line-height: 26px;
+    }
+    .edubin-error-404 .edubin-button-item {
+        margin-top: 70px;
+    }
+}
+@media (min-width: 1200px) {
+    .edubin-col-xl-1 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 8.333333%;
+        flex: 0 0 8.333333%;
+        max-width: 8.333333%;
+    }
+    .edubin-col-xl-2 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 16.666667%;
+        flex: 0 0 16.666667%;
+        max-width: 16.666667%;
+    }
+    .edubin-col-xl-3 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 25%;
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+    .edubin-col-xl-4 {
+        -ms-flex: 0 0 33.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+    .edubin-col-xl-5 {
+        -ms-flex: 0 0 41.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 41.66666667%;
+        max-width: 41.66666667%;
+    }
+    .edubin-col-xl-6 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    .edubin-col-xl-7 {
+        -ms-flex: 0 0 58.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 58.333333%;
+        max-width: 58.333333%;
+    }
+    .edubin-col-xl-8 {
+        -ms-flex: 0 0 66.666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+    .edubin-col-xl-9 {
+        -ms-flex: 0 0 75%;
+        -webkit-box-flex: 0;
+        flex: 0 0 75%;
+        max-width: 75%;
+    }
+    .edubin-col-xl-10 {
+        -ms-flex: 0 0 83.333333%;
+        -webkit-box-flex: 0;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+    .edubin-col-xl-11 {
+        -ms-flex: 0 0 91.66666667%;
+        -webkit-box-flex: 0;
+        flex: 0 0 91.66666667%;
+        max-width: 91.66666667%;
+    }
+    .edubin-col-xl-12 {
+        -ms-flex: 0 0 100%;
+        -webkit-box-flex: 0;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/**
+* -------------------
+* # Pagination
+* -------------------
+*/
+
+/**
+* -------------------
+* # Pagination
+* -------------------
+*/
+
+body .tutor-pagination-wrap, .edubin-pagination-wrapper .page-number, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers {
+    margin: 70px 0 0;
+    padding: 0;
+    list-style: none;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+.edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers:empty, .edubin-pagination-wrapper .page-number:empty {
+    margin: 0 !important;
+}
+body .tutor-pagination-wrap li, nav.edubin-theme-page-links ul li, .edubin-pagination-wrapper ul li {
+    margin-bottom: 0;
+    margin-top: 0px;
+}
+body .tutor-pagination-wrap span, body .tutor-pagination-wrap a:not(:last-child), nav.edubin-theme-page-links ul.pager li:not(:last-child), .edubin-pagination-wrapper .page-number li:not(:last-child), .edubin-pagination-wrapper.woocommerce-pagination .page-numbers li:not(:last-child), .edubin-pagination-wrapper.tpc-custom-pagination .page-number span:not(:last-child), .edubin-pagination-wrapper.tpc-custom-pagination .page-number a:not(:last-child) {
+    margin-right: 12px;
+}
+body .tutor-pagination-wrap span, body .tutor-pagination-wrap a, nav.edubin-theme-page-links ul.pager li span, nav.edubin-theme-page-links ul.pager li a, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers, .edubin-pagination-wrapper .page-number .page-numbers {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    display: block;
+    border: 1px solid #ebebeb;
+    border-radius: 100px;
+    text-align: center;
+    color: var(--edubin-heading-color);
+    -webkit-transition: var(--edubin-transition);
+    transition: var(--edubin-transition);
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+.edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers {
+    margin-top: 0 !important;
+}
+.edubin-pagination-wrapper.woocommerce-pagination .page-numbers i, nav.edubin-theme-page-links ul.pager li .edubin-pagination-icon, .edubin-pagination-wrapper .page-numbers .edubin-pagination-icon {
+    font-size: 13px;
+    position: relative;
+}
+body .tutor-pagination-wrap span:before, body .tutor-pagination-wrap a:before, nav.edubin-theme-page-links ul.pager li span:before, nav.edubin-theme-page-links ul.pager li a:before, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers:before, .edubin-pagination-wrapper .page-number .page-numbers:before {
+    content: "";
+    height: 100%;
+    width: 100%;
+    background: var(--edubin-primary-color);
+    border-radius: 100px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    -webkit-transition: var(--edubin-transition);
+    transition: var(--edubin-transition);
+    z-index: -1;
+    opacity: 0;
+}
+nav.edubin-theme-page-links ul.pager li.active span:before, nav.edubin-theme-page-links ul.pager li:hover a:before, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers.current:before, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers:hover:before, .edubin-pagination-wrapper .page-number .page-numbers.current:before, .edubin-pagination-wrapper .page-number .page-numbers:hover:before {
+    opacity: 1;
+}
+body .tutor-pagination-wrap i, nav.edubin-theme-page-links ul.pager li i, nav.edubin-theme-page-links ul.pager li i, .edubin-pagination-wrapper .page-numbers i {
+    font-size: 22px;
+    font-weight: 500;
+}
+.edubin-pagination-wrapper .page-number .page-numbers:focus, .edubin-social-share-icons-wrapper a:focus, .edubin-single-blog .blog-content .title a:focus {
+    outline: 0;
+}
+body .tutor-pagination-wrap span.current, body .tutor-pagination-wrap a:hover, nav.edubin-theme-page-links ul.pager li.active span, nav.edubin-theme-page-links ul.pager li:hover a, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers.current, .edubin-pagination-wrapper.woocommerce-pagination .page-numbers .page-numbers:hover, .edubin-pagination-wrapper .page-number .page-numbers.current, .edubin-pagination-wrapper .page-number .page-numbers:hover {
+    color: #ffffff;
+}
+nav.edubin-theme-page-links ul.pager, nav.edubin-theme-page-links {
+    display: flex;
+    align-items: center;
+}
+nav.edubin-theme-page-links {
+    margin: 70px 0 0;
+}
+.edubin-single-post nav.edubin-theme-page-links {
+    margin: 20px 0 0;
+}
+nav.edubin-theme-page-links ul.pager {
+    margin: 0 0 0 15px;
+    padding: 0;
+    list-style: none;
+}
+/*== Template Name: edubin - Education WordPress Theme ===*/
+
+body:not(.elementor-page) .tpc-site-content {
+    padding: 95px 0;
+}
+@media only screen and (max-width: 991px) {
+    body:not(.elementor-page) .tpc-site-content {
+        padding: 40px 0;
+    }
+}
+body.single-post .tpc-site-content {
+    padding: 95px 0;
+}
+body.single .tpc-site-content {
+    padding: 95px 0;
+}
+body.elementor-editor-active .tpc-site-content {
+    padding: 0 0;
+}
+body.edubin_header-template-default.single.single-edubin_header.elementor-default.elementor-page .tpc-site-content {
+    padding: 0 0;
+}
+/*== swiper-navigation ==*/
+
+.swiper-navigation .swiper-btn-nxt img, .swiper-navigation .swiper-btn-prv img {
+    transition: 0s;
+}
+.swiper-navigation .swiper-btn-nxt:hover, .swiper-navigation .swiper-btn-prv:hover {
+    color: var(--edubin-color-white);
+    background: var(--edubin-gradient-primary);
+}
+.swiper-navigation .swiper-btn-nxt:hover img, .swiper-navigation .swiper-btn-prv:hover img {
+    -webkit-filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(321deg) brightness(101%) contrast(103%);
+    filter: brightness(0) saturate(100%) invert(100%) sepia(100%) saturate(0%) hue-rotate(321deg) brightness(101%) contrast(103%);
+}
+/*== swiper-pagination ==*/
+
+body .swiper-horizontal>.swiper-pagination-bullets, body .swiper-pagination-bullets.swiper-pagination-horizontal, body .swiper-pagination-custom, body .swiper-pagination-fraction {
+    bottom: -30px;
+    position: relative;
+    display: inline-block;
+    overflow: auto;
+}
+/* Pagination Style 2 */
+
+.edubin-pagination-style-2 .swiper-pagination-bullets .swiper-pagination-bullet {
+    position: relative;
+}
+.edubin-pagination-style-2 .swiper-pagination-bullets.swiper-pagination-horizontal .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+}
+.swiper-horizontal>.swiper-pagination-bullets .swiper-pagination-bullet, .swiper-pagination-horizontal.swiper-pagination-bullets .swiper-pagination-bullet {
+    height: 12px;
+    width: 12px;
+    background: var(--edubin-primary-color);
+}
+.edubin-pagination-style-2 .swiper-pagination-bullets.swiper-pagination-horizontal .swiper-pagination-bullet::after {
+    content: "";
+    position: absolute;
+    border: 1px solid var(--edubin-primary-color-alt);
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+    border-radius: 50%;
+    transition: all 0.3s linear;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+}
+.edubin-pagination-style-2 .swiper-pagination-bullets.swiper-pagination-horizontal .swiper-pagination-bullet-active::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+/* Pagination Style 3 */
+
+.edubin-pagination-style-3 .swiper-pagination-bullets.swiper-pagination-horizontal .swiper-pagination-bullet {
+    border-radius: 0;
+}
+
+.edubin-lms-courses-slider.swiper-container {
+    margin: -1.8rem !important;
+    padding: 1.8rem !important;
+}
+.tpc_testimonial.edubin-testi-4.swiper {
+    margin: -1.8rem !important;
+    padding: 1.8rem !important;
+}
+
+/* ## Elementor Conflict */
+
+/*=== Back to To ====*/
+
+.pixelcurve-progress-parent {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    height: 46px;
+    width: 46px;
+    cursor: pointer;
+    display: block;
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 2px rgba(255, 71, 87, 0.2);
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    -webkit-transition: all 200ms linear;
+    transition: all 200ms linear;
+    background: var(--edubin-primary-color);
+}
+.pixelcurve-progress-parent.pixelcurve-backto-top-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.pixelcurve-progress-parent::after {
+    position: absolute;
+    font-family: 'flaticon_edubin' !important;
+    content: "\f141";
+    text-align: center;
+    line-height: 46px;
+    font-size: 16px;
+    color: #fff;
+    left: 0;
+    top: 0;
+    height: 46px;
+    width: 46px;
+    cursor: pointer;
+    display: block;
+    z-index: 2;
+    -webkit-transition: all 200ms linear;
+    transition: all 200ms linear;
+}
+.pixelcurve-progress-parent:hover::after {
+    color: #fff;
+}
+.pixelcurve-progress-parent svg path {
+    fill: none;
+}
+.pixelcurve-progress-parent svg.pixelcurve-back-circle path {
+    stroke: var(--edubin-primary-color);
+    stroke-width: 4;
+    box-sizing: border-box;
+    -webkit-transition: all 200ms linear;
+    transition: all 200ms linear;
+}
+.social-navigation ul {
+    list-style: none;
+    margin-bottom: 0;
+    margin-left: 0;
+    text-align: right;
+    padding-left: 0;
+}
+.social-navigation li {
+    display: inline;
+    transition: all 0.5s ease;
+}
+.social-navigation a {
+    -webkit-border-radius: 40px;
+    border-radius: 40px;
+    color: #edf0f2;
+    display: inline-block;
+    margin: 0 1em 0.5em 0;
+    text-align: center;
+    transition: all 0.5s ease;
+}
+.social-navigation a:hover, .social-navigation a:focus {
+    transition: all 0.5s ease;
+    color: var(--edubin-primary-color);
+}
+.social-navigation li {
+    position: relative;
+    margin-left: 5px;
+    font-size: 15px;
+}
+.social-navigation li:before {
+    position: absolute;
+    height: 11px;
+    width: 1px;
+    background: #edf0f2;
+    content: "";
+    right: 3px;
+    top: 5px;
+}
+.social-navigation li:last-child:before {
+    display: none;
+}
+@media (max-width:576px) {
+    .text-right.text-ml-left {
+        display: none;
+        margin-top: 12px;
+        text-align: center !important;
+    }
+    .site-info {
+        text-align: center;
+    }
+    .edubin-quickinfo .qicon {
+        margin-bottom: 0;
+    }
+}
+/*===== Temp =====*/
+
+.do_sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 132px;
+}
+.edubin-no-gutters {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+ul.rt-header-list-info.elementor-icon-list-items.elementor-inline-items {
+    margin-bottom: 0;
+}
+.tpc_mt_15 {
+    margin-top: 15px;
+}
+.tpc_mt_30 {
+    margin-top: 30px;
+}
+body.edubin-page-sidebar-enable.elementor-page .tpc-sidebar-widget {
+    padding-top: 90px;
+}
+
+/*===============================================================
+  ## Theme Area - Global Video PopUp Modal
+  =================================================================*/
+
+/* Modal Overlay Background */
+.YouTubePopUp-Wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 999999999;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Fix WordPress Admin Bar Overlap */
+body.logged-in .YouTubePopUp-Wrap {
+    top: 32px;
+    height: calc(100% - 32px);
+    z-index: 99998;
+}
+
+/* Modal Content Box (16:9 Aspect Ratio Container) */
+.YouTubePopUp-Content {
+    position: relative !important;
+    width: 90% !important;
+    max-width: 850px !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    aspect-ratio: 16 / 9 !important;
+    margin: 0 auto !important;
+    background: #000 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: block !important;
+    overflow: visible !important; /* Ensures the top close button isn't clipped */
+}
+
+/* Responsive Embedded iFrame */
+.YouTubePopUp-Content iframe {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    background: #000 !important;
+}
+
+/* Pure CSS Close Button (No Image File Needed) */
+.YouTubePopUp-Close {
+    position: absolute !important;
+    top: -40px !important;
+    right: 0 !important;
+    bottom: auto !important;
+    width: 30px !important;
+    height: 30px !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 300 !important;
+    line-height: 30px !important;
+    text-align: center !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+    z-index: 100 !important;
+    display: inline-block !important;
+}
+
+/* Renders a clean 'X' symbol */
+.YouTubePopUp-Close::before {
+    content: "×" !important;
+}
+
+.YouTubePopUp-Close:hover {
+    opacity: 0.8 !important;
+    transform: scale(1.2) !important;
+}
+
+/* Prevent Duplicate Overlay Stack */
+.YouTubePopUp-Wrap:not(:last-of-type) {
+    display: none !important;
+}
+
+/* Open/Close Animations */
+.YouTubePopUp-animation {
+    opacity: 0;
+    -webkit-animation: YouTubePopUp 0.3s forwards ease-in-out;
+    animation: YouTubePopUp 0.3s forwards ease-in-out;
+}
+
+.YouTubePopUp-Hide {
+    -webkit-animation: YouTubePopUpHide 0.3s forwards ease-in-out;
+    animation: YouTubePopUpHide 0.3s forwards ease-in-out;
+}
+
+@-webkit-keyframes YouTubePopUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes YouTubePopUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@-webkit-keyframes YouTubePopUpHide {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+@keyframes YouTubePopUpHide {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .YouTubePopUp-Wrap {
+        padding: 10px;
+    }
+    .YouTubePopUp-Content {
+        width: 95% !important;
+    }
+    .YouTubePopUp-Close {
+        top: -36px !important;
+        right: 0 !important;
+        font-size: 28px !important;
+    }
+}
+
+/*== Flying number bubble ==*/
+
+.edubin-fly-number {
+    position: fixed;
+    z-index: 99999;
+    min-width: 36px;
+    height: 36px;
+    line-height: 36px;
+    padding: 0 10px;
+    border-radius: 18px;
+    background: #0e2a4763;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+    white-space: nowrap;
+}
+.edubin-mini-cart-each-item.woocommerce-mini-cart-item.mini_cart_item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.edubin-mini-cart-item-thumb a {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+}
+.edubin-tutor-mini-cart-items {
+    margin-top: 25px;
+}
+/**
+* --------------------------------------
+* # Woo Mini Cart
+* --------------------------------------
+*/
+
+.edubin-logged-in-user-hover-content, .edubin-woo-mini-cart-content {
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 100%;
+    z-index: 99;
+    background-color: #ffffff;
+    padding: 20px;
+    min-width: 180px;
+    visibility: hidden;
+    opacity: 0;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+    -webkit-transition: all 0.3s ease-in-out;
+    -o-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    -webkit-transform: translateY(20px);
+    -ms-transform: translateY(20px);
+    transform: translateY(20px);
+    -webkit-box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.08);
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.08);
+}
+.edubin-logged-in-user-visible-content .edubin-logged-in-user-name, .edubin-logged-out-user-wrapper .edubin-logged-out-user-text {
+    font-weight: 600;
+}
+.edubin-logged-in-user-hover-content:before, .edubin-woo-mini-cart-content:before {
+    top: -7.5px;
+    content: '';
+    position: absolute;
+    left: 35px;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+    -webkit-box-shadow: -2px -2px 10px -5px rgba(0, 0, 0, 0.2);
+    box-shadow: -2px -2px 10px -5px rgba(0, 0, 0, 0.2);
+    border-top: 7.5px solid #ffffff;
+    border-bottom: 7.5px solid transparent;
+    border-left: 7.5px solid #ffffff;
+    border-right: 7.5px solid #ffffff;
+}
+.edubin-woo-mini-cart-content:before {
+    top: -7px;
+}
+.edubin-logged-in-user-wrapper:hover .edubin-logged-in-user-hover-content, .edubin-woo-mini-cart-icon-wrapper.edubin-woo-mini-cart-active-on-hover:hover .edubin-woo-mini-cart-content, .edubin-woo-mini-cart-content.active {
+    visibility: visible;
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+}
+.edubin-woo-mini-cart-wrapper, .edubin-woo-mini-cart-inner, .edubin-woo-mini-cart-icon-wrapper {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    position: relative;
+    bottom: -2px;
+}
+.edubin-woo-mini-cart-wrapper {
+    padding: 0 15px 0 20px;
+}
+.theme-header-1 .edubin-woo-mini-cart-wrapper {
+    padding: 0 18px 0 55px;
+}
+.edubin-woo-mini-cart-inner {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+.edubin-woo-mini-cart-content:before {
+    left: inherit;
+    right: 22px;
+}
+.edubin-woo-mini-cart-icon-wrapper i {
+    font-size: 20px;
+}
+.edubin-woo-mini-cart-total-item {
+    background-color: var(--edubin-primary-color);
+    border-radius: 50%;
+    color: #ffffff;
+    position: absolute;
+    text-align: center;
+    width: 20px;
+    height: 20px;
+    line-height: 23px;
+    left: 15px;
+    top: calc(50% - 21px);
+    font-size: 12px;
+    font-weight: 500;
+    font-family: var(--edubin-font-secondary);
+}
+.edubin-woo-mini-cart-total-price {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    margin-left: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+.edubin-woo-mini-cart-content {
+    right: -20px;
+    left: inherit;
+    width: 370px;
+    padding: 20px 28px 25px;
+}
+.edubin-mini-cart-items {
+    max-height: 450px;
+    overflow-y: auto;
+}
+.edubin-mini-cart-each-item, .edubin-mini-cart-item-thumb a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.edubin-mini-cart-each-item:not(:last-child) {
+    margin-bottom: 30px;
+}
+.edubin-mini-cart-item-thumb {
+    width: 95px;
+    padding-right: 15px;
+}
+.edubin-mini-cart-item-thumb img {
+    width: 75px;
+    height: 75px;
+    -o-object-fit: cover;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.edubin-mini-cart-product-name-quantity {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    margin-top: -2px;
+    color: var(--edubin-color-black);
+    font-size: 15px;
+}
+.edubin-mini-cart-product-name-quantity, .edubin-mini-cart-product-name-quantity a {
+    font-weight: 600;
+}
+.edubin-mini-cart-product-name-quantity a {
+    margin-bottom: 5px;
+    font-size: var(--edubin-font-size-b3);
+    line-height: 1.6;
+    color: var(--edubin-color-black);
+    font-family: var(--edubin-font-secondary);
+    padding-right: 8px;
+}
+.edubin-mini-cart-product-name-quantity a:hover {
+    color: var(--edubin-primary-color);
+}
+.edubin-mini-cart-product-name-quantity .quantity {
+    font-size: 15px;
+    font-weight: 400;
+}
+.edubin-mini-cart-each-item a.remove {
+    border: 0;
+    color: var(--edubin-color-body) !important;
+    background: transparent;
+    font-size: 26px;
+    margin-top: -5px;
+    font-size: 0;
+    position: relative;
+}
+.edubin-mini-cart-each-item a.remove:after {
+    position: absolute;
+    content: "\f13e";
+    font-family: 'flaticon_edubin';
+    right: 3px;
+    top: 6px;
+    font-size: 12px;
+}
+.edubin-mini-cart-each-item a.remove:hover:after {
+    color: var(--edubin-color-secondary);
+}
+a.remove_from_cart_button {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 24px;
+    margin-top: -7px;
+}
+.edubin-mini-cart-each-item .blockUI.blockOverlay {
+    background-color: inherit !important;
+}
+.edubin-mini-cart-each-item:first-child .blockUI.blockOverlay::before {
+    top: calc(50% - 18px);
+}
+.edubin-mini-cart-each-item .blockUI.blockOverlay::before {
+    position: absolute;
+    top: calc(50% - 10px);
+    left: 13px;
+    -webkit-animation: edubin-spin 1s ease-in-out infinite;
+    animation: edubin-spin 1s ease-in-out infinite;
+    content: '\f18f';
+    font-family: 'Flaticon_edubin';
+    line-height: 1;
+    font-size: 20px;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__total.total {
+    border-top: 3px double rgba(178, 187, 197, .3);
+    padding: 20px 0;
+    margin-top: 25px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--edubin-color-black);
+    line-height: 1;
+    margin-bottom: 0;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__total.total strong {
+    font-weight: 600;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__total.total span.woocommerce-Price-amount.amount {
+    margin-left: auto;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__buttons .button {
+    border-radius: 25px;
+    font-size: 14px;
+    height: 40px;
+    line-height: 40px;
+    color: var(--edubin-color-white);
+    padding: 0 36px;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__buttons .button.checkout {
+    margin-left: 10px !important;
+    background: var(--edubin-color-secondary);
+    position: relative;
+}
+.edubin-woo-mini-cart-inner p.woocommerce-mini-cart__buttons .button.checkout:hover {
+    background: var(--edubin-primary-color);
+}
+p.woocommerce-mini-cart__buttons {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    margin: 0px;
+}
+p.edubin-cart-empty-text, p.edubin-cart-shop-page-link {
+    margin: 0px;
+}
+p.edubin-cart-empty-text {
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: var(--edubin-heading-color);
+}
+.edubin-woo-mini-cart-inner .edubin-cart-empty-text {
+    font-weight: 500;
+    font-size: 18px;
+}
+.edubin-woo-mini-cart-inner .edubin-cart-empty-text strong {
+    font-weight: 500;
+}
+p.edubin-cart-shop-page-link a {
+    width: 100%;
+}
+p.edubin-cart-shop-page-link {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex;
+}
+.edubin-cart-empty-content {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+.edubin-woo-mini-cart-link {
+    cursor: pointer;
+    color: var(--edubin-link-color);
+}
+@media only screen and (max-width: 1199px) {
+    .edubin-woo-mini-cart-content {
+        display: none;
+    }
+    .edubin-woo-mini-cart-link {
+        height: 80px;
+        line-height: 90px;
+    }
+}
+@media only screen and (max-width: 570px) {
+    .edubin-woo-mini-cart-wrapper {
+        display: none;
+    }
+    .header-top-social-share {
+        display: none;
+    }
+}
+/**
+* -------------------
+* ## Widget CSS
+* -------------------
+*/
+
+#secondary, .widget {
+    word-break: break-word;
+}
+.nice-select {
+    float: none !important;
+    border-radius: 0 !important;
+    height: 50px !important;
+    line-height: 50px !important;
+    border-radius: 3px !important;
+}
+.nice-select::after {
+    right: 18px !important;
+    width: 5px !important;
+}
+.nice-select .list {
+    width: calc(100% + 2px) !important;
+    overflow-y: scroll !important;
+    max-height: 365px !important;
+    left: -1px;
+}
+.nice-select:active, .nice-select.open, .nice-select:focus {
+    border-color: var(--edubin-primary-color)
+}
+.widget .nice-select ul li, .nice-select ul li {
+    margin-top: 0 !important;
+    padding-bottom: 0px !important;
+    margin-bottom: 6px !important;
+    border-bottom: 0 !important;
+}
+.widget .nice-select .list li {
+    white-space: initial;
+}
+.widget_categories ul li.cat-item-none {
+    text-align: left;
+}
+.widget_archive ul li, .widget_categories ul li {
+    text-align: right;
+    display: block;
+    overflow: hidden;
+}
+.widget_archive ul li a, .widget_categories ul li a {
+    float: left;
+}
+.widget li, #secondary li, .widget_archive ul li, .widget_categories ul li, .widget_pages ul li, .widget_meta ul li, .widget_recent_comments ul li, .widget_recent_entries ul li, .widget_nav_menu ul li, .widget_recent_entries ul li {
+    color: var(--edubin-heading-color);
+    font-weight: var(--edubin-p-medium);
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: var(--edubin-font-size-b1);
+    line-height: var(--edubin-line-height-b1);
+}
+.widget .nice-select .list li, #secondary .nice-select .list li, .widget_archive .nice-select ul.list li, .widget_categories .nice-select ul.list li, .widget_pages .nice-select ul.list li, .widget_meta .nice-select ul.list li, .widget_recent_comments .nice-select ul.list li, .widget_recent_entries .nice-select ul.list li, .widget_nav_menu .nice-select ul.list li, .widget_recent_entries .nice-select ul.list li {
+    line-height: 40px;
+}
+.widget li a:hover, #secondary li a:hover, .widget_archive ul li a:hover, .widget_categories ul li a:hover, .widget_pages ul li a:hover, .widget_meta ul li a:hover, .widget_recent_comments ul li a:hover, .widget_recent_entries ul li a:hover, .widget_nav_menu ul li a:hover, .widget_recent_entries ul li a:hover {
+    color: var(--edubin-primary-color);
+}
+.widget li:last-child, #secondary li:last-child, .widget_archive ul li:last-child, .widget_categories ul li:last-child, .widget_pages ul li:last-child, .widget_meta ul li:last-child, .widget_recent_comments ul li:last-child, .widget_recent_entries ul li:last-child, .widget_nav_menu ul ul.sub-menu li:last-child, .widget_recent_entries ul li:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+.widget ul li.cat-item .category-count {
+    transition: inherit;
+    margin-left: 7px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    background: #f3f3f8;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 26px;
+    line-height: 28px;
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    transform: translateY(-1px);
+    padding: 0 3px !important;
+    right: 0;
+    top: 7px;
+}
+ul.product-categories li.cat-item .category-count {
+    float: right;
+}
+.widget_archive ul.children, .widget_categories ul.children, .widget_pages ul.children, .widget_meta ul.children, .widget_nav_menu ul ul.sub-menu {
+    margin-top: 10px;
+    padding-left: 20px !important;
+}
+.widget_archive ul.children li, .widget_categories ul.children li, .widget_pages ul.children li, .widget_meta ul.children li, .widget_nav_menu ul ul.sub-menu li {
+    padding-left: 0 !important;
+}
+.widget_archive ul.children li:last-child, .widget_categories ul.children li:last-child, .widget_pages ul.children li:last-child, .widget_meta ul.children li:last-child, .widget_nav_menu ul ul.sub-menu li:last-child {
+    border-bottom: 0px !important;
+}
+.widget ul {
+    list-style-type: none;
+}
+.widget ul li a {
+    text-decoration: none;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+    color: var(--edubin-heading-color);
+}
+.widget a{
+    text-decoration: none;
+    -webkit-transition: .3s;
+    -o-transition: .3s;
+    transition: .3s;
+     color: var(--edubin-link-color);
+}
+.widget.widget_rss ul li a.rsswidget {
+    font-weight: 700;
+}
+.widget select, .nice-select {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    background-color: #ffffff;
+    background-image: none;
+    font-family: var(--edubin-font-primary);
+    border: 1px solid #eee;
+    border-radius: 3px;
+    font-weight: 500;
+    font-size: 16px;
+}
+.nice-select span.current {
+    color: var(--edubin-heading-color);
+}
+.nice-select:after {
+    border-color: var(--edubin-heading-color);
+}
+.widget select option {
+    padding: 10px 0px;
+}
+.widget #wp-calendar tbody td, .widget #wp-calendar.table>thead>tr>th {
+    color: var(--edubin-heading-color);
+}
+.widget #wp-calendar.table>thead>tr>th {
+    font-weight: 600;
+    font-family: var(--edubin-font-secondary);
+}
+.widget_product_search .woocommerce-product-search, .widget_search form.search-form {
+    position: relative;
+}
+.widget_product_search .woocommerce-product-search label, .widget_search .search-form label {
+    display: block;
+}
+.widget_product_search .woocommerce-product-search button[type=submit], .widget_search .search-submit {
+    display: none;
+}
+.widget_product_tag_cloud .tagcloud, .widget_tag_cloud .tagcloud {
+    display: inline-block;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item, .widget_shopping_cart .edubin-mini-cart-each-item, .widget_products .product_list_widget li, .widget_top_rated_products .product_list_widget li, .widget_lp-widget-featured-courses .course-entry, .widget_lp-widget-recent-courses .course-entry, .widget_lp-widget-popular-courses .course-entry {
+    display: flex;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item .edubin-post-widget-thumb, .widget_shopping_cart .edubin-mini-cart-item-thumb, .widget_shopping_cart .edubin-mini-cart-item-thumb img, .widget_products .product_list_widget li img, .widget_top_rated_products .product_list_widget li img {
+    width: 100px;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item .edubin-post-widget-thumb, .widget_shopping_cart .edubin-mini-cart-item-thumb, .widget_products .product_list_widget li img, .widget_top_rated_products .product_list_widget li img {
+    padding-right: 0;
+    margin-right: 20px;
+}
+.widget_edubincore_lp_courses_widget .entry-title, .widget_edubincore_ld_courses_widget .entry-title, .widget_edubincore_tl_courses_widget .entry-title, .widget_edubincore_recent_posts_widget .entry-title {
+    margin-bottom: 5px;
+}
+.widget_edubincore_lp_courses_widget .entry-title a, .widget_edubincore_ld_courses_widget .entry-title a, .widget_edubincore_tl_courses_widget .entry-title a, .widget_edubincore_recent_posts_widget .entry-title a, .widget_shopping_cart .edubin-mini-cart-product-name-quantity a, .widget_products .product_list_widget li .product-title a, .widget_top_rated_products .product_list_widget li .product-title a {
+    color: var(--edubin-heading-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin-bottom: 0px;
+    font-weight: 600;
+    font-size: var(--edubin-h6);
+    line-height: var(--edubin-h6-lineHeight);
+}
+.widget_edubincore_lp_courses_widget .entry-title a:hover, .widget_edubincore_ld_courses_widget .entry-title a:hover, .widget_edubincore_tl_courses_widget .entry-title a:hover, .widget_edubincore_recent_posts_widget .entry-title a:hover, .widget_shopping_cart .edubin-mini-cart-product-name-quantity a:hover, .widget_products .product_list_widget li .product-title a:hover, .widget_top_rated_products .product_list_widget li .product-title a:hover {
+    color: var(--edubin-primary-color);
+}
+.edubin-course-cat-widget-each-item:last-child {
+    margin-bottom: 0;
+}
+.widget_edubincore_lp_courses_widget .entry-title, .widget_edubincore_ld_courses_widget .entry-title, .widget_edubincore_tl_courses_widget .entry-title {
+    margin-bottom: 8px;
+}
+.widget_products .product_list_widget li .product-title, .widget_top_rated_products .product_list_widget li .product-title {
+    width: 100%;
+    display: flex;
+}
+.widget_products .product_list_widget li ins, .widget_top_rated_products .product_list_widget li ins {
+    background: transparent;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .edubin-recent-course-price, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item .edubin-recent-course-price, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item .edubin-recent-course-price, .widget_products .product_list_widget li .woocommerce-Price-amount, .widget_top_rated_products .product_list_widget li .woocommerce-Price-amount {
+    font-weight: 600;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .edubin-recent-course-price .origin-price {
+    text-decoration: line-through;
+    margin-right: 2px;
+    display: none;
+}
+.widget_shopping_cart .edubin-mini-cart-each-item:first-child {
+    padding: 0 0 30px;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item, .widget_lp-widget-featured-courses .course-entry, .widget_lp-widget-recent-courses .course-entry, .widget_lp-widget-popular-courses .course-entry, .widget_shopping_cart .edubin-mini-cart-each-item, #secondary .widget_products .product_list_widget li, #secondary .widget_top_rated_products .product_list_widget li {
+    padding: 0 0 20px;
+    margin: 0 0 20px;
+    border-bottom: 1px solid var(--edubin-color-border);
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item:last-child, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item:last-child, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item:last-child, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item:last-child, .widget_lp-widget-featured-courses .course-entry:last-child, .widget_lp-widget-recent-courses .course-entry:last-child, .widget_lp-widget-popular-courses .course-entry:last-child, .widget_shopping_cart .edubin-mini-cart-each-item:last-child, .widget_products .product_list_widget li:last-child, .widget_top_rated_products .product_list_widget li:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom-width: 0;
+}
+.widget_shopping_cart p.woocommerce-mini-cart__total.total {
+    margin-top: 30px;
+}
+.widget_shopping_cart a.remove_from_cart_button {
+    margin-top: -4px;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb img, .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb img, .widget_edubincore_tl_courses_widget .edubin-recent-course-each-item .edubin-course-widget-thumb img, .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item .edubin-post-widget-thumb img, .widget_shopping_cart .edubin-mini-cart-item-thumb img, .widget_shopping_cart .edubin-mini-cart-item-thumb img, .widget_products .product_list_widget li img, .widget_top_rated_products .product_list_widget li img {
+    min-width: 80px;
+    max-width: 80px;
+    width: 80px;
+    display: flex;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.widget_edubincore_recent_posts_widget .edubin-recent-post-each-item .post-meta {
+    margin: 0px;
+    display: flex;
+}
+.widget_edubincore_recent_posts_widget .edubin-recent-post-each-item .post-meta i {
+    font-size: 16px;
+    padding-right: 10px;
+    position: relative;
+    color: var(--edubin-primary-color);
+}
+.widget_lp-widget-featured-courses .course-entry .course-cover, .widget_lp-widget-recent-courses .course-entry .course-cover, .widget_lp-widget-popular-courses .course-entry .course-cover {
+    min-width: 87px;
+    min-height: 87px;
+    display: flex;
+    margin-right: 20px;
+}
+.widget_lp-widget-featured-courses .course-entry .course-cover img, .widget_lp-widget-recent-courses .course-entry .course-cover img, .widget_lp-widget-popular-courses .course-entry .course-cover img {
+    width: 87px;
+    height: 87px;
+    display: flex;
+    object-fit: cover;
+}
+.widget_lp-widget-featured-courses .course-entry .course-cover a, .widget_lp-widget-recent-courses .course-entry .course-cover a, .widget_lp-widget-popular-courses .course-entry .course-cover a, .widget_products .product_list_widget li a, .widget_top_rated_products .product_list_widget li a {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.widget_lp-widget-featured-courses .course-entry .course-detail h3.course-title, .widget_lp-widget-recent-courses .course-entry .course-detail h3.course-title, .widget_lp-widget-popular-courses .course-entry .course-detail h3.course-title {
+    font-size: 18px;
+    line-height: 28px;
+    margin-bottom: 10px;
+}
+.widget_lp-widget-featured-courses .widget-footer, .widget_lp-widget-recent-courses .widget-footer, .widget_lp-widget-popular-courses .widget-footer {
+    display: flex;
+    justify-content: center;
+}
+.widget_lp-widget-featured-courses .widget-footer a.pull-right, .widget_lp-widget-recent-courses .widget-footer a.pull-right, .widget_lp-widget-popular-courses .widget-footer a.pull-right {
+    float: inherit;
+    padding: 10px 20px;
+    margin-top: 30px;
+    color: #ffffff;
+    border: 1px solid;
+}
+.widget_lp-widget-featured-courses .widget-footer a.pull-right:hover, .widget_lp-widget-recent-courses .widget-footer a.pull-right:hover, .widget_lp-widget-popular-courses .widget-footer a.pull-right:hover {
+    background-color: #ffffff;
+}
+.widget_edubincore_lp_courses_widget .edubin-recent-course-each-item:not(:last-child), .widget_edubincore_ld_courses_widget .edubin-recent-course-each-item:not(:last-child), .widget_edubincore_recent_posts_widget .edubin-recent-post-each-item:not(:last-child) {
+    margin-bottom: 20px;
+}
+.edubin-recent-post-each-item .post-meta-date {
+    font-size: 14px;
+    display: flex;
+    color: var(--edubin-color-body);
+    text-transform: uppercase;
+}
+.edubin-recent-post-each-item .post-meta-date i {
+    margin-right: 8px;
+    top: 5px;
+    position: relative;
+}
+.widget_edubincore_ld_courses_widget .edubin-recent-course-each-item .media-body, .widget_edubincore_lp_courses_widget .edubin-recent-course-each-item .media-body {
+    margin-top: -6px;
+}
+.woocommerce .edubin-woo-product-widget-details .star-rating {
+    margin: 10px 0;
+}
+.filter-widget .filter-search-widget, .edubin-search-box .search-form {
+    position: relative;
+}
+.filter-widget.widget-search input[type="text"], .widget.widget_product_search input[type="search"], .edubin-search-box .search-form input {
+    border: 0 none;
+    background: #ffffff;
+    height: 45px;
+    width: 100%;
+    border-radius: 100px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 22px;
+    padding: 0 20px 0 45px;
+    font-family: var(--edubin-font-primary);
+    border: 1px solid var(--edubin-color-border);
+}
+.filter-widget.widget-search .filter-search-widget:after, .widget_product_search .woocommerce-product-search:after, .edubin-search-box .search-form .search-button {
+    position: absolute;
+    top: 0;
+    background-color: transparent;
+    border: 0 none;
+    height: 100%;
+    text-align: center;
+    color: var(--edubin-color-body);
+    font-size: 18px;
+    border-radius: 0;
+    line-height: 45px;
+    padding: 0;
+    left: 20px;
+}
+.filter-widget.widget-search .filter-search-widget:after, .widget_product_search .woocommerce-product-search:after {
+    font-family: 'flaticon_edubin' !important;
+    content: "\f129";
+    font-size: 15px;
+}
+/* Header mini-cart remove button loading */
+
+.tutor-cart-remove-button.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* Cart page remove button loading */
+
+.tutor-btn.tutor-btn-link.tutor-cart-remove-button.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+    color: #999 !important;
+}
+/*===== Row columns ordering =====*/
+
+@media (max-width: 991.98px) {
+    .edubin-order-row {
+        display: flex;
+        flex-direction: column;
+    }
+    .edubin-order-first {
+        order: 1;
+    }
+    .edubin-order-last {
+        order: 2;
+    }
+}
+@media (min-width: 992px) {
+    .edubin-order-row {
+        display: flex;
+        flex-direction: row;
+    }
+    .edubin-order-first {
+        order: 2;
+    }
+    .edubin-order-last {
+        order: 1;
+    }
+}
+

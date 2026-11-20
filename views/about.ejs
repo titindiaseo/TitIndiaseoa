@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'About Us', tagline: 'Industry Ready Since ' + site.founded }) %>
+
+<section class="section">
+  <div class="container split split--even">
+    <div class="split__media">
+      <img src="/wp-content/uploads/2025/05/tit-india-about-why-choose.jpg" alt="Students at Trinkets Institute of Technology" loading="lazy" width="600" height="450" class="rounded">
+    </div>
+    <div>
+      <span class="eyebrow">About Trinkets Institute of Technology</span>
+      <h2>Bridging the gap between academia and industry</h2>
+      <p>Trinkets Institute of Technology Pvt. Ltd. was established in <%= site.founded %> and is an ISO 9001:2015 certified institute. We train engineers for careers in the oil &amp; gas, petrochemical and construction industries.</p>
+      <p>The institute is aligned with <strong>Trinkets Engineering &amp; Design Consultants LLP</strong>, which keeps our training rooted in real project work. Our streams cover Piping, Process, Electrical and Civil &amp; Construction Engineering, and our aim is simple: to produce industry-ready graduates.</p>
+      <p class="signature"><strong>Umesh Bhatkar</strong><br><span class="muted">Director</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container grid grid--2">
+    <div class="card card--pad">
+      <h3>Our Mission</h3>
+      <p>To help people with strong potential build rewarding careers in design engineering and construction through practical, industry-led training.</p>
+    </div>
+    <div class="card card--pad">
+      <h3>Our Vision</h3>
+      <p>To lead engineering design education in the sectors that matter most – across India and internationally – with a special focus on structural, piping and plant engineering.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats__grid">
+    <% stats.forEach(s => { %><div class="stat"><strong><span class="js-count" data-to="<%= s.value %>"><%= s.value %></span><%= s.suffix %></strong><span><%= s.label %></span></div><% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why Us</span><h2>Why Choose Trinkets?</h2></div>
+    <div class="grid grid--4">
+      <% [
+        ['Expert Teachers', 'Faculty are industry experts with academic credentials and hands-on project experience.', 'teacher.gif'],
+        ['Trusted Certifications & Accreditation', 'ISO 9001:2015 certified training with certificates and testimonials employers trust.', 'certificate.gif'],
+        ['Expertise and Impact', 'Explore different industries and build practical engineering skills on live projects.', 'training.gif'],
+        ['Best Distance Learning', 'Distance students receive complete study material in online or offline formats.', 'online-education.gif'],
+      ].forEach(([t, d, i]) => { %>
+        <div class="feature feature--light"><img src="/wp-content/uploads/2025/05/<%= i %>" alt="" width="56" height="56" loading="lazy"><h3><%= t %></h3><p><%= d %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split split--even">
+    <div>
+      <span class="eyebrow">Get Started</span>
+      <h2>Talk to a career counsellor</h2>
+      <p>Not sure which course fits you? Share your details and our counsellor will call you to discuss your background, goals and the right programme.</p>
+      <a class="btn btn--outline" href="/our-courses/">Browse Courses</a>
+    </div>
+    <div class="card card--form"><%- include('partials/enquiry-form', { formId: 'about' }) %></div>
+  </div>
+</section>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

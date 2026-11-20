@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<%- include('../partials/page-banner', { title: 'My Account' }) %>
+<section class="section">
+  <div class="container account">
+    <div class="card card--pad">
+      <h2>Hello, <%= user.name %></h2>
+      <p class="muted"><%= user.email %> · <%= user.staff ? 'Administrator' : 'Student' %></p>
+      <% if (user.staff) { %><p><a class="btn btn--primary btn--sm" href="/admin/">Open admin dashboard</a></p><% } %>
+      <form class="form" action="/my-account/" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="field"><span>Display name</span><input name="name" value="<%= user.name %>" maxlength="100"></label>
+        <h3>Change password</h3>
+        <label class="field"><span>Current password</span><input type="password" name="current_password" autocomplete="current-password"></label>
+        <label class="field"><span>New password</span><input type="password" name="new_password" minlength="6" autocomplete="new-password"></label>
+        <button class="btn btn--primary" type="submit">Save changes</button>
+        <a class="btn btn--outline" href="/logout/">Sign out</a>
+      </form>
+    </div>
+    <div class="card card--pad">
+      <h2>My Enquiries</h2>
+      <% if (!enquiries.length) { %><p class="muted">No enquiries yet. <button type="button" class="link" data-open="enquiry-modal">Make an enquiry</button></p><% } %>
+      <ul class="side-list"><% enquiries.forEach(e => { %><li><strong><%= e.course %></strong> <span class="muted">· <%= new Date(e.createdAt).toLocaleDateString('en-IN') %> · <%= e.status %></span></li><% }) %></ul>
+      <h2>My Curriculum Downloads</h2>
+      <% if (!curriculum.length) { %><p class="muted">None yet.</p><% } %>
+      <ul class="side-list"><% curriculum.forEach(e => { %><li><a href="/courses/<%= e.courseSlug %>/curriculum/?r=<%= e.id %>"><%= e.course %></a></li><% }) %></ul>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

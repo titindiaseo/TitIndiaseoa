@@ -1,0 +1,81 @@
+<%- include('_top', { title: 'Leads' }) %>
+<%
+  const formName = (k) => (forms.find((x) => x.key === k) || {}).name || k;
+  const base = '/admin/leads/';
+  const here = base + (qs(f, { page }) ? '?' + qs(f, { page }) : '');
+%>
+
+<div class="adm-tabs">
+  <a href="<%= base %>?<%= qs({ ...f, status: '', starred: false, unread: false }) %>" class="<%= !f.status && !f.starred && !f.unread ? 'is-active' : '' %>">All</a>
+  <a href="<%= base %>?<%= qs({ ...f, status: '', starred: false, unread: true }) %>" class="<%= f.unread ? 'is-active' : '' %>">Unread<% if (unreadCount) { %> <span class="adm-badge"><%= unreadCount %></span><% } %></a>
+  <a href="<%= base %>?<%= qs({ ...f, status: '', unread: false, starred: true }) %>" class="<%= f.starred ? 'is-active' : '' %>">★ Starred</a>
+  <% STATUSES.forEach(st => { %><a href="<%= base %>?<%= qs({ ...f, status: st.key, starred: false, unread: false }) %>" class="<%= f.status === st.key ? 'is-active' : '' %>"><%= st.label %></a><% }) %>
+</div>
+
+<form class="adm-filters adm-card" method="get" action="<%= base %>">
+  <input type="search" name="q" value="<%= f.q %>" placeholder="Search name, phone, email, course…" aria-label="Search">
+  <select name="form" aria-label="Form">
+    <option value="">All forms</option>
+    <% forms.forEach(fm => { %><option value="<%= fm.key %>"<%= f.form === fm.key ? ' selected' : '' %>><%= fm.name %> (<%= fm.total %>)</option><% }) %>
+  </select>
+  <select name="range" aria-label="Date range">
+    <% RANGES.forEach(([k, l]) => { %><option value="<%= k %>"<%= f.range === k ? ' selected' : '' %>><%= l %></option><% }) %>
+  </select>
+  <label class="adm-date">From <input type="date" name="from" value="<%= f.from %>"></label>
+  <label class="adm-date">To <input type="date" name="to" value="<%= f.to %>"></label>
+  <% if (f.status) { %><input type="hidden" name="status" value="<%= f.status %>"><% } %>
+  <% if (f.starred) { %><input type="hidden" name="starred" value="1"><% } %>
+  <% if (f.unread) { %><input type="hidden" name="unread" value="1"><% } %>
+  <button class="adm-btn adm-btn--primary">Filter</button>
+  <% if (qs(f)) { %><a class="adm-btn adm-btn--ghost" href="<%= base %>">Reset</a><% } %>
+  <a class="adm-btn adm-btn--ghost adm-ml-auto" href="/admin/leads/export.csv?<%= qs(f) %>">⬇ Export CSV</a>
+</form>
+
+<form method="post" action="/admin/leads/bulk" class="adm-card adm-card--flush">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_back" value="<%= here %>">
+  <div class="adm-bulk">
+    <strong><%= total %></strong>&nbsp;lead<%= total === 1 ? '' : 's' %><%= f.form ? ' in ' + formName(f.form) : '' %>
+    <span class="adm-bulk__actions">
+      <select name="action" aria-label="Bulk action">
+        <option value="">Bulk actions…</option>
+        <option value="read">Mark as read</option><option value="unread">Mark as unread</option>
+        <option value="star">Star</option><option value="unstar">Remove star</option>
+        <optgroup label="Set status"><% STATUSES.forEach(st => { %><option value="status:<%= st.key %>"><%= st.label %></option><% }) %></optgroup>
+        <% if (isSuper) { %><option value="delete">Delete permanently</option><% } %>
+      </select>
+      <button class="adm-btn adm-btn--sm js-confirm-bulk">Apply</button>
+    </span>
+  </div>
+  <div class="adm-table-wrap">
+    <table class="adm-table adm-table--leads">
+      <thead><tr>
+        <th class="chk"><input type="checkbox" class="js-check-all" aria-label="Select all"></th>
+        <th class="star"></th><th>Name</th><th>Contact</th><th>Course / Form</th><th>Status</th><th>Received</th>
+      </tr></thead>
+      <tbody>
+        <% if (!rows.length) { %><tr><td colspan="7" class="adm-empty">No leads match these filters.</td></tr><% } %>
+        <% rows.forEach(l => { const st = statusInfo(l.status); %>
+          <tr class="<%= l.read ? '' : 'is-unread' %> js-row-link" data-href="/admin/leads/<%= l.id %>/">
+            <td class="chk"><input type="checkbox" name="ids" value="<%= l.id %>" aria-label="Select <%= l.name %>"></td>
+            <td class="star"><%= l.starred ? '★' : '' %></td>
+            <td><a class="adm-strong" href="/admin/leads/<%= l.id %>/"><%= l.name || '(no name)' %></a><% if (!l.read) { %> <span class="adm-dot" title="Unread"></span><% } %></td>
+            <td class="adm-contact"><% if (l.phone) { %><a href="tel:<%= l.phone.replace(/[^\d+]/g, '') %>"><%= l.phone %></a><% } %><% if (l.email) { %><a href="mailto:<%= l.email %>"><%= l.email %></a><% } %></td>
+            <td><span><%= l.course || '–' %></span><small class="adm-muted adm-block"><%= l.formName %></small></td>
+            <td><span class="adm-status" style="--c:<%= st.color %>"><%= st.label %></span></td>
+            <td class="adm-muted" title="<%= fmtDate(l.createdAt) %>"><%= ago(l.createdAt) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</form>
+
+<% if (pages > 1) { %>
+  <nav class="adm-pager" aria-label="Pages">
+    <% if (page > 1) { %><a href="<%= base %>?<%= qs(f, { page: page - 1 }) %>">‹ Prev</a><% } %>
+    <span>Page <%= page %> of <%= pages %></span>
+    <% if (page < pages) { %><a href="<%= base %>?<%= qs(f, { page: page + 1 }) %>">Next ›</a><% } %>
+  </nav>
+<% } %>
+
+<%- include('_bottom') %>

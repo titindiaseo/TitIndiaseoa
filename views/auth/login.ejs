@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<section class="section">
+  <div class="container auth-box card card--form">
+    <h1>Sign in</h1>
+    <!-- <p class="muted">Don't have an account? <a href="#">Sign up</a></p> -->
+    <% if (typeof message !== 'undefined' && message) { %><div class="alert alert--<%= ok ? 'success' : 'error' %>"><%= message %></div><% } %>
+    <%- include('../partials/login-form', { formId: 'p-login' }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

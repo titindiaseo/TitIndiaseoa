@@ -1,0 +1,5 @@
+<ul class="social">
+  <% [['facebook','Facebook'],['x','X'],['youtube','YouTube'],['whatsapp','WhatsApp'],['linkedin','LinkedIn'],['instagram','Instagram']].forEach(([k, label]) => { %>
+    <li><a href="<%= site.social[k] %>" target="_blank" rel="noopener" aria-label="<%= label %>"><%- include('icon', { name: k }) %></a></li>
+  <% }) %>
+</ul>

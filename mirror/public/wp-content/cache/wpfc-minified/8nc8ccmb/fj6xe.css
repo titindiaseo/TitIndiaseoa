@@ -1,0 +1,1461 @@
+.tpc-header-top-bar {
+background-color: #1f2432;
+color: var(--edubin-color-white);
+font-family: var(--edubin-font-secondary);
+font-size: 14px;
+line-height: 46px;
+font-weight: 500;
+}
+.tpc-header-top-bar a {
+color: var(--edubin-color-white);
+}
+.tpc-header-top-bar a:hover {
+color: var(--edubin-color-secondary);
+}
+.tpc-top-bar-style-1 .edubin-container-fluid {
+padding-left: 90px;
+padding-right: 90px;
+}
+.tpc-header-top-bar .header-top-left, .tpc-header-top-bar .header-top-right, .edubin-header-top-content {
+display: flex;
+justify-content: space-between;
+}
+@media only screen and (max-width: 991px) {
+.tpc-header-top-bar .header-top-left, .tpc-header-top-bar .header-top-right, .edubin-header-top-content {
+justify-content: center;
+}
+}
+.tpc-header-top-bar .header-top-message a {
+color: var(--edubin-color-secondary);
+margin-left: 2px;
+text-decoration: underline;
+}
+.tpc-header-top-bar .header-top-message a:hover {
+color: var(--edubin-primary-color);
+}
+.tpc-header-top-bar .header-top-message marquee {
+line-height: initial;
+position: relative;
+top: 7px;
+color: rgba(255, 255, 255, 0.7);
+}
+.edubin-header-right-side .header-top-social-share {
+position: relative;
+top: 4px;
+}
+.theme-header-4 .header-top-social-share {
+padding-right: 20px;
+}
+.tpc-header-top-bar .header-top-right {
+margin: 0 -30px;
+}
+.tpc-header-top-bar .header-top-right>div {
+padding-left: 25px;
+margin-left: 25px;
+}
+.tpc-header-top-bar .header-top-left>div {
+padding-right: 20px;
+margin-right: 20px;
+}
+.tpc-header-top-bar .header-top-left>div:last-child {
+padding-right: 0;
+margin-right: 0;
+}
+.tpc-header-top-bar .header-top-left>div, .tpc-header-top-bar .header-top-right>div {
+position: relative;
+}
+.tpc-header-top-bar .header-top-right>div:before {
+content: "";
+height: 20px;
+width: 1px;
+background-color: rgba(255, 255, 255, 0.5);
+position: absolute;
+top: 50%;
+-webkit-transform: translateY(-50%);
+-ms-transform: translateY(-50%);
+transform: translateY(-50%);
+left: 0;
+}
+.tpc-header-top-bar .header-top-right>.header-top-social-share:before {
+display: none;
+}
+.tpc-header-top-bar .header-top-right>.header-top-social-share {
+padding-left: 0;
+margin-left: 0;
+top: -4px;
+}
+.tpc-header-top-bar .header-top-right>div:last-child:after {
+display: none;
+}
+.tpc-header-top-bar i {
+font-size: 15px;
+color: var(--edubin-color-secondary);
+padding-right: 10px;
+position: relative;
+top: 4px;
+}
+.tpc-header-top-bar a.main-header-btn.top-text-btn {
+color: var(--edubin-primary-color);
+}
+.tpc-header-top-bar .main-header-btn.top-text-btn i {
+padding-left: 6px;
+}
+.tpc-header-top-bar .main-header-btn.top-text-btn:hover i {
+color: #fff;
+}
+.tpc-header-top-bar .header-top-social-share a i {
+color: #fff;
+font-size: 13px;
+padding-right: 0;
+transition: .3s;
+}
+.tpc-header-top-bar .header-top-social-share a:hover i {
+color: rgba(255, 255, 255, 0.7);
+}
+.tpc-header-top-bar .header-top-social-share a i.flaticon-youtube-logotype {
+font-size: 16px;
+}
+.tpc-header-top-bar .header-top-social-share a i.flaticon-facebook {
+font-size: 15px;
+}
+.header-top-social-share span {
+padding-left: 20px;
+color: #fff;
+}
+.tpc-header-top-bar.tpc-top-bar-style-2 {
+background-color: #08294d;
+}
+.tpc-header-top-bar.tpc-top-bar-style-2 a {
+color: #fff;
+}
+.tpc-header-top-bar.tpc-top-bar-style-2 a:hover {
+color: rgba(255, 255, 255, 0.7);
+}
+.tpc-header-top-bar.tpc-top-bar-style-2 i {
+color: #fff;
+}
+.tpc-top-bar-style-2 .header-top-left>div {
+position: relative;
+}
+.tpc-top-bar-style-2 .header-top-left>div:after {
+background-color: rgba(255, 255, 255, 0.5);
+height: 20px;
+content: "";
+width: 1px;
+position: absolute;
+top: 50%;
+-webkit-transform: translateY(-50%);
+-ms-transform: translateY(-50%);
+transform: translateY(-50%);
+right: 0;
+}
+.tpc-top-bar-style-2.tpc-header-top-bar .header-top-right {
+margin: 0;
+}
+.tpc-top-bar-style-2 .header-top-left>div:last-child:after {
+display: none;
+}
+.tpc-header-top-bar a.edu-btn.btn-small {
+border-radius: 1px;
+font-weight: 500;
+color: var(--edubin-color-white);
+height: 36px;
+line-height: 36px;
+padding: 0 17px;
+font-size: 14px;
+top: 5px;
+}
+.tpc-header-top-bar a.edu-btn:after {
+border-radius: 0;
+}
+.tpc-header-top-bar.tpc-top-bar-style-2 a.edu-btn i {
+color: var(--edubin-color-white);
+margin-left: 6px;
+font-size: 13px;
+padding: 0;
+}
+.header-top-right a.tpc-login-register-popup-trigger { position: relative;
+}
+.edubin-header-sticky-active .tpc-header-top-bar {
+display: none;
+}
+@media only screen and (max-width: 1450px) {
+.tpc-top-bar-style-1 .edubin-container-fluid {
+padding-left: 30px;
+padding-right: 30px;
+}
+}
+@media only screen and (max-width: 1350px) {
+.tpc-header-top-bar .header-top-social-share {
+display: none;
+}
+}
+@media only screen and (max-width: 1199px) {
+.tpc-top-bar-style-1 .edubin-container-fluid {
+padding-left: 15px;
+padding-right: 15px;
+}
+.tpc-header-top-bar .header-top-right>div {
+padding-left: 15px;
+padding-right: 15px;
+}
+.tpc-header-top-bar .header-top-right {
+margin: 0 -15px;
+}
+}  .tpc-header-top-bar.tpc-top-bar-style-3 {
+line-height: 49px;
+height: 48px;
+}
+.tpc-top-bar-style-3 .edubin-header-top-content {
+justify-content: center;
+display: inherit;
+}
+.tpc-top-bar-style-3 .tpc-header-top-bar {
+line-height: 55px;
+}
+.tpc-top-bar-style-3 .header-top-message marquee {
+font-size: 16px;
+font-weight: inherit;
+} .edubin-mobile-menu-nav-wrapper.edubin-mobile-menu-visible {
+opacity: 1;
+left: 0;
+overflow-y: auto;
+z-index: 1020;
+pointer-events: all;
+}
+.edubin-filter-active-overlay, .edubin-mobile-menu-overlay, .edubin-elementor-mobile-menu-overlay {
+z-index: 9;
+position: fixed;
+content: "";
+width: 100%;
+height: 100%;
+position: fixed;
+top: 0;
+bottom: 0;
+left: 0;
+right: 0;
+background-color: rgba(0, 0, 0, 0.8);
+visibility: hidden;
+opacity: 0;
+transition: opacity .5s ease-out;
+}
+.tpc-body-filter-sidebar-active .edubin-filter-active-overlay, .edubin-mobile-menu-active .edubin-mobile-menu-overlay, .edubin-mobile-menu-active .edubin-elementor-mobile-menu-overlay {
+visibility: visible;
+opacity: 1;
+}
+.edubin-mobile-menu-nav-wrapper {
+position: fixed;
+overflow-y: auto;
+top: 0;
+width: 350px;
+padding: 0px;
+height: 100%;
+display: block;
+z-index: 0;
+box-shadow: 0px 10px 30px rgb(0 0 0 / 6%);
+background: var(--edubin-color-white);
+opacity: 0;
+left: -150px;
+transition: all .5s ease-out;
+pointer-events: none;
+}
+.edubin-mobile-menu-nav-wrapper .responsive-header-top {
+display: flex;
+border-bottom: 1px solid var(--edubin-color-border);
+align-items: center;
+justify-content: space-between;
+padding: 15px 20px;
+}
+.edubin-mobile-menu-nav-wrapper ul li, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) ul.edubin-elementor-mobile-menu-item li {
+margin: 0;
+padding: 0;
+}
+.edubin-mobile-menu-nav-wrapper ul li a, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) ul.edubin-elementor-mobile-menu-item>li>a {
+padding: 8px 0;
+display: block;
+font-size: 16px;
+font-weight: 500;
+position: relative;
+}
+.edubin-mobile-menu-nav-wrapper ul li+li, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) ul.edubin-elementor-mobile-menu-item li+li {
+border-top: 1px solid var(--edubin-color-border);
+}
+.edubin-mobile-menu-nav-wrapper ul li.menu-item-has-children>a .edubin-menu-icon, .edubin-elementor-mobile-menu-nav-wrapper .edubin-mobile-menu-nav-wrapper ul li.menu-item-has-children>a .edubin-menu-icon {
+position: absolute;
+right: 0;
+top: 50%;
+transform: translateY(-50%);
+transition: all 0.3s ease-out;
+font-size: 18px;
+}
+@media only screen and (max-width: 1200px) {
+.edubin-mobile-menu-active .edubin-header-area.edubin-navbar-expand-lg ul li:not(.mega-menu) ul.edubin-dropdown-menu li.menu-item-has-children a .edubin-menu-icon {
+font-size: 16px;
+right: 10px;
+transform: rotate(0deg) translateY(-50%);
+}
+}
+.edubin-mobile-menu-nav-wrapper ul li.menu-item-has-children>a[aria-expanded="true"]::after {
+content: "\f1af";
+}
+.edubin-elementor-mobile-menu-close {
+display: flex;
+justify-content: flex-end;
+padding: 10px 20px 0 0;
+}
+.edubin-elementor-mobile-hamburger-menu a:focus, .edubin-mobile-hamburger-menu a:focus, .edubin-mobile-menu-close a:focus, .edubin-elementor-mobile-menu-close a:focus, .edubin-mobile-menu-nav-wrapper ul li a:focus, .edubin-header-area ul.edubin-navbar-nav li a:focus, .widget ul li a:focus, .widget a:focus {
+outline: none;
+}
+.edubin-mobile-menu-nav-wrapper ul {
+margin: 0;
+list-style: none;
+}
+.edubin-mobile-menu-nav-wrapper ul li ul {
+padding-left: 15px;
+}
+.edubin-mobile-menu-close a, .edubin-elementor-mobile-menu-close a {
+position: relative;
+z-index: 2;
+top: 0;
+left: 0;
+background: #ebebeb;
+border: 0 none;
+color: var(--edubin-heading-color);
+width: 40px;
+height: 40px;
+font-size: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 100%;
+box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.06);
+}
+.edubin-mobile-menu, .edubin-mobile-menu-item, .edubin-elementor-mobile-menu-item {
+display: none;
+}
+.edubin-mobile-menu-nav-wrapper ul.edubin-mobile-menu-item, .edubin-header-area ul.edubin-elementor-mobile-menu-item {
+padding: 15px 20px;
+}
+.edubin-mobile-menu-close a i {
+font-size: 14px;
+transition: transform 0.4s ease, color 0.3s ease;
+}
+.edubin-mobile-menu-close a:active i {
+transform: scale(0.8) rotate(90deg);
+color: var(--edubin-primary-color);
+}
+@media screen and (max-width: 350px) {
+.edubin-mobile-menu-nav-wrapper {
+width: 100%;
+}
+}
+.edubin-elementor-nav-menu-wrapper .edubin-mobile-menu-nav-wrapper.edubin-mobile-menu-visible {
+overflow-y: inherit;
+}
+.edubin-elementor-nav-menu-wrapper ul#edubin-elementor-mobile-menu-item {
+background: #fff;
+}
+.edubin-elementor-nav-menu-wrapper .edubin-elementor-mobile-menu-overlay {
+height: 100vh;
+} .edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul {
+display: flex;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li {
+display: block;
+margin: 0 0px;
+width: 240px;
+border: none;
+padding: 0 15px;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li>a {
+border-bottom: 1px solid var(--edubin-color-border);
+border-radius: 0;
+font-size: var(--edubin-font-size-b2);
+line-height: 1.5;
+font-size: 15px;
+margin-bottom: 5px;
+}
+.edubin-mobile-menu-nav-wrapper li.mega-menu.hide-header>ul.edubin-dropdown-menu>li>a, .edubin-header-area ul.edubin-navbar-nav li.mega-menu.hide-header>ul.edubin-dropdown-menu>li>a {
+display: none;
+}
+.edubin-header-area .edubin-mobile-menu-nav-wrapper li.mega-menu.hide-header>ul {
+padding-left: 0;
+}
+.edubin-mobile-menu-nav-wrapper li.mega-menu.hide-header.mm-active .mm-collapse, .edubin-mobile-menu-nav-wrapper li.mega-menu.hide-header.mm-active .mm-collapse:not(.mm-show) {
+display: block;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li>a:hover {
+color: #272727;
+background-color: inherit;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li ul {
+position: relative;
+width: 100%;
+left: inherit;
+-webkit-box-shadow: none;
+box-shadow: none;
+background: inherit;
+padding-top: 10px;
+padding-bottom: 10px;
+top: 0;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li ul li {
+padding: 0;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu ul {
+padding-bottom: 5px;
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu:hover ul {
+opacity: 1;
+visibility: visible;
+-webkit-transform: scaleY(1);
+transform: scaleY(1);
+}
+@media (min-width: 1200px) {
+.edubin-mega-menu-inner {
+overflow: hidden;
+max-height: 70vh;
+overflow-y: scroll;
+scrollbar-width: none;
+scroll-behavior: smooth;
+}
+} .edubin-header-area i.flaticon-more {
+font-size: 20px;
+top: 5px;
+position: relative;
+}
+@media screen and (max-width: 1199px) {
+.edubin-header-area.edubin-navbar .site-branding, .edubin-mobile-menu .edubin-mobile-hamburger-menu {
+height: 80px;
+line-height: 80px;
+}
+.edubin-header-area .edubin-theme-nav.edubin-navbar-collapse {
+display: none;
+}
+nav.main-navigation.edubin-navbar-collapse.edubin-elementor-nav {
+display: none;
+}
+.edubin-header-area .quote-icon.edubin-theme-nav-responsive {
+display: block;
+}
+.edubin-mobile-menu {
+display: block;
+}
+.edubin-default-header-nav {
+display: flex;
+justify-content: flex-end;
+}
+.edubin-mobile-menu-item, .edubin-elementor-mobile-menu-item {
+display: block;
+}
+.edubin-mobile-menu .edubin-mobile-menu-nav-wrapper .logo-wrapper .site-white-logo {
+display: none;
+}
+}
+@media screen and (max-width: 991px) {
+.edubin-header-area .edubin-container {
+position: relative;
+}
+.edubin-header-area>.edubin-container, .edubin-header-area>.edubin-container-fluid {
+-ms-flex-align: flex-start;
+-webkit-box-align: start;
+align-items: flex-start;
+}
+.edubin-comment-list li>ol.children {
+margin-left: 15px;
+}
+.edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-header-area ul.edubin-navbar-nav>li>a {
+padding: 0 10px;
+}
+aside#secondary.widget-area {
+margin-top: 30px;
+}
+}
+@media screen and (max-width: 782px) {
+body.admin-bar .edubin-mobile-menu-nav-wrapper {
+padding: 46px 0px 0px;
+}
+body.admin-bar .edubin-sticky-header-wrapper.edubin-header-sticky-active, body.admin-bar .site-header.edubin-header-sticky-active {
+top: 46px;
+}
+}
+@media screen and (max-width: 600px) {
+body.admin-bar .edubin-mobile-menu-nav-wrapper {
+padding: 0px;
+}
+} .edubin-dark-header .edubin-header-area {
+background: #000;
+}
+.edubin-dark-header .edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-dark-header .edubin-header-area ul.edubin-navbar-nav>li>a {
+color: #fff;
+}
+.edubin-dark-header .edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a:before {
+color: #fff;
+}
+.edubin-dark-header .edubin-header-area .header-quote .quote-icon a i, .edubin-dark-header .edubin-header-area .header-quote .quote-icon button i {
+color: #fff;
+}
+.edubin-dark-header a.edubin-woo-mini-cart-link {
+color: #fff;
+}
+.edubin-dark-header .site-white-logo, .edubin-dark-header .edubin-header-sticky-active.white-logo-enable .site-white-logo, .edubin-dark-header .white-logo-enable .site-main-logo {
+display: block;
+}
+.edubin-dark-header a.navbar-brand.site-main-logo {
+display: none;
+}
+.edubin-dark-header .edubin-header-area .header-category {
+border-left: 1.5px solid #2b2b2b;
+border-right: 1.5px solid #2b2b2b;
+}
+@media only screen and (max-width: 1450px) {
+.edubin-header-area .header-category {
+display: none;
+}
+.theme-header-1 .edubin-container-fluid, .theme-header-2 .edubin-container-fluid, .theme-header-3 .edubin-container-fluid {
+padding-left: 30px;
+padding-right: 30px;
+}
+.edu-header-search-field .inner input {
+max-width: 150px;
+}
+}
+.edubin-dark-header .edu-header-search-field .inner input {
+color: #fff;
+}
+.edubin-dark-header .edubin-header-area i.flaticon-more {
+color: #fff;
+}
+.edubin-dark-header .edu-header-search-field i {
+color: #fff;
+} .theme-header-5 .edubin-navbar-expand-lg .edubin-navbar-collapse {
+justify-content: center;
+} .header-breadcrumb {
+position: relative;
+}
+.header-breadcrumb ul {
+justify-content: center;
+padding: 0;
+margin: 0;
+}
+.header-breadcrumb ul li {
+display: inline-block;
+margin: 0;
+padding: 0;
+border: none;
+background: transparent;
+text-indent: 0;
+}
+.header-breadcrumb ul li, .header-breadcrumb ul li a {
+font-size: 15px;
+font-family: var(--edubin-font-secondary);
+}
+.header-breadcrumb ul li:after {
+content: "\002F";
+padding: 0 0.5em;
+margin: 0;
+}
+.header-breadcrumb ul li:last-of-type::after {
+display: none;
+}
+.edubin-breadcrumb ul.breadcrumb {
+display: inline-flex;
+margin-bottom: 0;
+padding-left: 0;
+}
+.edubin-breadcrumb ul li:after {
+content: "\f140";
+font-family: "Flaticon_edubin";
+position: absolute;
+right: 9px;
+font-size: 8px;
+font-weight: var(--edubin-p-bold);
+}
+.edubin-breadcrumb ul li:last-child::after {
+display: none;
+}
+.edubin-breadcrumb ul li {
+padding-top: 0;
+margin-top: 0;
+margin-bottom: 0;
+}
+.edubin-breadcrumb ul li:not(:last-child) {
+padding-right: 25px;
+position: relative;
+}
+.header-top-message {
+text-align: center;
+} .edubin-header-area .main-navigation ul ul.edubin-dropdown-menu {
+min-width: 270px;
+height: auto;
+position: absolute;
+top: 90%;
+left: 0;
+z-index: 90;
+opacity: 0;
+visibility: hidden;
+text-align: left;
+padding: 20px 0 25px;
+-webkit-transition: all .3s ease 0s;
+-o-transition: all .3s ease 0s;
+transition: all .3s ease 0s;
+background-color: var(--edubin-color-white);
+box-shadow: 0 6px 12px rgba(0, 0, 0, 0.07);
+border-top: 3px solid var(--edubin-primary-color);
+pointer-events: none;
+}
+.edubin-header-area .main-navigation ul .menu-align-right .edubin-mega-menu, .edubin-header-area .main-navigation ul .menu-align-right ul.edubin-dropdown-menu {
+left: inherit;
+right: 0;
+}
+.edubin-header-area .main-navigation ul>li:hover>.edubin-mega-menu, .edubin-header-area .main-navigation ul>li:hover>ul.edubin-dropdown-menu {
+opacity: 1;
+visibility: visible;
+top: 100%;
+pointer-events: auto;
+}
+.edubin-header-area .main-navigation ul>li>ul.edubin-dropdown-menu>li ul, .edubin-header-area .main-navigation ul>li>ul.edubin-dropdown-menu>li:hover ul {
+left: 100%;
+}
+.edubin-header-area .main-navigation ul>li>ul.edubin-dropdown-menu>li:hover ul {
+top: -13px;
+}
+.edubin-header-area.edubin-navbar .site-branding {
+display: -webkit-box;
+display: -ms-flexbox;
+display: flex;
+-webkit-box-align: center;
+-ms-flex-align: center;
+align-items: center;
+height: 100%;
+transition: min-height 1s ease !important;
+}
+.responsive-header-logo h1, .edubin-header-area.edubin-navbar .site-branding h1 {
+margin: 5px 0 5px;
+font-size: 30px;
+}
+.responsive-header-logo p, .edubin-header-area.edubin-navbar .site-branding p {
+margin: 0 0 5px;
+}
+.edubin-header-area .edubin-navbar-collapse .menu-toggle {
+display: none;
+}
+.edubin-header-area .edubin-navbar-right {
+display: -ms-flexbox;
+display: -webkit-box;
+display: flex;
+-ms-flex-wrap: wrap;
+flex-wrap: wrap;
+-ms-flex-direction: row;
+-webkit-box-orient: horizontal;
+-webkit-box-direction: normal;
+flex-direction: row;
+-webkit-box-pack: center;
+-ms-flex-pack: center;
+justify-content: center;
+width: 100%;
+}
+.edubin-navbar-expand-lg .edubin-navbar-collapse {
+display: -ms-flexbox;
+display: -webkit-box;
+display: flex;
+-ms-flex-preferred-size: auto;
+flex-basis: auto;
+}
+.theme-header-3 .edubin-navbar-expand-lg .edubin-navbar-collapse {
+justify-content: center;
+}
+.edubin-header-area .header-category {
+border-left: 1.5px solid #f2f2f2;
+border-right: 1.5px solid #f2f2f2;
+margin-right: 30px;
+}
+.theme-header-1 .edubin-header-area .header-category {
+margin-right: 15px;
+}
+.edubin-header-transparent-enable header:not(.edubin-header-sticky-active) .header-category {
+border-left: 0px;
+border-right: 0px;
+}
+.edubin-header-area .header-category .cat-menu-anchor-item>i {
+padding-right: 10px;
+font-size: 15px;
+position: relative;
+top: 2px;
+}
+.edubin-header-area .cat-menu-item a:hover {
+color: var(--edubin-primary-color);
+}
+.edubin-theme-header-1-nav .edubin-navbar-collapse {
+justify-content: center;
+}
+.edubin-default-header-nav .edubin-navbar-collapse {
+justify-content: flex-end;
+}
+.edubin-navbar-expand-lg .edubin-navbar-nav .nav-link {
+padding-right: .5rem;
+padding-left: .5rem;
+}
+.edubin-navbar-expand-lg .edubin-navbar-nav .edubin-dropdown-menu {
+position: absolute;
+}
+.edubin-header-area .edubin-navbar-brand, .edubin-header-area ul {
+margin: 0;
+padding: 0;
+}
+.edubin-header-area .edubin-navbar-light .edubin-navbar-nav .nav-link, .edubin-header-area ul.edubin-navbar-nav li a, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) ul>li>a, .edubin-header-area ul.edubin-navbar-nav li a:focus {
+color: var(--edubin-heading-color);
+}
+.header-color-white:not(.edubin-header-sticky-active) a.main-header-btn.color-heading.bg-white:after {
+background: var(--edubin-color-secondary);
+}
+.header-color-white:not(.edubin-header-sticky-active) a.main-header-btn.color-heading.bg-white:hover {
+color: var(--edubin-color-white) !important;
+}
+.header-color-white:not(.edubin-header-sticky-active) .edubin-woo-mini-cart-total-item {
+background-color: var(--edubin-color-white);
+color: var(--edubin-heading-color);
+}
+.header-color-white:not(.edubin-header-sticky-active) a.main-header-btn.color-heading.bg-white {
+color: var(--edubin-heading-color);
+background: var(--edubin-color-white);
+}
+.header-color-white:not(.edubin-header-sticky-active) .edu-header-search-field .inner .submit-button, .header-color-white:not(.edubin-header-sticky-active) .edubin-woo-mini-cart-link, .header-color-white:not(.edubin-header-sticky-active) .edu-header-search-field .inner input, .header-color-white:not(.edubin-header-sticky-active) .edu-header-search-field .inner input::placeholder, .header-color-white:not(.edubin-header-sticky-active) .edubin-header-area .header-quote .quote-icon a i, .header-color-white:not(.edubin-header-sticky-active) .edubin-header-area .header-quote .quote-icon button i, .header-color-white:not(.edubin-header-sticky-active) .edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a:before, .header-color-white:not(.edubin-header-sticky-active) .edubin-header-area ul.edubin-navbar-nav>li>a, .header-color-white:not(.edubin-header-sticky-active) .edubin-header-area ul.edubin-navbar-nav>li>a:focus {
+color: var(--edubin-color-white);
+}
+.header-color-white .edubin-mobile-hamburger-menu a {
+color: var(--edubin-color-white);
+}
+.edubin-scrolled-down .header-get-sticky.header-color-white .edubin-mobile-hamburger-menu a {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down .header-color-white:not(.edubin-header-sticky-active) .edubin-woo-mini-cart-link {
+color: var(--edubin-heading-color);
+transition: none;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area ul.edubin-navbar-nav>li>a {
+color: var(--edubin-heading-color);
+transition: none;
+}
+body.edubin-header-transparent-enable header.top-header-removed .edubin-header-area ul.edubin-navbar-nav>li>a {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky.headroom .edubin-header-area ul.edubin-navbar-nav>li>a {
+color: var(--edubin-heading-color);
+transition: none;
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky.headroom .edubin-header-area ul.edubin-navbar-nav>li>a .edubin-menu-icon i {
+color: var(--edubin-heading-color);
+transition: none;
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky.headroom .edubin-header-container {
+background: #fff;
+}
+body.edubin-header-transparent-enable header .edubin-logotype-container a.navbar-brand.site-main-logo {
+display: none;
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header .edubin-logotype-container a.navbar-brand.site-main-logo {
+display: block;
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header .edubin-logotype-container a.navbar-brand.site-white-logo {
+display: none;
+}
+.edubin-mobile-menu-nav-wrapper.edubin-mobile-menu-visible a.navbar-brand.site-white-logo {
+display: none;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area .edubin-header-right-side .header-quote .flaticon-shopping-cart-1 a i {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky.headroom .edubin-header-area .edubin-header-right-side .header-quote .flaticon-search a i {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area .edubin-header-right-side i {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable header.top-header-removed .edubin-header-area .edubin-header-right-side i {
+color: var(--edubin-heading-color) !important;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area .edubin-header-right-side .edubin-woo-mini-cart-total-item {
+background-color: var(--edubin-primary-color);
+color: var(--edubin-color-white);
+}
+body.edubin-header-transparent-enable header.top-header-removed .edubin-header-area .edubin-header-right-side .edubin-woo-mini-cart-total-item {
+background-color: var(--edubin-primary-color);
+color: var(--edubin-color-white);
+}
+body.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky .edubin-header-area .edubin-header-right-side .edubin-woo-mini-cart-total-item {
+background-color: var(--edubin-primary-color);
+color: var(--edubin-color-white);
+}
+.header-color-white:not(.edubin-header-sticky-active) .edubin-header-area .header-category {
+border-color: var(--edubin-color-white);
+}
+.edubin-el-single-depth-menu li a, .edubin-header-area ul.edubin-navbar-nav li a {
+font-size: 15px;
+font-weight: 600;
+font-family: var(--edubin-font-secondary);
+}
+.edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-header-area ul.edubin-navbar-nav>li>a {
+padding-left: 27px;
+padding-right: 27px;
+padding-top: 33px;
+padding-bottom: 33px;
+background: transparent;
+position: relative;
+display: inline-block;
+}
+.edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li {
+padding: 0px;
+line-height: inherit;
+margin: 0;
+position: relative;
+}
+@media only screen and (max-width: 1250px) {
+.theme-header-3 .edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-header-area ul.edubin-navbar-nav>li>a {
+padding-left: 20px;
+padding-right: 20px;
+}
+.theme-header-3 .edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+right: 5px;
+}
+.edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li>a.nav-link, .edubin-header-area ul.edubin-navbar-nav>li>a {
+padding-left: 22px;
+padding-right: 22px;
+}
+.edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+right: 5px;
+}
+}
+.edubin-header-area.edubin-navbar-expand-lg ul.edubin-navbar-nav>li.menu-align-fullwidth {
+position: static !important;
+}
+.edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+position: absolute;
+right: 10px;
+font-size: 9px;
+line-height: 1;
+font-weight: 600;
+color: var(--edubin-heading-color);
+transition: .3s;
+top: 50%;
+transform: translateY(-50%);
+}
+.header-color-white:not(.edubin-header-sticky-active) ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+color: #fff;
+}
+.edubin-scrolled-down .header-color-white:not(.edubin-header-sticky-active) ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+color: var(--edubin-heading-color);
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children>a .edubin-menu-icon {
+color: var(--edubin-heading-color);
+}
+.edubin-header-area.edubin-navbar-expand-lg ul li:not(.mega-menu) ul.edubin-dropdown-menu li.menu-item-has-children a .edubin-menu-icon {
+position: absolute;
+right: 18px;
+transform: rotate(-90deg) translateX(-50%);
+font-size: 10px;
+line-height: 1;
+font-weight: 600;
+color: var(--edubin-heading-color);
+transition: .3s;
+}
+.edubin-header-area ul.edubin-navbar-nav>li.menu-item-has-children:hover>a:before, .edubin-header-area ul li:not(.mega-menu) ul.edubin-dropdown-menu li.menu-item-has-children:hover:after, .edubin-header-area ul.edubin-navbar-nav>li:hover>a:before, .edubin-header-area ul.edubin-navbar-nav>li.active>a, .edubin-header-area ul.edubin-navbar-nav .menu-item-has-children li:hover>a, .edubin-header-area ul.edubin-navbar-nav>li:hover>a {
+color: var(--edubin-primary-color);
+}
+.edubin-header-area ul.edubin-navbar-nav .edubin-mega-menu li, .edubin-header-area ul.edubin-navbar-nav .dropdown ul.edubin-dropdown-menu li {
+margin: 0;
+padding: 0px;
+position: relative;
+}
+.edubin-header-area ul.edubin-navbar-nav .dropdown ul.edubin-dropdown-menu li, .edubin-header-area ul.edubin-navbar-nav .dropdown ul.edubin-dropdown-menu li a {
+width: 100%;
+}
+ul.edubin-mega-menu {
+padding: 0 !important;
+}
+.edubin-mega-menu .elementor-section.elementor-section-boxed>.elementor-container {
+max-width: 100%;
+}
+@media only screen and (max-width: 1199px) {
+.edubin-mobile-menu-nav-wrapper .edubin-mega-menu .elementor-column, .edubin-mobile-menu-nav-wrapper .edubin-mega-menu .elementor-column.elementor-col-50, .edubin-mobile-menu-nav-wrapper .edubin-mega-menu .elementor-column[data-col="50"], .edubin-mobile-menu-nav-wrapper .edubin-mega-menu {
+width: 100% !important;
+}
+.edubin-mobile-menu-nav-wrapper .edubin-mega-menu .elementor-section .elementor-container {
+flex-direction: column;
+}
+.edubin-mega-menu .elementor-column-gap-extended>.elementor-column>.elementor-element-populated {
+padding: 0;
+}
+}
+.edubin-el-single-depth-menu li a {
+display: block;
+}
+.edubin-el-single-depth-menu li:not(:last-child) a {
+margin-bottom: 10px;
+}
+@media only screen and (max-width: 1199px) {
+.edubin-mobile-menu .edubin-el-single-depth-menu li:not(:last-child) a {
+margin-bottom: 0px !important;
+}
+}
+.edubin-el-single-depth-menu li a:hover {
+color: var(--edubin-primary-color) !important;
+}
+.edubin-header-area ul.edubin-navbar-nav .dropdown ul.edubin-dropdown-menu li a {
+padding: 5px 20px;
+display: block;
+}
+.edubin-dash-hover .main-navigation ul.edubin-navbar-nav .menu-item-has-children li>a:before {
+content: "";
+position: absolute;
+left: 5px;
+top: 50%;
+transform: translateY(-50%);
+height: 2px;
+width: 10px;
+background: var(--edubin-primary-color);
+z-index: 9;
+border-radius: unset;
+opacity: 0;
+transition: all 0.5s ease;
+}
+.edubin-dash-hover .main-navigation ul.edubin-navbar-nav .menu-item-has-children li:hover>a:before {
+opacity: 1;
+left: 18px;
+transition: all 0.5s ease;
+}
+.edubin-dash-hover .main-navigation ul.edubin-navbar-nav .menu-item-has-children li:hover>a {
+padding-left: 35px;
+border-color: transparent;
+transition: all 0.5s ease;
+}
+.edubin-header-area ul.edubin-navbar-nav li.current_page_item>a {
+color: var(--edubin-primary-color) !important;
+}
+.edubin-header-area ul.edubin-navbar-nav li.current-menu-item>a {
+color: var(--edubin-primary-color) !important;
+}
+.edubin-header-area ul.edubin-navbar-nav li.current-menu-parent>a {
+color: var(--edubin-primary-color) !important;
+}
+.edubin-header-area ul.edubin-navbar-nav li.current-menu-ancestor.current_page_ancestor.menu-item-has-children>a {
+color: var(--edubin-primary-color) !important;
+}
+ul.edubin-nav-dropdown-menu li.current_page_item>a {
+color: var(--edubin-primary-color);
+}
+.edubin-header-area ul.edubin-navbar-nav li.mega-menu>ul.edubin-dropdown-menu>li:hover>a {
+color: #021E40;
+background-color: transparent;
+}
+.edubin-header-area .edubin-mobile-menu .dashicons, .edubin-header-area .edubin-mobile-menu .dashicons-before:before {
+display: inline-block;
+font-size: 14px;
+text-rendering: auto;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+line-height: inherit;
+width: inherit;
+height: inherit;
+}
+.main-navigation {
+width: 100%;
+}
+.edubin-navbar-brand {
+display: inline-block;
+padding-top: .3125rem;
+padding-bottom: .3125rem;
+margin-right: 1rem;
+font-size: 1.25rem;
+line-height: inherit;
+white-space: nowrap;
+}
+.edubin-navbar-nav {
+display: -ms-flexbox;
+display: -webkit-box;
+display: flex;
+-ms-flex-direction: column;
+-webkit-box-orient: vertical;
+-webkit-box-direction: normal;
+flex-direction: column;
+padding-left: 0;
+margin-bottom: 0;
+list-style: none;
+}
+.edubin-navbar-nav .edubin-dropdown-menu {
+list-style: none;
+}
+.edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-navbar-collapse>ul>li.menu-item-has-children:before, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-logged-in-user-name-wrapper, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-logged-out-user-wrapper a, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-woo-mini-cart-icon-wrapper i, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-logged-out-user-wrapper a .edubin-logged-out-user-icon, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-search-popup-btn, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-woo-mini-cart-total-price, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-elementor-mobile-hamburger-menu a {
+color: #ffffff;
+}
+.edubin-header-transparent-enable .edubin-site-main-logo-type.edubin-has-transparent-logo, .edubin-header-transparent-enable .edubin-sticky-header-wrapper.edubin-header-sticky-active .edubin-site-transparent-logo-type, .single-edubin_header .edubin-site-main-logo.edubin-site-transparent-logo-type {
+display: none;
+}
+.single-edubin_header .edubin-site-main-logo.edubin-site-transparent-logo-type.edubin-has-no-main-logo {
+display: block;
+}
+body:not(.edubin-header-transparent-enable) .site-header .edubin-header-area .site-white-logo {
+display: none;
+}
+body.edubin-header-transparent-disable .site-header.edubin-dark-header .edubin-header-area .site-white-logo {
+display: block;
+}
+.single-edubin_header.edubin-header-transparent-enable .edubin-site-main-logo-type.edubin-has-transparent-logo, .edubin-header-transparent-enable .edubin-sticky-header-wrapper.edubin-header-sticky-active .edubin-site-main-logo-type.edubin-has-transparent-logo {
+display: flex;
+}
+.site-header.white-logo-enable .edubin-header-area .site-branding .site-main-logo {
+display: none;
+}
+.site-header.no-white-logo-enable:not(.edubin-dark-header) .edubin-header-area .site-branding .site-white-logo {
+display: none;
+}
+.edubin-header-transparent-enable.edubin-scrolled-down .edubin-header-area .site-branding .site-main-logo {
+display: block;
+}
+.edubin-header-transparent-enable.edubin-scrolled-down .edubin-header-area .site-branding .site-white-logo {
+display: none;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area .site-branding .site-main-logo {
+display: block;
+}
+body.edubin-header-transparent-enable header.top-header-removed .site-white-logo {
+display: none;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.edubin-transparent-header.header-color-white.white-logo-enable.header-color-white.white-logo-enable.top-header-removed .site-main-logo {
+display: block;
+}
+body.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned .edubin-header-area .site-branding .site-white-logo {
+display: none;
+}
+.edubin-header-area .header-quote {
+display: flex;
+justify-content: flex-end;
+margin: 0 -17px;
+align-items: center;
+}
+.edubin-header-area .header-quote .quote-icon {
+margin: 0 17px;
+padding-left: 20px;
+}
+.theme-default-header .edubin-header-area .header-quote {
+margin: 0;
+position: relative;
+}
+.theme-default-header .edubin-header-area .quote-icon {
+position: relative;
+}
+.theme-default-header .edubin-header-area .header-quote .quote-icon {
+margin: 0;
+padding: 0;
+}
+.edubin-header-area .quote-icon.edubin-theme-nav-responsive {
+display: none;
+}
+.theme-default-header .edubin-header-right-side .edubin-login-register-wrapper {
+position: relative;
+}
+.edubin-header-area .header-quote .quote-icon a.header-login-register, .edubin-header-area .header-quote .quote-icon button.search-trigger {
+padding: 0;
+border: 0 none;
+width: auto;
+background: transparent;
+display: flex;
+align-items: center;
+}
+.edubin-header-area .header-quote .quote-icon a i, .edubin-header-area .header-quote .quote-icon button i {
+color: var(--edubin-heading-color);
+font-size: 22px;
+transition: 0.3s;
+position: relative;
+top: 5px;
+}
+.edubin-header-area .header-quote .quote-icon.quote-user img {
+border-radius: 100%;
+width: 30px;
+height: 30px;
+object-fit: cover;
+}
+.edubin-header-right-side {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+position: relative;
+padding-left: 12px;
+margin-left: 27px;
+}
+.theme-default-header .edubin-header-right-side {
+margin-left: 0;
+gap: 40px;
+}
+.theme-default-header .edubin-header-right-side>div:not(:first-child):after {
+content: '';
+width: 1px;
+height: 23px;
+background: #e3e4e5;
+left: -15px;
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+}
+@media (max-width: 1199px) {
+.theme-default-header .edubin-header-right-side>div:not(:first-child):after {
+display: none;
+}
+}
+.theme-header-4 .header-top-social-share:after {
+position: absolute;
+content: "";
+height: 40px;
+width: 2px;
+background-color: #F3F3F3;
+top: 50%;
+-webkit-transform: translateY(-50%);
+-ms-transform: translateY(-50%);
+transform: translateY(-50%);
+right: 0;
+}
+@media only screen and (max-width: 1199px) {
+.theme-default-header .edubin-header-right-side:after {
+display: none;
+}
+}
+body.edubin-header-transparent-enable .edubin-header-right-side:after {
+height: 35px;
+background-color: #f3f3f34a;
+}
+.edubin-dark-header.theme-default-header .edubin-header-right-side:after, .edubin-dark-header.theme-header-4 .edubin-header-right-side:after {
+background-color: #444444;
+}
+@media only screen and (max-width: 767px) {
+.edubin-header-area .header-quote .quote-icon {
+margin: 0 10px;
+}
+} @-webkit-keyframes headerSticky {
+0% {
+-webkit-transform: translateY(-100%);
+transform: translateY(-100%);
+}
+to {
+-webkit-transform: translateY(0);
+transform: translateY(0);
+}
+}
+@keyframes headerSticky {
+0% {
+-webkit-transform: translateY(-100%);
+transform: translateY(-100%);
+}
+to {
+-webkit-transform: translateY(0);
+transform: translateY(0);
+}
+}   .tpc-menu-hot-badge {
+display: inline-block;
+padding: 0.48em 0.65em 0.35em 0.65em;
+font-size: 9px;
+font-family: var(--edubin-font-secondary);
+font-weight: var(--edubin-p-bold);
+line-height: 1;
+color: var(--edubin-color-white);
+background-color: #F5265D;
+text-align: center;
+white-space: nowrap;
+vertical-align: baseline;
+border-radius: 0.25rem;
+margin-left: 5px;
+}
+.tpc-menu-new-badge {
+display: inline-block;
+padding: 0.48em 0.65em 0.35em 0.65em;
+font-size: 9px;
+font-family: var(--edubin-font-secondary);
+font-weight: var(--edubin-p-bold);
+line-height: 1;
+color: var(--edubin-color-white);
+background-color: #00B1A9;
+text-align: center;
+white-space: nowrap;
+vertical-align: baseline;
+border-radius: 0.25rem;
+margin-left: 5px;
+}
+a.main-header-btn.edu-btn.btn-medium {
+padding: 0 30px;
+margin-left: 30px;
+}
+a.main-header-btn.edubin-btn {
+margin-left: 25px;
+padding: 12px 22px;
+font-weight: 500;
+}
+.edubin-header-area .site-branding {
+margin-right: 40px;
+}
+.tpc-header-navbar {
+display: flex;
+position: relative;
+min-height: 80px;
+justify-content: space-between;
+}
+@media only screen and (max-width: 1198px) {
+.tpc-header-navbar {
+justify-content: space-between;
+}
+}
+.theme-header-2 .tpc-header-navbar {
+justify-content: space-between;
+}
+.theme-header-4 .tpc-header-navbar {
+justify-content: space-between;
+}
+.site-header:not(.theme-header-1) .edubin-theme-header-nav {
+-webkit-box-flex: 1;
+-webkit-flex: 1;
+-ms-flex: 1;
+flex: 1;
+}
+.theme-header-1 .edubin-container-fluid, .theme-header-2 .edubin-container-fluid, .theme-header-3 .edubin-container-fluid {
+padding-left: 90px;
+padding-right: 90px;
+}
+.theme-header-1 .edubin-theme-header-nav .edubin-navbar-collapse, .theme-header-4 .edubin-theme-header-nav .edubin-navbar-collapse {
+justify-content: flex-start !important;
+}
+body.header-bg-white:not(.edubin-header-transparent-enable) .site-header:not(.edubin-header-sticky-active) {
+background: var(--edubin-color-white);
+z-index: 2;
+position: relative;
+}
+.theme-header-1 a.main-header-btn {
+margin-left: 35px;
+}
+.theme-header-1 .edubin-header-area .flaticon-search {
+display: none;
+position: relative;
+}
+.theme-header-1 .edubin-login-register-wrapper {
+margin: 0 10px;
+}
+.theme-header-1 .edubin-woo-mini-cart-wrapper.woocommerce::after {
+content: '';
+position: absolute;
+width: 1px;
+height: 22px;
+background: #dedfe0;
+left: 20px;
+top: 3px;
+}
+.site-header .quote-icon.edubin-theme-nav-responsive.hamburger-icon {
+margin-left: 30px;
+}
+.theme-default-header .edubin-navbar-expand-lg .edubin-navbar-collapse {
+justify-content: center;
+}
+@media only screen and (max-width: 1699px) {
+.theme-header-1 .edubin-container-fluid {
+padding-left: 22px;
+padding-right: 22px;
+}
+.theme-header-1 .edu-header-search-field {
+display: none;
+}
+.theme-header-1 .edubin-header-area .flaticon-search {
+display: block;
+}
+}
+@media only screen and (max-width: 1350px) {
+.edubin-header-area .header-category {
+display: none;
+}
+}
+@media only screen and (max-width: 1199px) {
+.theme-default-header .edubin-header-right-side, .theme-header-1 .edubin-header-right-side {
+-webkit-box-flex: 1;
+-webkit-flex: 1;
+-ms-flex: 1;
+flex: 1;
+}
+}
+@media only screen and (max-width: 767px) {
+.theme-header-2 .edu-header-search-field {
+display: none;
+}
+.theme-header-3 .edu-header-search-field {
+display: none;
+}
+a.main-header-btn {
+display: none !important;
+}
+.edubin-header-area .site-branding {
+margin-right: 20px;
+}
+}
+@media only screen and (max-width: 450px) {
+.edubin-header-right-side .edubin-login-register-wrapper {
+display: none;
+}
+.site-header .edubin-header-area .header-quote {
+display: none;
+}
+.theme-default-header .edubin-header-right-side>div:not(:first-child):after {
+display: none;
+}
+} .site-header {
+position: relative;
+-webkit-box-shadow: 0 3px 6px rgb(128 123 123 / 0%);
+box-shadow: 0 3px 6px rgb(128 123 123 / 0%);
+}
+body.admin-bar .header-get-sticky {
+top: 32px;
+}
+.edubin-header-transparent-enable .edubin-header-container {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 99;
+background-color: transparent;
+}
+.edubin-header-transparent-enable .site-header {
+position: fixed;
+left: 0;
+right: 0;
+width: auto;
+background: transparent;
+z-index: 9;
+box-shadow: inherit;
+}
+.header-get-sticky {
+position: sticky;
+z-index: 11;
+right: 0;
+left: 0;
+top: 0;
+background: #fff;
+}
+.edubin-header-transparent-enable .site-header:not(.header-get-sticky){
+position: absolute;
+} .headroom {
+transition: transform .25s ease-in-out;
+will-change: transform
+}
+.headroom--pinned {
+transform: translateY(0)
+}
+.headroom--unpinned {
+transform: translateY(-100%)
+}
+header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned {
+-webkit-box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+}
+header.header-get-sticky.headroom.headroom--not-bottom.headroom--pinned.headroom--top {
+-webkit-box-shadow: none;
+box-shadow: none;
+}
+header.header-get-sticky.headroom.headroom--top.headroom--not-bottom {
+-webkit-box-shadow: none;
+box-shadow: none;
+}
+.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned {
+position: fixed;
+z-index: 10;
+right: 0;
+left: 0;
+top: 0;
+background: #fff;
+}
+.edubin-header-transparent-enable header.top-header-removed {
+background: #fff;
+}
+.edubin-header-transparent-enable.edubin-scrolled-down header.header-get-sticky.headroom {
+background: #fff;
+-webkit-box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+}
+body.admin-bar.edubin-header-transparent-enable header.header-get-sticky.headroom.headroom--not-top.headroom--not-bottom.headroom--pinned {
+top: 32px;
+}
+.edubin-header-transparent-enable header.edubin-elementor-header-wrapper.header-get-sticky.headroom.headroom--not-bottom.headroom--not-top.headroom--unpinned .edubin-header-container {
+position: sticky;
+z-index: 10;
+right: 0;
+left: 0;
+top: 0;
+background: #fff;
+}
+.edubin-header-transparent-enable header.edubin-elementor-header-wrapper.header-get-sticky.headroom.headroom--not-bottom.headroom--not-top.headroom--pinned .edubin-header-container {
+background-color: #fff;
+}
+.edubin-header-transparent-enable header.edubin-elementor-header-wrapper.header-get-sticky.headroom.headroom--not-top.headroom--bottom.headroom--pinned .edubin-header-container {
+background-color: #fff;
+}
+.edubin-header-transparent-enable header.edubin-elementor-header-wrapper.header-get-sticky.headroom.headroom--not-bottom.headroom--top.madartank .edubin-header-container {
+background: #fff;
+-webkit-box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+}
+header .edubin-row {
+margin-bottom: 0;
+}
+header .edubin-row>* {
+margin-bottom: 0px !important;
+}
+.edubin-sticky-header-wrapper.edubin-header-sticky-active, .site-header.edubin-header-sticky-active {
+position: fixed;
+background: var(--edubin-color-white);
+-webkit-box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+box-shadow: 0 3px 6px rgba(128, 128, 128, 0.1);
+top: 0;
+left: 0;
+width: 100%;
+z-index: 99;
+-webkit-animation: headerSticky .95s ease forwards;
+animation: headerSticky .95s ease forwards;
+will-change: transform;
+}
+@media only screen and (max-width: 1199px) {
+.edubin-elementor-header-wrapper .edubin-sticky-header-wrapper.edubin-header-sticky-active, .edubin-elementor-header-wrapper .site-header.edubin-header-sticky-active {
+-webkit-animation: 700ms ease-in-out 0s normal none 1 running headerSticky;
+animation: 700ms ease-in-out 0s normal none 1 running headerSticky;
+will-change: inherit;
+}
+}
+.edubin-header-area.edubin-navbar {
+padding: 0;
+display: -webkit-box;
+display: -ms-flexbox;
+display: flex;
+-webkit-box-align: center;
+-ms-flex-align: center;
+align-items: center;
+-webkit-box-pack: center;
+-ms-flex-pack: center;
+justify-content: center;
+}
+.edubin-header-area.edubin-navbar ul.edubin-navbar-nav li a {
+-webkit-transition: all .3s ease-out;
+-o-transition: all .3s ease-out;
+transition: all .3s ease-out;
+}
+.edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-header-area .main-navigation ul.edubin-navbar-nav>li.current-menu-item>a:after, .edubin-header-transparent-enable .edubin-sticky-header-wrapper:not(.edubin-header-sticky-active) .edubin-header-area .main-navigation ul.edubin-navbar-nav>li:hover>a:after {
+background-color: #ffffff;
+}
+.edubin-header-area .main-navigation ul .edubin-mega-menu {
+min-width: 270px;
+height: auto;
+position: absolute;
+top: 90%;
+left: 0;
+z-index: 90;
+opacity: 0;
+visibility: hidden;
+text-align: left;
+padding: 0px;
+-webkit-transition: all .3s ease 0s;
+-o-transition: all .3s ease 0s;
+transition: all .3s ease 0s;
+background-color: var(--edubin-color-white);
+box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.08);
+pointer-events: none;
+}

@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Corporate Training', tagline: 'Upskill for Tomorrow' }) %>
+
+<section class="section">
+  <div class="container split split--even">
+    <div>
+      <span class="eyebrow">Corporate Training</span>
+      <h2>Empowering Teams Through Expert Training</h2>
+      <p>Your people are your company's most important asset, and the right training turns a capable team into a future-ready one. Our corporate programmes cover engineering design software, codes and standards, digital transformation, emerging technologies, soft skills and leadership development.</p>
+      <p>Every module is custom-built with input from your leadership and HR teams so it matches your business goals – delivered at your office, at our centre or online.</p>
+      <a class="btn btn--primary" href="#corporate-form">Explore More</a>
+    </div>
+    <div class="split__media"><img src="/wp-content/uploads/2025/05/tit-india-img-corporate-training.gif" alt="Corporate training session" loading="lazy" width="600" height="450" class="rounded"></div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why Us</span><h2>Why Choose TIT India for Corporate Training?</h2></div>
+    <div class="grid grid--3">
+      <div class="card card--pad"><h3>Customized Training Modules</h3><p>Programmes tailored to your business goals, the technologies you use and your team's current skill level.</p></div>
+      <div class="card card--pad"><h3>Experienced Trainers</h3><p>Instructors with years of EPC industry experience who teach from real project situations.</p></div>
+      <div class="card card--pad"><h3>Hands-On, Practical Learning</h3><p>Interactive, project-driven and outcome-focused sessions with measurable results.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row"><div><span class="eyebrow">Programmes</span><h2>Our Courses</h2></div><a class="btn btn--outline btn--sm" href="/our-courses/">See All Courses</a></div>
+    <div class="grid grid--4">
+      <% showcase.forEach(c => { %><%- include('partials/course-card', { c }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="corporate-form">
+  <div class="container split split--even">
+    <div>
+      <span class="eyebrow">Enquire</span>
+      <h2>Plan training for your team</h2>
+      <p>Tell us about your team and what you want them to learn. We will get back with a proposed curriculum, schedule and quote.</p>
+      <ul class="ticks">
+        <li><%- include('partials/icon', { name: 'check' }) %> On-site, at our Mumbai centre, or live online</li>
+        <li><%- include('partials/icon', { name: 'check' }) %> Batch sizes from 5 to 50 engineers</li>
+        <li><%- include('partials/icon', { name: 'check' }) %> Assessment and certification included</li>
+      </ul>
+    </div>
+    <div class="card card--form">
+      <form class="form js-ajax-form" action="/api/corporate" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="_back" value="<%= path %>">
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form__grid">
+          <label class="field"><span>Name <i>*</i></span><input name="name" required maxlength="100" autocomplete="name"><small class="field__error" data-for="name"></small></label>
+          <label class="field"><span>Company <i>*</i></span><input name="company" required maxlength="150" autocomplete="organization"><small class="field__error" data-for="company"></small></label>
+          <label class="field"><span>Email <i>*</i></span><input type="email" name="email" required autocomplete="email"><small class="field__error" data-for="email"></small></label>
+          <label class="field"><span>Phone <i>*</i></span><input type="tel" name="phone" required autocomplete="tel"><small class="field__error" data-for="phone"></small></label>
+        </div>
+        <label class="field"><span>Team size</span>
+          <select name="team_size"><option value="">Select</option><option>1–10</option><option>11–25</option><option>26–50</option><option>50+</option></select>
+        </label>
+        <label class="field"><span>Training requirement</span><textarea name="requirement" rows="4" maxlength="3000" placeholder="Software, topics, preferred schedule…"></textarea></label>
+        <button type="submit" class="btn btn--primary btn--block"><span class="btn__label">Submit</span><span class="spinner" aria-hidden="true"></span></button>
+        <div class="form__msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

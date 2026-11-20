@@ -1,0 +1,7 @@
+.env
+storage/
+node_modules/
+*.tmp
+wp-form/
+imports/
+*.csv

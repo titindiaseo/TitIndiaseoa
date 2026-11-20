@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'All Courses' }) %>
+<section class="section">
+  <div class="container">
+    <form class="course-search" action="/courses/" method="get" role="search">
+      <input type="search" name="s" value="<%= q %>" placeholder="Search courses…" aria-label="Search courses">
+      <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        <% Object.values(courses.CATEGORIES).forEach(c => { %><option value="<%= c.id %>"<%= cat === c.id ? ' selected' : '' %>><%= c.name %></option><% }) %>
+      </select>
+      <button class="btn btn--primary" type="submit"><%- include('partials/icon', { name: 'search' }) %> Filter</button>
+    </form>
+    <p class="muted">Showing <%= list.length %> course<%= list.length === 1 ? '' : 's' %><%= q ? ` for “${q}”` : '' %>.</p>
+    <% if (list.length) { %>
+      <div class="grid grid--3"><% list.forEach(c => { %><%- include('partials/course-card', { c }) %><% }) %></div>
+    <% } else { %>
+      <div class="card card--pad"><p>No courses match your search. <a href="/courses/">Show all courses</a> or <button type="button" class="link" data-open="enquiry-modal">ask our counsellor</button>.</p></div>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>

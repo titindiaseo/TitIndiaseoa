@@ -1,0 +1,131 @@
+<%
+  const pageTitle = meta && meta.title ? `${meta.title} – ${site.name}` : `${site.name} | Industry Oriented Engineering Courses in Mumbai`;
+  const desc = (meta && meta.description) || `${site.name} – ${site.tagline}. PG Diploma, software and design & drafting courses with placement assistance.`;
+  const canonical = baseUrl + path;
+  const ogImage = baseUrl + ((meta && meta.image) || site.logo);
+%><!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= desc %>">
+  <link rel="canonical" href="<%= canonical %>">
+  <meta property="og:site_name" content="<%= site.name %>">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= desc %>">
+  <meta property="og:type" content="<%= (meta && meta.type) || 'website' %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= ogImage %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="csrf-token" content="<%= csrf %>">
+  <link rel="icon" href="<%= site.logo %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: site.name, url: baseUrl, logo: baseUrl + site.logo, email: site.email, telephone: site.phone, foundingDate: String(site.founded), address: { '@type': 'PostalAddress', streetAddress: '823, Ecstasy Business Park, City of Joy, JSD Road, Mulund (W)', addressLocality: 'Mumbai', postalCode: '400080', addressRegion: 'Maharashtra', addressCountry: 'IN' } }).replace(/</g, '\\u003c') %></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contact">
+      <a href="mailto:<%= site.email %>"><%- include('icon', { name: 'mail' }) %> <%= site.email %></a>
+      <a href="tel:<%= site.phoneRaw %>"><%- include('icon', { name: 'phone' }) %> <%= site.phone.replace('+91 ', '') %></a>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__follow">Follow Us:</span>
+      <%- include('social') %>
+      <% if (user) { %>
+        <a class="topbar__auth" href="<%= user.staff ? '/admin/' : '/my-account/' %>"><%- include('icon', { name: 'user' }) %> <%= user.name %></a>
+        <a class="topbar__auth" href="/logout/">Sign out</a>
+      <% } else { %>
+        <button type="button" class="topbar__auth" data-open="auth-modal" data-tab="login"><%- include('icon', { name: 'user' }) %> Sign in</button>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="site-header">
+  <div class="header__brand">
+    <div class="container header__brand-inner">
+      <a class="header__logo" href="/" aria-label="<%= site.name %> – Home">
+        <img src="<%= site.logo %>" alt="Trinkets Institute of Technology Pvt. Ltd. – ISO 9001:2015 Certified">
+      </a>
+      <img class="header__accred" src="<%= site.headerBanner %>" alt="Skill India, Ministry of Skill Development and Entrepreneurship, NSDC, UKASCB">
+      <button type="button" class="burger" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-open="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="header__nav">
+    <div class="container">
+      <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <% nav.forEach(item => { const active = item.href === '/' ? path === '/' : path.startsWith(item.href) || (item.mega && path.startsWith('/courses/')); %>
+          <li class="nav__item<%= item.mega ? ' has-mega' : '' %><%= active ? ' is-active' : '' %>">
+            <a href="<%= item.href %>"><%= item.label %><% if (item.mega) { %> <%- include('icon', { name: 'chevron' }) %><% } %></a>
+            <% if (item.mega) { %>
+              <div class="mega">
+                <div class="mega__inner">
+                  <% Object.values(courses.CATEGORIES).forEach(cat => { %>
+                    <div class="mega__col<%= cat.id === 'software' ? ' mega__col--wide' : '' %>">
+                      <h4><a href="<%= cat.page %>"><%= cat.name %></a></h4>
+                      <ul>
+                        <% courses.inCategory(cat.id).forEach(c => { %><li><a href="/courses/<%= c.slug %>/"><%= c.name %></a></li><% }) %>
+                      </ul>
+                      <a class="mega__all" href="<%= cat.page %>">View All Courses →</a>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__head">
+      <img src="<%= site.logo %>" alt="<%= site.name %>" height="44">
+      <button type="button" class="modal__close" data-close aria-label="Close menu">×</button>
+    </div>
+    <ul class="mobile-menu__list">
+      <% nav.forEach(item => { %>
+        <li>
+          <% if (item.mega) { %>
+            <details>
+              <summary><%= item.label %></summary>
+              <a class="mobile-menu__sub-all" href="<%= item.href %>">All Courses</a>
+              <% Object.values(courses.CATEGORIES).forEach(cat => { %>
+                <details class="mobile-menu__cat">
+                  <summary><%= cat.name %></summary>
+                  <ul>
+                    <% courses.inCategory(cat.id).forEach(c => { %><li><a href="/courses/<%= c.slug %>/"><%= c.name %></a></li><% }) %>
+                    <li><a href="<%= cat.page %>"><b>View All Courses</b></a></li>
+                  </ul>
+                </details>
+              <% }) %>
+            </details>
+          <% } else { %>
+            <a href="<%= item.href %>"><%= item.label %></a>
+          <% } %>
+        </li>
+      <% }) %>
+    </ul>
+    <div class="mobile-menu__foot">
+      <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a>
+      <a href="mailto:<%= site.email %>"><%= site.email %></a>
+      <%- include('social') %>
+    </div>
+  </div>
+</div>
+
+<main id="content">
+<% if (flash) { %>
+  <div class="container"><div class="alert alert--<%= flash.type %>" role="status"><%= flash.message %></div></div>
+<% } %>

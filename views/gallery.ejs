@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Gallery / Awards', tagline: 'A Glimpse into Our Journey' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery">
+      <% gallery.forEach((src, i) => { %>
+        <button type="button" class="gallery__item" data-lightbox="<%= i %>" aria-label="Open image <%= i + 1 %>">
+          <img src="<%= src %>" alt="Trinkets Institute gallery image <%= i + 1 %>" loading="lazy" width="400" height="300">
+        </button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+  <button type="button" class="lightbox__close" data-close aria-label="Close">×</button>
+  <button type="button" class="lightbox__nav lightbox__prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button type="button" class="lightbox__nav lightbox__next" aria-label="Next">›</button>
+</div>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

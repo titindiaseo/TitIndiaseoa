@@ -1,0 +1,278 @@
+/* ===== Page Header & Breadcrumb ======= */
+
+.edubin-page-title-area {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    position: relative;
+    text-align: center;
+    background-color: var(--edubin-heading-color);
+}
+.edubin-header-transparent-enable .edubin-page-title-area {
+    padding-top: 145px;
+}
+.edubin-page-title-area.edubin-breadcrumb-has-bg:before {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: "";
+    left: 0;
+    top: 0;
+    z-index: 1;
+    /*background: linear-gradient(to bottom, rgb(255 255 255 / 0%) 0%, #000000a8 100%);*/
+}
+.edubin-page-title-area .edubin-page-title, .edubin-page-title-area .edubin-breadcrumb-wrapper {
+    z-index: 1;
+    position: relative;
+}
+.edubin-single-blog .blog-content .title, .edubin-page-title-area .edubin-page-title {
+    text-overflow: ellipsis;
+    -ms-word-wrap: break-word;
+    word-break: break-word;
+}
+.edubin-page-title-area .edubin-page-title h1 {
+    margin: 0 0 5px 0;
+    font-size: 40px;
+    line-height: 1.4;
+    color: var(--edubin-heading-color);
+}
+.edubin-page-title-area .edubin-breadcrumb-wrapper {
+    margin-top: 10px;
+    margin-bottom: 7px;
+}
+.edubin-breadcrumb-style-2 > .edubin-container-fluid{
+    padding-left: 90px;
+    padding-right: 90px;
+}
+.edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul, .edubin-page-title-area .edubin-breadcrumb-wrapper ul {
+    display: inline-flex;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding-left: 0;
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li {
+    margin: 0;
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li, .edubin-page-title-area .edubin-breadcrumb-wrapper .learn-press-breadcrumb {
+    list-style: none;
+    position: relative;
+    font-size: var(--edubin-font-size-b2);
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--edubin-color-body);
+}
+.edubin-page-title-area .edubin-breadcrumb-wrapper ul li a {
+    color: var(--edubin-color-body);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li:first-child, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li:first-child, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li:first-child, .edubin-page-title-area .edubin-breadcrumb-wrapper .learn-press-breadcrumb a:first-child {
+    margin-left: 0;
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li:last-child, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li:last-child, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li:last-child, .edubin-page-title-area .edubin-breadcrumb-wrapper .learn-press-breadcrumb a:last-child {
+    margin-right: 0;
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li:not(:last-child), .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li:not(:last-child), .edubin-page-title-area .edubin-breadcrumb-wrapper ul li:not(:last-child) {
+    padding-right: 25px;
+}
+.edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li:after, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li:after, .edubin-page-title-area .edubin-breadcrumb-wrapper .learn-press-breadcrumb a:after {
+    content: "\f140";
+    font-family: flaticon_edubin;
+    position: absolute;
+    right: 9px;
+    top: 0px;
+    font-size: 10px;
+    font-weight: var(--edubin-p-bold);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li:last-child:after, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li:last-child:after, .edubin-page-title-area .edubin-breadcrumb-wrapper ul li:last-child:after {
+    display: none;
+}
+.edubin-page-title-area.edubin-default-breadcrumb {
+    background-color: #faf9f6;
+    box-shadow: inset 0 0 30px rgb(0 0 0 / 5%);
+    padding: 100px 0 90px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    text-align: center;
+}
+.edubin-page-title-area.edubin-default-breadcrumb .edubin-page-title h1 {
+    font-size: var(--edubin-h1);
+    line-height: var(--edubin-h1-lineHeight);
+    margin-bottom: 12px;
+}
+.edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul {
+    justify-content: center;
+}
+.edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper {
+    margin-top: 20px;
+}
+.edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li a, .edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul li a, .edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul li {
+    color: var(--edubin-heading-color);
+    font-size: 15px;
+    font-family: var(--edubin-font-secondary);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li, .edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul li {
+    font-weight: var(--edubin-p-regular);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li a, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li a, .edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul li a {
+    font-weight: var(--edubin-p-regular);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li a:hover, .edubin-breadcrumb-style-2 .edubin-breadcrumb-wrapper ul li a:hover, .edubin-page-title-area.edubin-default-breadcrumb .edubin-breadcrumb-wrapper ul li a:hover {
+    color: var(--edubin-primary-color);
+}
+.edubin-course-page-header .shape-image, .edubin-default-breadcrumb .shape-image {
+    position: absolute;
+    z-index: -1;
+}
+.edubin-course-page-header .shape-1, .edubin-default-breadcrumb .shape-1 {
+    height: 470px;
+    width: 470px;
+    border: 1px solid var(--edubin-color-border);
+    border-radius: 50%;
+    top: -315px;
+    left: -60px;
+}
+.edubin-course-page-header .shape-2, .edubin-default-breadcrumb .shape-2 {
+    height: 470px;
+    width: 470px;
+    border: 1px solid var(--edubin-color-border);
+    border-radius: 50%;
+    top: 30px;
+    right: -180px;
+}
+.edubin-course-page-header .shape-3, .edubin-default-breadcrumb .shape-3 {
+    top: 60px;
+    left: 7%;
+    -webkit-animation: zoom-inout 5s infinite;
+    animation: zoom-inout 5s infinite;
+}
+@media (max-width: 1780px) {
+    .edubin-course-page-header .shape-3, .edubin-default-breadcrumb .shape-3 {
+        display: none;
+    }
+}
+.edubin-course-page-header .shape-4, .edubin-default-breadcrumb .shape-4 {
+    bottom: 120px;
+    right: 23%;
+}
+@-webkit-keyframes zoom-inout {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.8);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+@keyframes zoom-inout {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.8);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.edubin-course-page-header .shape-5, .edubin-default-breadcrumb .shape-5 {
+    top: 140px;
+    right: 209px;
+}
+@media (max-width: 991px) {
+    body .edubin-page-title-area {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    .edubin-header-transparent-enable .edubin-page-title-area {
+        padding-top: 110px;
+    }
+    .edubin-page-title-area.edubin-default-breadcrumb {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+    body .edubin-page-title-area.edubin-default-breadcrumb .edubin-page-title h1, body .edubin-page-title-area .edubin-page-title h1 {
+        font-size: 36px;
+    }
+}
+@media (max-width: 767px) {
+    .edubin-page-title-area.edubin-default-breadcrumb .edubin-page-title h1, .edubin-page-title-area .edubin-page-title h1 {
+        font-size: 32px;
+    }
+}
+
+.edubin-breadcrumb-style-1 .edubin-page-title {
+    text-align: center;
+}
+.edubin-breadcrumb-style-1 .edubin-page-title h1 {
+    color: var(--edubin-color-white);
+    font-size: var(--edubin-h1);
+    line-height: var(--edubin-h1-lineHeight);
+}
+.edubin-page-title-area.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper {
+    margin-top: 20px;
+}
+.edubin-page-title-area.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul {
+    justify-content: center;
+}
+.edubin-breadcrumb-style-blog-overlay .edubin-page-title .entry-title {
+    color: #fff;
+    margin-bottom: 15px;
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li, .edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li a {
+    color: var(--edubin-color-white);
+    font-size: 16px;
+    font-family: var(--edubin-font-secondary);
+}
+.edubin-breadcrumb-style-1 .edubin-breadcrumb-wrapper ul li:after {
+    content: "\f140";
+    font-family: "Flaticon_edubin";
+    position: absolute;
+    right: 9px;
+    top: 0px;
+    font-size: 10px;
+    font-weight: var(--edubin-p-bold);
+    color: var(--edubin-color-white) !important;
+}
+.edubin-page-title-area.edubin-breadcrumb-style-blog-overlay {
+    padding: 185px 0px 80px;
+}
+.blog_layout_overlay .edubin-page-title-area.edubin-default-breadcrumb .edubin-page-title h1 {
+    margin-bottom: 23px;
+}
+@media screen (max-width: 991px) {
+    body .edubin-breadcrumb-style-1 .edubin-page-title h1 {
+        font-size: 34px;
+    }
+    body .edubin-breadcrumb-style-1 {
+        padding: 60px 0 60px;
+    }  
+}
+@media only screen and (max-width: 767px) {
+
+    .edubin-breadcrumb-style-1 .edubin-page-title h1 {
+        width: 100%;
+    }
+    .edubin-breadcrumb-style-1 .edubin-page-title h1 {
+        font-size: 30px;
+    }
+    .edubin-page-title-area.edubin-breadcrumb-style-blog-overlay {
+        padding: 100px 0px;
+    }
+}
+@media only screen and (max-width: 575px) {
+
+    .edubin-breadcrumb-style-1 .edubin-page-title h1 {
+        font-size: 26px;
+    }
+    .edubin-page-title-area.edubin-breadcrumb-style-blog-overlay {
+        padding: 80px 0px;
+    }
+}
+.edubin-breadcrumb-style-2 {
+    padding: 13px 0;
+    background: #f3f3f8;
+}

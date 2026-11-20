@@ -1,0 +1,37 @@
+.edubin-countdown-timer-widget .countdown-items {
+overflow: hidden;
+}
+.edubin-countdown-timer-widget .countdown-items {
+display: inline-block;
+width: 150px;
+height: 150px;
+margin: 0px 20px;
+border: 2px solid #333;
+}
+.edubin-countdown-timer-widget .countdown-items:first-child {
+margin-left: 0;
+}
+.edubin-countdown-timer-widget .countdown-items:first-child {
+margin-right: 0;
+}
+.edubin-countdown-timer-widget .countdown-items .ctw-digits {
+display: block;
+font-size: 64px;
+text-align: center;
+margin-top: 35px;
+}
+.edubin-countdown-timer-widget .countdown-items .ctw-label {
+display: block;
+text-align: center;
+padding-top: 15px;
+}
+.edubin-countdown-timer-widget .finished-message {
+text-align: center;
+} @media (max-width:493px) {
+.edubin-countdown-timer-widget .countdown-items {
+width: 15%;
+}
+.edubin-countdown-timer-widget .countdown-items .ctw-digits {
+font-size: 26px;
+}
+}

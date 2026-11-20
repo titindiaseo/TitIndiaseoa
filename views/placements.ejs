@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Placements', tagline: 'Global Career Connect' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Placement Record</span><h2>Our Students Work at Leading EPC Companies</h2>
+      <p class="section-head__sub">Our Placement Services Unit helps every student with resume building, mock interviews and introductions to hiring partners.</p></div>
+    <div class="grid grid--3">
+      <% placements.forEach(p => { %>
+        <article class="placement">
+          <img src="<%= p.photo %>" alt="<%= p.name %>" loading="lazy" width="120" height="120">
+          <div><h3><%= p.name %></h3><p class="placement__role"><%= p.role %></p><p class="placement__co"><%= p.company %></p>
+          <div class="placement__meta"><span class="pill"><%= p.pkg %></span><span><%= p.qual %></span></div></div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats__grid">
+    <% stats.forEach(s => { %><div class="stat"><strong><span class="js-count" data-to="<%= s.value %>"><%= s.value %></span><%= s.suffix %></strong><span><%= s.label %></span></div><% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Hiring Partners</span><h2>Trusted Hiring Partners</h2></div>
+    <div class="logo-grid">
+      <% clients.forEach(n => { %><div class="client-logo"><%= n %></div><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split split--even">
+    <div><span class="eyebrow">Start Your Career</span><h2>Want to be our next placement story?</h2><p>Speak to our counsellor about the right course for your background and the companies that hire for it.</p></div>
+    <div class="card card--form"><%- include('partials/enquiry-form', { formId: 'plc' }) %></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

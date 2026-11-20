@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: cat.name, crumbs: [['Our Courses', '/our-courses/']] }) %>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow"><%= list.length %> Courses</span><h2><%= cat.name %></h2><p class="section-head__sub"><%= cat.blurb %></p></div>
+    <div class="grid grid--3">
+      <% list.forEach(c => { %><%- include('partials/course-card', { c }) %><% }) %>
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container split split--even">
+    <div><span class="eyebrow">Need Guidance?</span><h2>Not sure which <%= cat.short %> course to choose?</h2><p>Tell us a little about yourself and our counsellor will help you pick the right programme.</p></div>
+    <div class="card card--form"><%- include('partials/enquiry-form', { formId: 'cat' }) %></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

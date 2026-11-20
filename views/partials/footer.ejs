@@ -1,0 +1,88 @@
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="/"><img src="<%= site.logoWhite %>" alt="<%= site.name %>" width="200" height="60" class="footer__logo"></a>
+      <p><%= site.name %> offers <%= site.tagline.toLowerCase() %> – practical, job-oriented programmes in engineering design taught by industry professionals.</p>
+      <%- include('social') %>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/our-courses/">Our Courses</a></li>
+        <li><a href="/corporate-training/">Corporate Training</a></li><li><a href="/services/">Services</a></li>
+        <li><a href="/placements/">Placements</a></li><li><a href="/gallery-awards/">Gallery / Awards</a></li>
+        <li><a href="/testimonials/">Testimonials</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="/our-courses/software-courses/">Software Courses</a></li>
+        <li><a href="/our-courses/pg-diploma-courses/">PG Diploma Courses</a></li>
+        <li><a href="/our-courses/design-and-drafting-courses/">Design and Drafting</a></li>
+        <% courses.THANE_LINKS.forEach(([slug, label]) => { %><li><a href="/courses/<%= slug %>/"><%= label %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal Pages</h4>
+      <ul>
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms-conditions/">Terms &amp; Conditions</a></li>
+        <li><a href="/sitemap/">Sitemap</a></li>
+      </ul>
+      <h4 class="mt">Contact Us</h4>
+      <ul class="footer__contact">
+        <li><%- include('icon', { name: 'pin' }) %> <span><%= site.address %></span></li>
+        <li><%- include('icon', { name: 'phone' }) %> <a href="tel:<%= site.phoneRaw %>"><%= site.phone %></a></li>
+        <li><%- include('icon', { name: 'mail' }) %> <a href="mailto:<%= site.email %>"><%= site.email %></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">© <%= year %> <%= site.name %>. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="<%= site.social.whatsapp %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><%- include('icon', { name: 'whatsapp' }) %></a>
+<button type="button" class="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- Course Enquiry popup -->
+<div class="modal" id="enquiry-modal" aria-hidden="true" role="dialog" aria-labelledby="enq-title">
+  <div class="modal__box">
+    <button type="button" class="modal__close" data-close aria-label="Close">×</button>
+    <h3 id="enq-title">Course Enquiry</h3>
+    <p class="modal__sub">Get Information and Guidance</p>
+    <%- include('enquiry-form', { formId: 'popup' }) %>
+  </div>
+</div>
+
+<!-- Video testimonial player -->
+<div class="modal modal--video" id="video-modal" aria-hidden="true" role="dialog" aria-label="Video">
+  <div class="modal__box"><button type="button" class="modal__close" data-close aria-label="Close">×</button><video controls playsinline></video></div>
+</div>
+
+<!-- Sign in / Sign up popup -->
+<% if (!user) { %>
+<div class="modal" id="auth-modal" aria-hidden="true" role="dialog" aria-label="Sign in or sign up">
+  <div class="modal__box">
+    <button type="button" class="modal__close" data-close aria-label="Close">×</button>
+    <div class="auth-tab" data-tab-panel="login">
+      <h3>Sign in</h3>
+      <p class="modal__sub">Don't have an account? <button type="button" class="link" data-switch="register">Sign up</button></p>
+      <%- include('login-form', { formId: 'm-login' }) %>
+    </div>
+    <div class="auth-tab" data-tab-panel="register" hidden>
+      <h3>Sign up</h3>
+      <p class="modal__sub">Already have an account? <button type="button" class="link" data-switch="login">Sign in</button></p>
+      <%- include('register-form', { formId: 'm-reg' }) %>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<article class="post-card">
+  <a href="/<%= p.slug %>/" class="post-card__img"><img src="<%= p.image %>" alt="<%= p.title %>" loading="lazy" width="600" height="400"></a>
+  <div class="post-card__body">
+    <time datetime="<%= p.date %>"><%= new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+    <h3><a href="/<%= p.slug %>/"><%= p.title %></a></h3>
+    <p><%= p.excerpt %></p>
+    <a class="read-more" href="/<%= p.slug %>/">Read More →</a>
+  </div>
+</article>

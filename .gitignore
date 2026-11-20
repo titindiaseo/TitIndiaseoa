@@ -1,0 +1,11 @@
+node_modules/
+.env
+storage/
+*.tmp
+
+# lead exports – personal data, never commit
+*.csv
+wp-form/
+imports/
+
+.env.example

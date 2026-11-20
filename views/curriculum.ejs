@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="section">
+  <div class="container curriculum-doc">
+    <div class="curriculum-doc__head">
+      <img src="<%= site.logo %>" alt="<%= site.name %>" height="56">
+      <div class="no-print"><button type="button" class="btn btn--primary js-print"><%- include('partials/icon', { name: 'download' }) %> Save as PDF / Print</button></div>
+    </div>
+    <h1><%= title %> – Course Curriculum</h1>
+    <p class="muted"><%= category.name %> · Duration: <%= course.duration %> · <%= course.modules.length %> Modules</p>
+    <p><%= course.overview %></p>
+    <h2>Modules</h2>
+    <ol class="curriculum-list"><% course.modules.forEach(m => { %><li><%= m %></li><% }) %></ol>
+    <div class="grid grid--3 curriculum-doc__facts">
+      <div><h3>Software</h3><ul><% course.software.forEach(s => { %><li><%= s %></li><% }) %></ul></div>
+      <div><h3>Eligibility</h3><ul><% course.eligibility.forEach(s => { %><li><%= s %></li><% }) %></ul></div>
+      <div><h3>Career Roles</h3><ul><% course.careers.forEach(s => { %><li><%= s %></li><% }) %></ul></div>
+    </div>
+    <p class="curriculum-doc__foot"><%= site.name %> · <%= site.address %> · <%= site.phone %> · <%= site.email %></p>
+    <p class="no-print"><a href="/courses/<%= slug %>/">← Back to course</a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: post.title, crumbs: [['Blog', '/blog/']] }) %>
+<section class="section">
+  <div class="container blog-layout">
+    <article class="post">
+      <img class="post__img rounded" src="<%= post.image %>" alt="<%= post.title %>" width="1024" height="683">
+      <p class="post__meta"><time datetime="<%= post.date %>"><%= new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %></time> · <a href="/category/<%= post.category %>/"><%= categories[post.category] %></a></p>
+      <div class="prose">
+        <% if (post.html) { %>
+          <%- post.html %>
+        <% } else { %>
+          <p class="lead"><%= post.excerpt %></p>
+          <p>At Trinkets Institute of Technology we have trained engineers in piping, MEP, HVAC, structural, electrical, instrumentation and process engineering since <%= site.founded %>. The skills employers value most are practical ones: reading and producing project deliverables, using industry software confidently and understanding the codes behind every design decision.</p>
+          <h2>What this means for your career</h2>
+          <p>Whether you are a fresher or a working professional, the fastest route into core engineering roles is focused, job-oriented training taught by people who do the work every day – followed by placement support that connects you with hiring companies.</p>
+          <p>Explore our <a href="/our-courses/pg-diploma-courses/">PG Diploma courses</a>, <a href="/our-courses/software-courses/">software courses</a> and <a href="/our-courses/design-and-drafting-courses/">design &amp; drafting courses</a>, or <a href="/contact/">contact us</a> for free career guidance.</p>
+        <% } %>
+      </div>
+      <div class="cta-inline">
+        <div><strong>Want guidance on the right course?</strong><span>Talk to our counsellor – it's free.</span></div>
+        <button type="button" class="btn btn--primary" data-open="enquiry-modal">Enquire Now</button>
+      </div>
+      <nav class="post-nav">
+        <% if (prev) { %><a href="/<%= prev.slug %>/">‹ <%= prev.title %></a><% } else { %><span></span><% } %>
+        <% if (next) { %><a href="/<%= next.slug %>/"><%= next.title %> ›</a><% } %>
+      </nav>
+    </article>
+    <%- include('partials/blog-sidebar') %>
+  </div>
+</section>
+<%- include('partials/footer') %>

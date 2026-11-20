@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<section class="section">
+  <div class="container notfound">
+    <% if (typeof forbidden !== 'undefined' && forbidden) { %>
+      <h1>Access denied</h1><p>You don't have permission to view this page.</p>
+    <% } else if (typeof error !== 'undefined' && error) { %>
+      <h1>Something went wrong</h1><p>Please try again in a moment.</p>
+    <% } else { %>
+      <span class="notfound__code">404</span>
+      <h1>Page not found</h1>
+      <p>The page you are looking for doesn't exist or has moved.</p>
+      <form class="course-search" action="/courses/" method="get" role="search"><input type="search" name="s" placeholder="Search courses…" aria-label="Search courses"><button class="btn btn--primary" type="submit">Search</button></form>
+    <% } %>
+    <p><a class="btn btn--outline" href="/">Back to Home</a> <a class="btn btn--outline" href="/our-courses/">Our Courses</a></p>
+  </div>
+</section>
+<%- include('partials/footer') %>

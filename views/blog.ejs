@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: heading }) %>
+<section class="section">
+  <div class="container blog-layout">
+    <div>
+      <% if (!posts.length) { %><div class="card card--pad"><p>No posts found.</p></div><% } %>
+      <div class="grid grid--2"><% posts.forEach(p => { %><%- include('partials/post-card', { p }) %><% }) %></div>
+      <% if (total > 1) { %>
+        <nav class="pagination" aria-label="Pagination">
+          <% if (page > 1) { %><a href="<%= page - 1 === 1 ? base : base + 'page/' + (page - 1) + '/' %>">‹ Prev</a><% } %>
+          <% for (let i = 1; i <= total; i++) { %>
+            <% if (i === page) { %><span aria-current="page"><%= i %></span><% } else { %><a href="<%= i === 1 ? base : base + 'page/' + i + '/' %>"><%= i %></a><% } %>
+          <% } %>
+          <% if (page < total) { %><a href="<%= base %>page/<%= page + 1 %>/">Next ›</a><% } %>
+        </nav>
+      <% } %>
+    </div>
+    <%- include('partials/blog-sidebar') %>
+  </div>
+</section>
+<%- include('partials/footer') %>

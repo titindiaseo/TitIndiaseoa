@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<%- include('../partials/page-banner', { title: conf.title, crumbs: [['Admin', '/admin/']] }) %>
+<section class="section">
+  <div class="container">
+    <form class="admin-filter" method="get">
+      <input type="search" name="q" value="<%= q %>" placeholder="Search…" aria-label="Search">
+      <% if (name !== 'users') { %>
+        <select name="status" aria-label="Status"><option value="">All statuses</option><% ['new','contacted','enrolled','closed','spam'].forEach(s => { %><option<%= status === s ? ' selected' : '' %>><%= s %></option><% }) %></select>
+      <% } %>
+      <button class="btn btn--primary btn--sm">Filter</button>
+      <a class="btn btn--outline btn--sm" href="/admin/<%= name %>/export.csv?q=<%= encodeURIComponent(q) %>&status=<%= status %>">Export CSV</a>
+      <span class="muted"><%= rows.length %> record(s)</span>
+    </form>
+    <%- include('table', { rows, conf, name }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Services', tagline: 'What We Offer' }) %>
+
+<section class="section">
+  <div class="container split split--even">
+    <div>
+      <span class="eyebrow">What We Offer</span>
+      <h2>Training and skill development for engineers and organisations</h2>
+      <p>Trinkets Institute of Technology is a training and skill development institute focused on engineering, corporate training and educational services. Our training can be customised for technical skills, leadership and digital transformation, and is always aligned with industry trends and your organisation's goals.</p>
+      <p class="muted small">Please note: we are an education provider and do not offer legal, financial or bail-related services.</p>
+    </div>
+    <div class="split__media"><img src="/wp-content/uploads/2025/05/tit-india-serv-obj-img.gif" alt="" loading="lazy" width="600" height="450" class="rounded"></div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Services</span><h2>Our Service Offerings</h2></div>
+    <div class="grid grid--3">
+      <% services.forEach((s, i) => { %>
+        <div class="card card--pad service"><span class="service__num"><%= String(i + 1).padStart(2, '0') %></span><h3><%= s.title %></h3><p><%= s.text %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid--2">
+    <div>
+      <span class="eyebrow">Objectives</span>
+      <h2>Our Objectives</h2>
+      <ul class="ticks">
+        <% ['Connect academic learning with industry expectations', 'Help organisations stay competitive through skill-focused training', 'Encourage continuous learning and innovation', 'Improve employability and leadership potential', 'Deliver measurable, scalable, outcome-driven training', 'Encourage collaboration between industry, academia and the workforce'].forEach(t => { %>
+          <li><%- include('partials/icon', { name: 'check' }) %> <%= t %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">Faculty</span>
+      <h2>Our Faculty</h2>
+      <p>Our faculty are industry veterans from EPC (Engineering, Procurement &amp; Construction) organisations.</p>
+      <ul class="ticks">
+        <% ['20+ years of design and engineering experience', 'Multi-disciplinary technical knowledge', 'Command of international design codes and standards', 'Interdisciplinary coordination expertise', 'Inspection, testing and quality assurance', 'Erection, commissioning and project execution', 'Detailed construction drawing skills'].forEach(t => { %>
+          <li><%- include('partials/icon', { name: 'check' }) %> <%= t %></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/clients') %>
+<%- include('partials/footer') %>

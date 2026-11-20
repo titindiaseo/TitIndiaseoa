@@ -1,0 +1,7 @@
+<figure class="video-card">
+  <button type="button" class="video-card__btn" <% if (v.video) { %>data-video="<%= v.video %>"<% } else { %>data-youtube="<%= site.social.youtube %>"<% } %> aria-label="Play testimonial by <%= v.name %>">
+    <img src="<%= v.thumb %>" alt="Video testimonial – <%= v.name %>" loading="lazy" width="320" height="400">
+    <span class="video-card__play"><%- include('icon', { name: 'play' }) %></span>
+  </button>
+  <figcaption><%= v.name %></figcaption>
+</figure>

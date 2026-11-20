@@ -1,0 +1,15 @@
+<section class="section section--tint clients">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Global Career Connect</span>
+      <h2>Trusted Hiring Partners</h2>
+    </div>
+    <div class="marquee" aria-label="Hiring partners">
+      <div class="marquee__track">
+        <% for (let r = 0; r < 2; r++) { clients.forEach(name => { %>
+          <span class="client-logo"<%= r ? ' aria-hidden="true"' : '' %>><%= name %></span>
+        <% }) } %>
+      </div>
+    </div>
+  </div>
+</section>

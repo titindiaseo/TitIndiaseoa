@@ -1,0 +1,39 @@
+<%- include('_top', { title: 'Settings' }) %>
+
+<form method="post" action="/admin/settings/">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <section class="adm-card">
+    <header class="adm-card__head"><h2>Lead notifications</h2></header>
+    <label class="adm-label">Send new-lead emails to
+      <input name="notifyEmails" value="<%= notify %>" placeholder="info@titindia.com, counsellor@titindia.com">
+      <small class="adm-muted">Separate several addresses with commas.</small>
+    </label>
+    <% if (!smtp) { %>
+      <p class="adm-note adm-note--warn">Email sending is not set up yet (no SMTP settings in <code>.env</code>), so notifications are not being emailed<%= outbox ? ` – ${outbox} are waiting in storage/outbox.json` : '' %>. All leads are still saved here in the dashboard.</p>
+    <% } %>
+  </section>
+
+  <section class="adm-card">
+    <header class="adm-card__head"><h2>Form thank-you message</h2></header>
+    <label class="adm-label">Shown after someone submits a form on the website
+      <textarea name="formSuccessMessage" rows="2" maxlength="500"><%= successMsg %></textarea>
+    </label>
+  </section>
+
+  <section class="adm-card">
+    <header class="adm-card__head"><h2>Form names</h2><span class="adm-muted">How each form is labelled in the dashboard</span></header>
+    <% if (!forms.length) { %><p class="adm-empty">Forms appear here after their first entry or view.</p><% } %>
+    <div class="adm-form-grid">
+      <% forms.forEach(fm => { %>
+        <label class="adm-label"><span class="adm-muted"><%= fm.key %></span>
+          <input name="formName__<%= fm.key.replace(':', '__') %>" value="<%= formNames[fm.key] || '' %>" placeholder="<%= fm.name %>">
+        </label>
+      <% }) %>
+    </div>
+  </section>
+
+  <div class="adm-toolbar"><button class="adm-btn adm-btn--primary">Save settings</button></div>
+</form>
+
+<%- include('_bottom') %>

@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Sitemap' }) %>
+<section class="section">
+  <div class="container sitemap">
+    <div>
+      <h2>Pages</h2>
+      <ul><% staticPages.forEach(p => { %><li><a href="<%= p %>"><%= p === '/' ? 'Home' : p.replace(/\//g, ' ').trim().replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) %></a></li><% }) %></ul>
+      <h2>Blog</h2>
+      <ul><% posts.forEach(p => { %><li><a href="/<%= p.slug %>/"><%= p.title %></a></li><% }) %></ul>
+    </div>
+    <% groups.forEach(g => { %>
+      <div>
+        <h2><%= g.cat.name %> <span class="muted">(<%= g.items.length %>)</span></h2>
+        <ul class="sitemap__cols"><% g.items.forEach(i => { %><li><a href="/courses/<%= i.slug %>/"><%= i.title %></a></li><% }) %></ul>
+      </div>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>

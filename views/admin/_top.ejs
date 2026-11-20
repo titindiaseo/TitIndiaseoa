@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="csrf-token" content="<%= csrf %>">
+  <title><%= typeof title !== 'undefined' ? title + ' – ' : '' %>Leads Dashboard – <%= site.name %></title>
+  <link rel="icon" href="<%= site.logo %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="adm">
+<aside class="adm-side" id="adm-side">
+  <a class="adm-brand" href="/admin/">
+    <span class="adm-brand__mark">T</span>
+    <span><strong>TIT Leads</strong><small>Trinkets Institute</small></span>
+  </a>
+  <nav class="adm-nav" aria-label="Dashboard">
+    <a href="/admin/" class="<%= section === 'dashboard' ? 'is-active' : '' %>"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>Dashboard</a>
+    <a href="/admin/leads/" class="<%= section === 'leads' ? 'is-active' : '' %>"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>Leads<% if (unreadCount) { %><span class="adm-badge"><%= unreadCount %></span><% } %></a>
+    <a href="/admin/leads/?starred=1" class="adm-nav__sub">Starred</a>
+    <a href="/admin/leads/?status=follow_up" class="adm-nav__sub">Follow-ups</a>
+    <a href="/admin/leads/?status=spam" class="adm-nav__sub">Spam</a>
+    <% if (isSuper) { %>
+      <span class="adm-nav__head">Super Admin</span>
+      <a href="/admin/users/" class="<%= section === 'users' ? 'is-active' : '' %>"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Users</a>
+      <a href="/admin/settings/" class="<%= section === 'settings' ? 'is-active' : '' %>"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.6 7.6 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7 7 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54a7 7 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.7 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.6 7.6 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.61.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54c.04.24.25.42.49.42h3.8c.25 0 .45-.18.49-.42l.36-2.54a7 7 0 0 0 1.63-.94l2.39.96c.22.08.48 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>Settings</a>
+    <% } %>
+  </nav>
+  <div class="adm-side__foot">
+    <a href="/" target="_blank" rel="noopener">View website ↗</a>
+    <a href="/my-account/">My account</a>
+    <a href="/logout/">Sign out</a>
+  </div>
+</aside>
+<div class="adm-main">
+  <header class="adm-top">
+    <button type="button" class="adm-burger" aria-label="Menu" data-toggle-side>☰</button>
+    <h1 class="adm-top__title"><%= typeof title !== 'undefined' ? title : '' %></h1>
+    <form class="adm-top__search" action="/admin/leads/" method="get" role="search"><input type="search" name="q" placeholder="Search leads – name, phone, email, course…" aria-label="Search leads"></form>
+    <div class="adm-top__user"><span class="adm-avatar"><%= (me.name || me.username).slice(0, 1).toUpperCase() %></span><span><strong><%= me.name %></strong><small><%= ROLES[me.role] %></small></span></div>
+  </header>
+  <% if (flash) { %><div class="adm-flash adm-flash--<%= flash.type %>" role="status"><%= flash.message %></div><% } %>
+  <main class="adm-content">

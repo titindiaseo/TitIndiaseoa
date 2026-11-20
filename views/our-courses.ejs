@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<%- include('partials/page-banner', { title: 'Our Courses', tagline: 'Industry Oriented Training Programmes' }) %>
+
+<section class="section section--compact">
+  <div class="container">
+    <form class="course-search" action="/courses/" method="get" role="search">
+      <input type="search" name="s" placeholder="Search courses e.g. SP3D, HVAC, STAAD…" aria-label="Search courses">
+      <button class="btn btn--primary" type="submit"><%- include('partials/icon', { name: 'search' }) %> Search</button>
+    </form>
+    <nav class="tabs" aria-label="Course categories">
+      <% groups.forEach(g => { %><a href="#<%= g.cat.anchor %>"><%= g.cat.name %> <span>(<%= g.list.length %>)</span></a><% }) %>
+    </nav>
+  </div>
+</section>
+
+<% groups.forEach((g, i) => { %>
+  <section class="section<%= i % 2 ? ' section--tint' : '' %>" id="<%= g.cat.anchor %>">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div><span class="eyebrow"><%= g.list.length %> Courses</span><h2><%= g.cat.name %></h2><p class="section-head__sub"><%= g.cat.blurb %></p></div>
+        <a class="btn btn--outline btn--sm" href="<%= g.cat.page %>">View All Courses</a>
+      </div>
+      <div class="grid grid--3">
+        <% g.list.forEach(c => { %><%- include('partials/course-card', { c }) %><% }) %>
+      </div>
+    </div>
+  </section>
+<% }) %>
+<%- include('partials/footer') %>
