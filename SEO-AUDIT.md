@@ -155,6 +155,7 @@ The live site still runs WordPress on Hostinger (`Server: hcdn`, PHP 8.5). Check
 1. **Host-dependent canonicals.** `lib/mirror.js` `fill()` builds canonical, OG and sitemap URLs from whichever host served the request.
    - On `*.vercel.app`, every page would declare itself canonical on that domain, which creates a duplicate copy of the site.
    - **Fix:** redirect any host other than `titindia.com` with a 301 to `https://titindia.com`. Or always use `BASE_URL` instead of the request host, and send `X-Robots-Tag: noindex` on other hosts.
+   - **Status: fixed (4 Dec 2026)** in `lib/canonical-host.js`. In production, other hosts get a 301 to `https://titindia.com`. Set `ALLOW_OTHER_HOSTS=1` while testing on `*.vercel.app`, then remove it after the DNS switch.
 2. **Keep the current redirects:**
    - `http` → `https`
    - `www` → non-www

@@ -8,7 +8,7 @@
     "dev": "node --watch server.js",
     "mirror": "node scripts/mirror.js",
     "pages": "node scripts/pages.js",
-    "test": "node scripts/smoke-test.js && node test/enhance-test.js && node test/mirror-test.js",
+    "test": "node test/canonical-host-test.js && node scripts/smoke-test.js && node test/enhance-test.js && node test/mirror-test.js",
     "db:import": "node scripts/migrate-to-db.js",
     "import:wpforms": "node scripts/import-wpforms.js"
   },

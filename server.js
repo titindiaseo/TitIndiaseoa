@@ -25,6 +25,9 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('trust proxy', 1);
 app.set('strict routing', false);
 
+// ── one address: other hosts (www., *.vercel.app) → 301 to BASE_URL ──
+app.use(require('./lib/canonical-host').canonicalHost({ baseUrl: BASE_URL }));
+
 app.use(helmet({
   contentSecurityPolicy: mirror.state.enabled ? false : {
     useDefaults: true,
