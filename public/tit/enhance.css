@@ -264,3 +264,17 @@ body.single-lp_course .curriculum-container button[type=submit]:hover {
   body.single-lp_course .elementor-widget-theme-post-content .elementor-widget-custom-title-addons :is(h1, h2, h3, h4) { font-size: 25px !important; }
   body.single-lp_course .elementor-widget-theme-post-content .elementor-widget-image-box.elementor-position-left .elementor-image-box-wrapper { flex-direction: row !important; text-align: left !important; }
 }
+
+/* Home page H1 (lib/seo.js): small line above the first slider headline */
+.edubin-slider .content-box h1.tit-home-h1 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: .02em;
+  margin: 0 0 12px;
+  color: #fff;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  .edubin-slider .content-box h1.tit-home-h1 { font-size: 15px; margin-bottom: 8px; }
+}

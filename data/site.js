@@ -19,12 +19,13 @@ const site = {
     { title: 'Branch Office 2', city: 'Ludhiana', address: '516, K-10 Tower, Feroze Gandhi Market, near Ludhiana Stock Exchange, Ludhiana (Punjab) 141001', phones: [] },
   ],
   mapQuery: '823 Ecstasy Business Park, City of Joy, JSD Road, Mulund West, Mumbai 400080',
+  // the institute's own profiles, as linked in the footer of titindia.com
   social: {
-    facebook: 'https://www.facebook.com/',
-    x: 'https://x.com/',
+    facebook: 'https://www.facebook.com/profile.php?id=61578852495738',
+    x: 'https://x.com/titindiamumbai',
     youtube: 'https://www.youtube.com/@trinketsinstituteoftechnol6645',
-    linkedin: 'https://www.linkedin.com/',
-    instagram: 'https://www.instagram.com/',
+    linkedin: 'https://www.linkedin.com/company/trinkets-institute-of-technology-mumbai/',
+    instagram: 'https://www.instagram.com/trinketsinstituteinmumbai/',
     whatsapp: 'https://wa.me/919820924788',
   },
 };

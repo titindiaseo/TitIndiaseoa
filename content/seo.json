@@ -1,0 +1,82 @@
+{
+  "_help": "Title and meta description per page (also used for og:/twitter: tags). Keep titles under 60 characters and descriptions 120-155. Changes apply on the next page load.",
+  "/": {
+    "title": "Piping Engineering Course in Mumbai | Trinkets Institute",
+    "description": "Job-oriented piping engineering, MEP, HVAC and design software courses in Mulund, Mumbai. Classroom and live online batches with placement assistance."
+  },
+  "/about-us/": {
+    "title": "About Trinkets Institute of Technology (TIT), Mumbai",
+    "description": "ISO 9001:2015 certified engineering design training institute in Mulund, Mumbai since 2011. Industry-experienced faculty, small batches and placement help."
+  },
+  "/contact/": {
+    "title": "Contact Trinkets Institute – Mulund (W), Mumbai",
+    "description": "Visit Trinkets Institute of Technology at Ecstasy Business Park, Mulund (W), Mumbai 400080, call +91 9820 924 788 or send a course enquiry online."
+  },
+  "/services/": {
+    "title": "Services | Trinkets Institute of Technology",
+    "description": "Engineering design training, corporate training, career counselling and placement assistance from Trinkets Institute of Technology, Mumbai."
+  },
+  "/placements/": {
+    "title": "Placements & Hiring Partners | Trinkets Institute",
+    "description": "See where Trinkets Institute students are placed: EPC companies, consultancies and plant owners hiring piping, MEP and design engineers from Mumbai."
+  },
+  "/testimonials/": {
+    "title": "Student Testimonials | Trinkets Institute, Mumbai",
+    "description": "Read what students say about the piping, MEP, HVAC and software courses at Trinkets Institute of Technology in Mulund, Mumbai."
+  },
+  "/gallery-awards/": {
+    "title": "Gallery & Awards | Trinkets Institute of Technology",
+    "description": "Photos of classrooms, events and student batches, and the awards received by Trinkets Institute of Technology, Mumbai."
+  },
+  "/corporate-training/": {
+    "title": "Corporate Engineering Training | Trinkets Institute",
+    "description": "Customised corporate training for engineering teams in piping, MEP, stress analysis and design software, at your office or at our Mumbai centre."
+  },
+  "/our-courses/": {
+    "title": "Engineering Design Courses | Trinkets Institute",
+    "description": "PG diploma, software and design & drafting courses in piping, MEP, HVAC, structural, electrical and instrumentation engineering at TIT, Mumbai."
+  },
+  "/our-courses/pg-diploma-courses/": {
+    "title": "PG Diploma Engineering Courses | Trinkets Institute",
+    "description": "Job-oriented PG diploma courses in piping, MEP, HVAC, structural, electrical, instrumentation and process engineering at Trinkets Institute, Mumbai."
+  },
+  "/our-courses/software-courses/": {
+    "title": "Engineering Software Courses | Trinkets Institute",
+    "description": "Hands-on training in CAESAR II, SP3D, E3D, PV Elite, STAAD Pro, ETAP, Revit and other industry software at Trinkets Institute, Mumbai."
+  },
+  "/our-courses/design-and-drafting-courses/": {
+    "title": "Design & Drafting Courses | Trinkets Institute",
+    "description": "Practical piping, MEP and HVAC design and drafting courses with AutoCAD and MicroStation that make you ready for engineering design offices."
+  },
+  "/courses/": {
+    "title": "All Engineering Courses | Trinkets Institute",
+    "description": "Browse every course at Trinkets Institute of Technology, Mumbai: piping, MEP, HVAC, structural, electrical, instrumentation and design software."
+  },
+  "/blog/": {
+    "title": "Engineering Careers & Courses Blog | Trinkets Institute",
+    "description": "Guides on piping, MEP and design engineering careers, course fees, software skills and jobs in India from the faculty of Trinkets Institute."
+  },
+  "/category/education/": {
+    "title": "Education Articles | Trinkets Institute Blog",
+    "description": "Articles on engineering education, course choices and fees from Trinkets Institute of Technology, Mumbai."
+  },
+  "/category/uncategorized/": {
+    "title": "Engineering Course Guides | Trinkets Institute Blog",
+    "description": "Guides to piping, MEP, stress analysis and process equipment courses, institutes and engineering jobs in Mumbai and across India."
+  },
+  "/privacy-policy/": {
+    "title": "Privacy Policy | Trinkets Institute of Technology",
+    "description": "How Trinkets Institute of Technology collects, uses and protects the personal information you share through this website and our enquiry forms."
+  },
+  "/terms-conditions/": {
+    "title": "Terms & Conditions | Trinkets Institute of Technology",
+    "description": "Terms and conditions for using the Trinkets Institute of Technology website and enrolling in our engineering training courses."
+  },
+  "/disclaimer/": {
+    "title": "Disclaimer | Trinkets Institute of Technology",
+    "description": "Disclaimer for the information, course details and placement figures published on the Trinkets Institute of Technology website."
+  },
+  "/piping-engineering-course-in-thane/": {
+    "description": "Piping engineering course for students from Thane at Trinkets Institute, Mulund – minutes from Thane station. Classroom and online batches."
+  }
+}

@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+/** Tests lib/seo.js on titindia.com-style markup. */
+const { seo, shortTitle, trimDescription } = require('../lib/seo');
+const { fromBuffer } = require('../lib/image-size');
+
+let failures = 0;
+const ok = (c, l) => { console.log(`  ${c ? '✓' : '✗'} ${l}`); if (!c) failures++; };
+const O = '{{ORIGIN}}';
+const schemaOf = (html) => JSON.parse(html.match(/class="rank-math-schema">([\s\S]*?)<\/script>/)[1])['@graph'];
+
+const head = (title, desc, graph) => `<!DOCTYPE html><html><head><title>${title}</title>
+${desc !== null ? `<meta name="description" content="${desc}"/>` : ''}
+<meta property="og:title" content="${title}" /><meta property="og:description" content="${desc || ''}" />
+<meta property="og:image" content="${O}/wp-content/uploads/2025/05/Caesar.webp" />
+<meta name="twitter:title" content="${title}" />
+<script type="application/ld+json" class="rank-math-schema">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
+</head>`;
+const footer = `<footer id="colophon"><p>Website Designed with ♥ by <a href="https://americanwebtech.com/" target="_blank" rel="noopener">American Webtech</a> and <a href="https://mydigitalcrown.in/search-engine-optimisation.html">SEO Company In Mumbai</a></p></footer></body></html>`;
+const graph = [
+  { '@type': 'Organization', '@id': `${O}/#organization`, name: 'Trinkets Institute' },
+  { '@type': 'ImageObject', '@id': `${O}/wp-content/plugins/wpforms/assets/images/submit-spin.svg`, url: 'x' },
+  { '@type': 'WebPage', '@id': `${O}/#webpage`, primaryImageOfPage: { '@id': `${O}/wp-content/plugins/wpforms/assets/images/submit-spin.svg` } },
+  { '@type': 'Person', '@id': `${O}/author/honeylemon/`, name: 'honeylemon' },
+  { '@type': 'Article', headline: 'x', author: { '@id': `${O}/author/honeylemon/`, name: 'honeylemon' } },
+];
+
+console.log('\nHome page');
+const home = `${head('Best Piping Engineering Course in Mumbai | 100% Job Supports', 'Piping Engineering Course in Mumbai, Join Trinkets Institute’s.', graph)}<body class="home">
+<header><img width="2500" height="357" src="${O}/wp-content/uploads/2024/02/tit-india-header-logo-001.jpg" alt="" srcset="${O}/wp-content/uploads/2024/02/tit-india-header-logo-001-1024x146.jpg 1024w" sizes="(max-width: 2500px) 100vw, 2500px" /></header>
+<div class="edubin-slider"><div class="content-box"><h3 class="edubin-slider-subtitle anim-to-top" ></h3><h1 class="slider-title anim-to-right" >Empower Your <br><span>Engineering</span> Future</h1></div>
+<div class="content-box"><h3 class="edubin-slider-subtitle anim-to-top" ></h3><h1 class="slider-title anim-to-right" >Boost Your <span>Career</span></h1></div></div>
+${footer}`;
+let o = seo(home, '/');
+ok(o.includes('<title>Piping Engineering Course in Mumbai | Trinkets Institute</title>'), 'title from content/seo.json');
+ok(/<meta name="description" content="Job-oriented piping engineering[^"]+"/.test(o) && /og:description" content="Job-oriented/.test(o), 'description + og:description from content/seo.json');
+ok((o.match(/<h1\b/g) || []).length === 1 && /tit-home-h1[^>]*>Piping Engineering &amp; MEP Design Courses in Mumbai<\/h1>/.test(o), 'one H1 with the main topic');
+ok((o.match(/<h2 class="slider-title/g) || []).length === 2 && !/<h3[^>]*><\/h3>/.test(o), 'slider slogans are H2, no empty headings');
+let g = schemaOf(o);
+ok(!g.some((n) => n['@type'] === 'Article') && !JSON.stringify(g).includes('honeylemon') && !JSON.stringify(g).includes('submit-spin'), 'no Article, honeylemon or spinner in home schema');
+const org = g.find((n) => n['@id'] === `${O}/#organization`);
+ok(org && org['@type'].includes('EducationalOrganization') && org.address.postalCode === '400080' && org.telephone && org.sameAs.length >= 4, 'organisation with address, phone and profiles');
+ok(g.find((n) => n['@type'] === 'WebPage').primaryImageOfPage.url.endsWith('Caesar.webp'), 'page image is the real og:image');
+ok(/alt="Trinkets Institute of Technology"/.test(o) && /fetchpriority="high"/.test(o) && /sizes="\(max-width: 1200px\) 86vw, 1040px"/.test(o), 'header logo: alt, fetchpriority, sizes');
+ok(/<link rel="preload" as="image"[^>]+media="\(min-width: 768px\)"/.test(o), 'header logo preloaded on desktop');
+ok(!o.includes('americanwebtech') && /<a href="https:\/\/mydigitalcrown\.in\/search-engine-optimisation\.html">SEO Company In Mumbai<\/a>/.test(o), 'footer: only MyDigitalCrown, followed on the home page');
+
+console.log('\nCourse page');
+const course = `${head('#1 Best E3D Piping Course in Noida | Learn from Industry Experts | Trinkets Institute', 'Piping design skills with our E3D Piping Course in Noida. Learn from industry experts with hands-on training and 100% job-oriented guidance.', [{ '@type': 'BreadcrumbList', itemListElement: [] }])}<body class="lp_course-template-default single single-lp_course">
+<h1 class="entry-title">E3D Piping Course in Noida</h1><img src="${O}/wp-content/uploads/x.png">${footer}`;
+o = seo(course, '/courses/e3d-piping-course-in-noida/');
+ok(o.includes('<title>Best E3D Piping Course in Noida | Trinkets Institute</title>'), 'long title shortened to the keyword + brand');
+g = schemaOf(o);
+const c = g.find((n) => n['@type'] === 'Course');
+ok(c && c.name === 'E3D Piping Course in Noida' && c.provider['@id'] === `${O}/#organization` && c.offers[0].category === 'Paid' && c.hasCourseInstance.length === 2, 'Course markup (name, provider, offers, instances)');
+ok(g.some((n) => n['@id'] === `${O}/#organization`), 'provider organisation included');
+ok(/<img src="[^"]+x\.png" alt="">/.test(o), 'alt="" added where missing');
+ok(/mydigitalcrown[^>]+rel="nofollow"/.test(o) && !o.includes('americanwebtech'), 'footer credit nofollow on other pages');
+
+console.log('\nArchives & posts');
+o = seo(`${head('Courses - Page 3 of 472 - Trinkets Institute', 'Courses Archive - Page 3 of 472 - Trinkets Institute', [])}<body><h1>Courses</h1></body></html>`, '/courses/page/3/');
+ok(/<title>All Engineering Courses – Page 3 \| Trinkets Institute<\/title>/.test(o) && /description" content="Browse every course[^"]+Page 3\."/.test(o), 'pagination: own title + description with page number');
+o = seo(`${head('Software Courses - Trinkets Institute', null, [])}<body><h1>Category</h1></body></html>`, '/course-category/software-courses/page/2/');
+ok(/<title>Software Courses – Page 2 \| Trinkets Institute<\/title>/.test(o) && /<meta name="description" content="Software Courses at Trinkets Institute[^"]+Page 2\."/.test(o), 'course category: missing description added, page in title');
+o = seo(`${head('Post', 'A post about piping courses in Mumbai with enough words to be a real description.', graph)}<body><h1 class="entry-title">Post</h1><h1 class="page-title screen-reader-text">Post</h1><h1 class="wp-block-heading"></h1><h1 class="wp-block-heading">Section</h1></body></html>`, '/some-post/');
+ok((o.match(/<h1\b/g) || []).length === 1 && o.includes('<h2 class="wp-block-heading">Section</h2>') && o.includes('<p class="page-title screen-reader-text">'), 'posts: one H1, sections H2, hidden duplicate <p>');
+g = schemaOf(o);
+ok(g.find((n) => n['@type'] === 'Article').author['@id'] === `${O}/#organization` && !g.some((n) => n['@type'] === 'Person'), 'author is the organisation, not a WordPress account');
+
+console.log('\nHelpers');
+ok(shortTitle('Advanced Pipe Stress Engineering Course in Mumbai: Complete Career Guide (2026) - Trinkets Institute') === 'Advanced Pipe Stress Engineering Course in Mumbai | Trinkets Institute'.slice(0, 0) + 'Advanced Pipe Stress Engineering Course in Mumbai', 'very long title → keyword part');
+ok(trimDescription('A'.repeat(120) + '. ' + 'B'.repeat(80)).endsWith('.'), 'long description ends at a sentence');
+const png = Buffer.alloc(24); png.writeUInt32BE(0x89504e47, 0); png.writeUInt32BE(640, 16); png.writeUInt32BE(480, 20);
+ok(JSON.stringify(fromBuffer(png)) === '{"width":640,"height":480}', 'image size from PNG header');
+ok(JSON.stringify(fromBuffer(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40"></svg>'.padEnd(30)))) === '{"width":120,"height":40}', 'image size from SVG viewBox');
+
+console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll SEO checks passed ✔');
+process.exitCode = failures ? 1 : 0;

@@ -74,6 +74,8 @@ This pattern fits Google's description of doorway pages and scaled content abuse
 - Remove "#1 Best" and "100%" claims from titles unless you can back them up on the page.
 
 ### 1.3 Homepage
+> **Status: fixed in the Node site (4 Dec 2026)** – `lib/seo.js` + `content/seo.json`: new title and description; one H1 ("Piping Engineering & MEP Design Courses in Mumbai") above the first slide, slider slogans now H2; homepage schema is a `WebPage` with the real image, no Article/"honeylemon"; header logo has alt text, correct `sizes`, high fetch priority and a desktop preload.
+
 | Issue | Found | Fix |
 |---|---|---|
 | H1 | 4 H1s, all slider slogans ("Empower Your Engineering Future" …) | One H1 with the main keyword, e.g. "Piping Engineering & MEP Design Courses in Mumbai". Change the slider headings to H2 or `<p>` |
@@ -87,6 +89,8 @@ This pattern fits Google's description of doorway pages and scaled content abuse
 ## 2. High priority
 
 ### 2.1 Titles & meta descriptions (real pages)
+> **Status: fixed in the Node site (4 Dec 2026)** – hand-written titles/descriptions for the main pages in `content/seo.json`; automatic descriptions for course archives and categories; pagination titles show "Page N" (not "of 472"); every title over 60 characters is shortened to its keyword part. Result: 0 titles over 60, 0 duplicate titles, 0 missing or short descriptions.
+
 - **85 indexable pages have no meta description:**
   - 49 `/course-category/` pages
   - `/blog/` and its pagination
@@ -103,6 +107,8 @@ This pattern fits Google's description of doorway pages and scaled content abuse
 - `/blog/` has 2 H1s ("Blog" twice, one hidden for screen readers). Keep one visible H1.
 
 ### 2.3 Structured data
+> **Status: fixed in the Node site (4 Dec 2026)** – all 472 course pages have `Course` markup (provider, onsite + online instances, paid offer); the organisation is an `EducationalOrganization` + `LocalBusiness` with address, phone, email and the real social profiles; WordPress accounts replaced by the organisation as author; WPForms spinner removed as page image. Still to do yourself: real instructor/author bios.
+
 - **0 of 469 course pages have `Course` schema.** Every course page has only BreadcrumbList.
   - Add `Course` with `provider`, `description`, `hasCourseInstance` (courseMode online/onsite, duration) and `offers` if fees are public.
   - Google's Course info rich results need this markup.
@@ -133,6 +139,8 @@ Across the copied pages:
 - Get real-user data from PageSpeed Insights / Search Console once the API quota resets.
 
 ### 2.5 Images
+> **Status: fixed in the Node site (4 Dec 2026)** – logos now have alt text; images with no `alt` at all get `alt=""`; decorative icons keep empty alt (correct). Width/height added from the image files where missing (45 tags left, for files not in `public/`). Local test: layout shift 0.002.
+
 - 15,650 of 69,045 `<img>` tags (23 %) have missing or empty `alt`. On the homepage it's 21 of 94.
 - Course cards reuse the Mumbai image alt on other city pages, e.g. "STAAD Pro Course in Mumbai" on the Hyderabad card.
 
@@ -140,6 +148,7 @@ Across the copied pages:
 
 ## 3. Medium priority
 
+- **Fixed (4 Dec 2026):** the American Webtech credit is removed; the MyDigitalCrown credit stays, followed on the homepage and `nofollow` on all other pages.
 - **Sitewide footer credit links:** followed links to `americanwebtech.com` and `mydigitalcrown.in` appear on 1,447 pages. Google's link-spam guidelines warn about widely distributed footer links. Add `rel="nofollow"` or keep the credit on the homepage only.
 - **Sitemap `lastmod`:** the saved Rank Math sitemaps are fine. If they are ever regenerated, the fallback in `lib/mirror.js` uses each file's copy date, so every page would show the same date. Use real modified dates or leave `lastmod` out.
 - **robots.txt:** valid, but it repeats `User-agent: *` twice. Combine them into one group. Don't block the demo pages here; redirect or noindex them so Google can see the change.
