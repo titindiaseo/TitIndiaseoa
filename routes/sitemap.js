@@ -1,10 +1,11 @@
 /**
  * XML sitemaps with the same structure as the original Yoast setup:
- *  /sitemap.xml (also /sitemap_index.xml) → post, page, lp_course 1–3, category
+ *  /sitemap.xml (also /sitemap_index.xml) → post, page, lp_course 1–3
+ *  (the category sitemap was removed: /category-sitemap.xml answers 410)
  * plus /robots.txt and a human-readable /sitemap/ page.
  */
 const express = require('express');
-const { posts, CATEGORIES: POST_CATS } = require('../data/posts');
+const { posts } = require('../data/posts');
 const { pages: coursePages, pageTitle, CATEGORIES } = require('../data/courses');
 
 const router = express.Router();
@@ -30,7 +31,7 @@ function sendXml(res, xml) {
 }
 
 router.get(['/sitemap.xml', '/sitemap_index.xml'], (req, res) => {
-  const maps = ['post-sitemap.xml', 'page-sitemap.xml', 'lp_course-sitemap1.xml', 'lp_course-sitemap2.xml', 'lp_course-sitemap3.xml', 'category-sitemap.xml'];
+  const maps = ['post-sitemap.xml', 'page-sitemap.xml', 'lp_course-sitemap1.xml', 'lp_course-sitemap2.xml', 'lp_course-sitemap3.xml'];
   sendXml(res, `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     maps.map((m) => `  <sitemap><loc>${base()}/${m}</loc><lastmod>${today()}</lastmod></sitemap>`).join('\n')
   }\n</sitemapindex>\n`);
@@ -38,7 +39,7 @@ router.get(['/sitemap.xml', '/sitemap_index.xml'], (req, res) => {
 
 router.get('/post-sitemap.xml', (req, res) => sendXml(res, urlset([{ loc: '/blog/', lastmod: today() }, ...posts.map((p) => ({ loc: `/${p.slug}/`, lastmod: p.date }))])));
 router.get('/page-sitemap.xml', (req, res) => sendXml(res, urlset(STATIC_PAGES.map((loc) => ({ loc, lastmod: today() })))));
-router.get('/category-sitemap.xml', (req, res) => sendXml(res, urlset(Object.keys(POST_CATS).map((c) => ({ loc: `/category/${c}/` })))));
+router.get('/category-sitemap.xml', (req, res) => res.status(410).type('text/plain').send('This sitemap has been removed.'));
 router.get('/lp_course-sitemap:n.xml', (req, res, next) => {
   const n = Number(req.params.n);
   if (![1, 2, 3].includes(n)) return next();

@@ -149,6 +149,8 @@ const fake = http.createServer((req, res) => {
   r = await get('/page-sitemap.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/courses/`), 'child sitemap served with this domain');
   ok(!html.includes('home-university-learnpress') && html.includes(`${base}/about-us/`), 'theme demo pages left out of the sitemap');
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/page-sitemap.xml`), 'sitemap index served with this domain');
+  ok(!html.includes('category-sitemap.xml'), 'category sitemap left out of the index');
+  r = await get('/category-sitemap.xml'); ok(r.status === 410, '/category-sitemap.xml → 410 Gone');
   r = await get('/robots.txt'); ok((await r.text()).includes(`Sitemap: ${base}/sitemap_index.xml`), 'robots.txt served');
   ok(!fs.existsSync(path.join(MIRROR, 'public', 'sitemap_index.xml')), 'sitemap not saved as a raw file');
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(!html.includes(`localhost:${SRC_PORT}`) && html.includes('xml-stylesheet') && html.includes(`${base}/page-sitemap.xml`), 'sitemap index: original layout, links to this server');
