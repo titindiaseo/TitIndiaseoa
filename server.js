@@ -45,6 +45,9 @@ app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
+// ── theme demo pages: 301 to the closest real page (lib/removed.js) ──
+app.use(require('./lib/removed').middleware);
+
 // ── sitemaps & robots.txt of the copied site (before static files, so a
 //    stray saved copy can never shadow them) ─────────────────────
 app.use(mirror.sitemaps);

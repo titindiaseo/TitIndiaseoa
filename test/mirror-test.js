@@ -138,14 +138,16 @@ const fake = http.createServer((req, res) => {
   ok(html.includes(`rel="canonical" href="${base}/x/"`), 'canonical stays absolute');
   r = await get('/courses/piping-engineering-course-in-mumbai/'); ok(r.status === 200 && (await r.text()).includes('Piping Engineering Course in Mumbai'), 'course page served');
   r = await get('/about-us'); ok(r.status === 301 && r.headers.get('location') === '/about-us/', 'missing slash → 301');
-  r = await get('/home-university-learnpress/'); ok(r.status === 200, 'copied page wins over app redirect');
+  r = await get('/home-university-learnpress/'); ok(r.status === 301 && r.headers.get('location') === '/', 'theme demo page → 301 home, even when copied');
+  r = await get('/lp-course-grid-01/page/3/'); ok(r.status === 301 && r.headers.get('location') === '/courses/', 'demo course grid (paginated) → 301 /courses/');
   r = await get('/wp-content/themes/edubin/fonts/f.woff2'); ok(r.status === 200 && (await r.text()) === 'FONT', 'assets served');
   r = await get('/wp-content/cache/wpfc-minified/a.css?ver=6.5'); ok(r.status === 200 && (await r.text()).includes('url("/wp-content/uploads/hero.jpg")'), 'CSS served, old domain removed inside CSS');
   r = await get('/wp-content/plugins/elementor/lazy-chunk.js'); ok(r.status === 200 && fs.existsSync(path.join(MIRROR, 'public/wp-content/plugins/elementor/lazy-chunk.js')), 'missing asset fetched from old site once and kept');
   r = await get('/sitemap.xml'); ok(r.status === 301 && r.headers.get('location') === '/sitemap_index.xml', '/sitemap.xml redirects like WordPress');
   r = await get('/wp-sitemap.xml'); ok(r.status === 301 && r.headers.get('location') === '/sitemap_index.xml', '/wp-sitemap.xml redirects like WordPress');
   r = await get('/main-sitemap.xsl'); ok(r.status === 200 && (r.headers.get('content-type') || '').startsWith('text/xsl'), 'sitemap stylesheet served (formatted view in browser)');
-  r = await get('/page-sitemap.xml'); ok(r.status === 200 && (await r.text()).includes(`${base}/courses/`), 'child sitemap served with this domain');
+  r = await get('/page-sitemap.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/courses/`), 'child sitemap served with this domain');
+  ok(!html.includes('home-university-learnpress') && html.includes(`${base}/about-us/`), 'theme demo pages left out of the sitemap');
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/page-sitemap.xml`), 'sitemap index served with this domain');
   r = await get('/robots.txt'); ok((await r.text()).includes(`Sitemap: ${base}/sitemap_index.xml`), 'robots.txt served');
   ok(!fs.existsSync(path.join(MIRROR, 'public', 'sitemap_index.xml')), 'sitemap not saved as a raw file');

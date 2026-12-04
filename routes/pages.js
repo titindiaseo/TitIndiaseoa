@@ -30,7 +30,6 @@ router.get('/placements/', page('placements', 'Placements'));
 router.get('/gallery-awards/', page('gallery', 'Gallery / Awards', { importSlug: 'gallery-awards' }));
 router.get('/testimonials/', page('testimonials', 'Testimonials'));
 router.get('/contact/', page('contact', 'Contact', { description: 'Contact Trinkets Institute of Technology – Mulund (W), Mumbai. Call +91 9820 924 788.' }));
-router.get('/contact-us/', (req, res) => res.redirect(301, '/contact/'));
 
 // Legal pages
 const LEGAL = {
@@ -55,7 +54,7 @@ Object.entries(CAT_ARCHIVE).forEach(([slug, id]) => {
 });
 
 // "All courses" archive with search + filter (the original /courses/ page)
-router.get(['/courses/', '/courses1/'], (req, res) => {
+router.get('/courses/', (req, res) => {
   const q = String(req.query.s || req.query.q || '').trim().toLowerCase();
   const cat = String(req.query.category || '');
   let list = BASE_COURSES;
@@ -64,14 +63,7 @@ router.get(['/courses/', '/courses1/'], (req, res) => {
   res.render('courses-archive', { meta: { title: 'All Courses' }, list, q: req.query.s || req.query.q || '', cat });
 });
 
-// Old WordPress page aliases
-router.get('/program-details/', (req, res) => res.redirect(301, '/our-courses/'));
-router.get('/programs-01/', (req, res) => res.redirect(301, '/our-courses/'));
-router.get('/lp-filter-category/', (req, res) => res.redirect(301, '/courses/'));
-router.get('/team-grid-02/', (req, res) => res.redirect(301, '/about-us/'));
-router.get(['/blog-grid/', '/blog-lists/', '/blog-widget/', '/2-columns/', '/3-columns/', '/2-columns-sidebar/'], (req, res) => res.redirect(301, '/blog/'));
-// Theme demo homepages (home-*-learnpress) → home
-router.get(/^\/home-[a-z0-9-]+-learnpress\/$/, (req, res) => res.redirect(301, '/'));
-router.get(/^\/program-details-\d+\/$/, (req, res) => res.redirect(301, '/our-courses/'));
+// Old WordPress / theme demo pages (/contact-us/, /blog-grid/, /home-*-learnpress/ …)
+// are redirected in lib/removed.js, before the copied site is served.
 
 module.exports = router;

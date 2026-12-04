@@ -33,20 +33,6 @@ const raw = [
   ['career-opportunities-after-piping-engineering-course-in-mumbai', 'Career Opportunities After Piping Engineering Course in Mumbai', '2026-02-20'],
   ['piping-engineering-course-in-thane', 'Piping Engineering Course in Thane', '2026-02-17'],
   ['piping-engineering-course-fee-in-mumbai', 'Piping Engineering Course Fee in Mumbai', '2026-02-13'],
-  ['a-guide-for-teachers-and-education-staff', 'A Guide for Teachers and Education Staff', '2024-01-20', null, null, 'education'],
-  ['a-critical-review-of-mobile-learning-integration', 'A Critical Review of Mobile Learning Integration', '2024-01-19', null, null, 'learning'],
-  ['educational-technology-mobile-learning', 'Educational Technology & Mobile Learning', '2024-01-18', null, null, 'learning'],
-  ['transforming-education-for-holistic-student', 'Transforming Education for the Holistic Student', '2024-01-17', null, null, 'education'],
-  ['how-to-learn-english-quickly-and-effectively', 'How to Learn English Quickly and Effectively', '2024-01-16', null, null, 'learning'],
-  ['how-to-learn-faster-and-remember', 'How to Learn Faster and Remember More', '2024-01-15', null, null, 'learning'],
-  ['free-online-courses-from-top-universities', 'Free Online Courses from Top Universities', '2024-01-14', null, null, 'university'],
-  ['learn-exactly-how-i-improved-education', 'Learn Exactly How I Improved Education', '2024-01-13', null, null, 'education'],
-  ['what-everyone-must-know-about-education', 'What Everyone Must Know About Education', '2024-01-12', null, null, 'education'],
-  ['primary-and-secondary-school-final-exams', 'Primary and Secondary School Final Exams', '2024-01-11', null, null, 'graduation'],
-  ['tips-for-success-in-an-online-course', 'Tips for Success in an Online Course', '2024-01-10', null, null, 'learning'],
-  ['how-to-start-a-business-with-education', 'How to Start a Business with Education', '2024-01-09', null, null, 'education'],
-  ['what-you-should-have-asked-your-teachers', 'What You Should Have Asked Your Teachers', '2024-01-08', null, null, 'graduation'],
-  ['how-to-turn-education-into-success', 'How to Turn Education into Success', '2024-01-07', null, null, 'university'],
 ];
 
 const FALLBACK_IMG = U('2025/05/tit-india-home.jpg');
@@ -77,9 +63,10 @@ try {
 } catch (e) { console.warn(`[posts] could not read imported posts: ${e.message}`); }
 posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
+// graduation, learning, photography and university were theme demo
+// categories – redirected in lib/removed.js
 const CATEGORIES = {
-  uncategorized: 'Uncategorized', education: 'Education', graduation: 'Graduation',
-  learning: 'Learning', photography: 'Photography', university: 'University',
+  uncategorized: 'Uncategorized', education: 'Education',
 };
 
 module.exports = { posts, CATEGORIES };

@@ -101,5 +101,17 @@ ok(o.indexOf('<section class="tit-seo"') > o.indexOf('Home') && o.indexOf('<sect
 ok(o.includes('Job-Oriented Engineering Design Courses in Mumbai') && o.includes('/tit/enhance.css'), 'content from content/home-seo.html, styled');
 ok(!enhance(home, '/about-us/', 6).includes('tit-seo'), 'only on the home page');
 
+console.log('\nLinks to removed theme demo pages');
+const blog = `<!DOCTYPE html><html><head></head><body><div id="content">
+<div class="edubin-post-one-single-grid post-1096 hentry"><h4><a href="{{ORIGIN}}/how-to-learn-faster-and-remember/">Demo post</a></h4></div>
+<div class="edubin-post-one-single-grid post-77 hentry"><h4><a href="{{ORIGIN}}/mep-course-in-mumbai/">Real post</a></h4><a href="{{ORIGIN}}/tag/bba/">BBA</a></div>
+<div class="edubin-row"><div class="edubin-col-lg-4"><div class="post-item-wrap"><a href="{{ORIGIN}}/learn-exactly-how-i-improved-education/">Related demo</a></div></div></div>
+<ul><li class="cat-item cat-item-1"><a href="{{ORIGIN}}/category/uncategorized/">Uncategorized</a></li><li class="cat-item cat-item-16"><a href="{{ORIGIN}}/category/photography/">Photography</a></li></ul>
+<div class="tagcloud"><a href="{{ORIGIN}}/tag/wordpress/">WordPress</a><a href="{{ORIGIN}}/tag/piping-engineering-course/">Piping</a></div>
+</div><footer id="colophon">Footer</footer></body></html>`;
+o = enhance(blog, '/blog/', 7);
+ok(!/Demo post|Related demo|Photography|WordPress|BBA/.test(o), 'demo post cards, demo categories and demo tags removed');
+ok(o.includes('Real post') && o.includes('Uncategorized') && o.includes('>Piping<'), 'real posts, categories and tags kept');
+
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll enhancement checks passed ✔');
 process.exit(failures ? 1 : 0);
