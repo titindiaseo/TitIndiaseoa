@@ -1,6 +1,6 @@
 # SEO Audit – titindia.com (Trinkets Institute of Technology)
 
-**Date:** 4 Dec 2026
+**Date:** 4 Dec 2026 (live re-audit after the move to Vercel: 5 Dec 2026, see §6)
 **What was checked:**
 - All 1,470 pages in `mirror/pages/`, an exact copy of the live WordPress site made on 19 Nov 2026.
 - The Node/Express code that will serve the site after the move to Vercel.
@@ -199,3 +199,88 @@ The live site still runs WordPress on Hostinger (`Server: hcdn`, PHP 8.5). Check
 3. Measured text similarity between city pages after replacing the city name.
 4. Checked the live site's redirects and headers with `curl`.
 5. Measured the live homepage once in a real browser using Performance APIs.
+
+---
+
+## 6. Live re-audit – https://titindia.com on Vercel (5 Dec 2026)
+
+**What was checked:**
+- A crawl of the live site: all 520 sitemap URLs plus every internal link, 631 HTML pages in total.
+- Redirects, headers, robots.txt and sitemaps.
+- Access for AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Googlebot).
+- Answer-engine (voice / AEO) and generative-engine (GEO) readiness.
+
+After the fixes below, the same crawl was run against the new code on a local server.
+
+**About the "SEO, ASO, VSO, GEO" scores:**
+- **ASO** (app store optimisation) does not apply: there is no mobile app.
+- No one can guarantee rankings, a "100%" score, or citations in AI answers. What can be done is to remove every technical problem and make the facts easy for search engines and AI assistants to read. That is what this round does.
+
+### 6.1 Already right on the live site
+- HTTPS with HSTS. http and www redirect to https://titindia.com with a 308, and tit-indiaseoa.vercel.app does too.
+- The trailing-slash 301, the real 404 page, the 410 for /category-sitemap.xml and the 301s for theme demo pages all work.
+- Titles: none over 60 characters, none duplicated, none missing.
+- Every page has a meta description and exactly one H1.
+- Structured data:
+  - no JSON-LD errors;
+  - 469 course pages have Course + FAQPage markup;
+  - every page has EducationalOrganization + LocalBusiness markup.
+- Every canonical points at the page itself, and no page refers to another host.
+- AI crawlers and Googlebot all get 200, and robots.txt allows them.
+- Server response: median 272 ms.
+
+### 6.2 Fixed in this round (code)
+
+| # | Problem on live | Fix |
+|---|---|---|
+| 1 | The sitemaps listed 5 URLs that return 404 (/cart/, /checkout/, /lp-checkout/, /lp-profile/, /instructor/) and the 302 /my-account/ and /reset-password/ | The 404 URLs now 301 to /. All shop and account URLs are left out of every sitemap (`lib/removed.js`). |
+| 2 | Every page (mega menu) linked to 44 old course URLs that redirect | Links are rewritten to the final URL from `mirror/redirects.json` (`linkFix`). The crawl now finds 0 internal links to redirects. |
+| 3 | 43 blog pages had a sidebar "Archives" list (monthly URLs that redirect to /) and an empty "Recent Comments – No comments to show" box | Both widgets are removed (`widgetFix`). |
+| 4 | /login/, /register/, /lost-password/, /reset-password/, /my-account/ and /admin/ were indexable, with one shared generic description | `X-Robots-Tag: noindex, nofollow` on these pages. /sitemap/ now has its own description. |
+| 5 | Hidden theme demo content on the home and About pages: made-up teachers ("James Mars – Chairman", "Instructor, Biology"), demo testimonials and logo carousels, with photos hotlinked from the theme maker's site | Removed (`demoFix`). Search engines and AI assistants read hidden text, so fake staff hurts trust (E-E-A-T). |
+| 6 | The Vadodara pipe-stress page had the broken title "#1 Advance Pipe Stress Engineering Course in \| Book now", and the Vapi and Vadodara pages shared one description | Own title and description for each (`content/seo.json`). |
+| 7 | 113 pages had no share image (og:image) | A default share image (1600×900) plus twitter:card and twitter:image on every page without one (`socialFix`). |
+| 8 | `lang="en-US"` and `og:locale en_US` | `en-IN` / `en_IN`. |
+| 9 | Paginated lists shared one H1 ("Courses" ×48, "Category: Software Courses" ×25) | "Courses – Page 4" and so on. |
+| 10 | On Vercel, client-logo and other images had no width/height (the image files are not in the server bundle) | `data/image-sizes.json`, a list of 1,639 image sizes built by `scripts/image-sizes.js`. Run it again after adding images. File-name alt texts like "lyonde-logo" become "Lyonde logo". |
+| 11 | A broken icon (utilization-of-space.png, 404) on 20 SP3D Instrumentation pages | Replaced with the uploaded copy (utilization-of-space-1.png). |
+| 12 | /llms.txt was the old Rank Math file: tagline only, and it listed 6 "Lorem ipsum" demo posts | /llms.txt is now built from the site data. It has the key facts (name, founded 2011, ISO 9001:2015, Mulund address, branches, phone, email, study modes), the main pages, every course with duration and software, and all real articles. |
+
+**Local crawl after the fixes:**
+- 0 internal links to redirects or 404s.
+- 0 pages without og:image; every page is `en-IN`.
+- 0 duplicate titles or descriptions.
+- 1 duplicate H1 left (see 6.3).
+- 0 references to the theme maker's demo site.
+
+### 6.3 Still to do – needs the institute's decision or content
+1. **Thin pages.** Add real text, photos and facts:
+
+   | Page | Words |
+   |---|---|
+   | /placements/ | 12 |
+   | /gallery-awards/ | 20 |
+   | /piping-engineering-course-in-thane/ | 96 |
+   | /contact/ | 137 |
+   | /piping-engineering-course-fee-in-mumbai/ | 161 |
+   | /mep-course-in-mumbai/ | 165 |
+   | /corporate-training/ | 236 |
+   | /services/ | 295 |
+
+   For AI answers, the most useful additions are:
+   - placement numbers, with company names and years;
+   - fee ranges and batch dates;
+   - faculty names and experience.
+2. **Two pages compete for one topic.** Both /courses/instrumentation-course-in-surat/ and /courses/instrumentation-control-design-course-in-surat/ have the H1 "Instrumentation & Control Design Course In Surat". Merge them (301 one to the other) or make them clearly different.
+3. **City pages (463).** The decision from §1.2 is still open. Most of them are the same course text with the city name changed.
+4. **Opening hours.** Not on the site. Add them to the contact page and the LocalBusiness markup. Voice assistants answer "is it open now?" from this.
+5. **Plugin weight.** About 90 scripts, 65 stylesheets and 400 KB of HTML per page. This comes from the WordPress plugins built into the copied pages.
+6. **Off-site work (cannot be done in code):**
+   - Google Business Profile: same name, address and phone as the site; add photos; ask for reviews.
+   - Google Search Console and Bing Webmaster Tools:
+     - verify https://titindia.com;
+     - submit /sitemap_index.xml;
+     - request removal of the old demo URLs if they still show.
+   - Bing powers ChatGPT search and Copilot.
+   - Listings on education directories (Shiksha, Collegedunia, Justdial, Sulekha) with the same name, address and phone.
+7. **http://www.titindia.com takes 2 redirects** (to https://www, then to https://titindia.com). Minor. In Vercel → Domains, point www straight at titindia.com.

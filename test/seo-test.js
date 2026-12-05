@@ -66,6 +66,25 @@ ok((o.match(/<h1\b/g) || []).length === 1 && o.includes('<h2 class="wp-block-hea
 g = schemaOf(o);
 ok(g.find((n) => n['@type'] === 'Article').author['@id'] === `${O}/#organization` && !g.some((n) => n['@type'] === 'Person'), 'author is the organisation, not a WordPress account');
 
+console.log('\nLinks, widgets, sharing tags');
+o = seo(`<!DOCTYPE html><html lang="en-US"><head><title>Blog - Trinkets Institute</title><meta property="og:locale" content="en_US" /></head><body>
+<a class="ekit" href="${O}/courses/advance-pipe-stress-engineering/">Stress</a>
+<section id="block-4" class="widget widget_block"><div><h2 class="wp-block-heading">Recent Comments</h2><div class="no-comments wp-block-latest-comments">No comments to show.</div></div></section>
+<section id="block-5" class="widget widget_block"><div class="wp-block-group"><h2 class="wp-block-heading">Archives</h2><ul class="wp-block-archives-list wp-block-archives"><li><a href='${O}/2026/05/'>May 2026</a></li></ul></div></section>
+<section id="block-6" class="widget widget_block"><h2>Categories</h2></section>
+<h1>Courses</h1><img src="${O}/wp-content/uploads/2024/02/logo.png" alt="lyonde-logo"><img src="${O}/wp-content/uploads/2025/05/utilization-of-space.png" alt=""></body></html>`, '/courses/page/4/');
+ok(o.includes(`href="${O}/courses/advance-pipe-stress-engineering-course-in-mumbai/"`), 'menu links to redirected URLs point at the final page');
+ok(!o.includes('wp-block-archives') && !o.includes('No comments to show') && o.includes('block-6'), 'Archives and empty Recent Comments widgets removed, others kept');
+ok(o.includes('<html lang="en-IN"') && o.includes('og:locale" content="en_IN"'), 'Indian English language and locale');
+ok(/og:image" content="[^"]+tit-india-home-slider-01\.jpg"/.test(o) && /twitter:card" content="summary_large_image"/.test(o) && /twitter:image"/.test(o), 'default share image + twitter card added');
+ok(o.includes('<h1>Courses – Page 4</h1>'), 'paginated H1 carries the page number');
+ok(/alt="Lyonde logo" width="912" height="128"/.test(o), 'file-name alt made readable; size from data/image-sizes.json');
+ok(o.includes('utilization-of-space-1.png" alt="" width="'), 'missing upload swapped for its existing -1 copy');
+
+o = seo(`<html><head><title>About</title></head><body><div class="e-con"><div class="elementor-element elementor-widget elementor-widget-heading"><div class="elementor-widget-container"><h2>Our story</h2></div></div>
+<div class="elementor-element elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-con"><h2>Meet our Teachers</h2><div class="elementor-element elementor-invisible elementor-widget elementor-widget-edubin-teacher-addons"><div class="elementor-widget-container"><div class="teacher"><a href="https://thepixelcurve.com/edubin/lp/team-single/"><img src="https://thepixelcurve.com/x.jpg"></a><h4>Damian Green</h4><span>Chairman</span></div></div></div></div></div><h1>About</h1></body></html>`, '/about-us/');
+ok(!o.includes('thepixelcurve') && !o.includes('Damian Green') && !o.includes('Meet our Teachers') && o.includes('<h2>Our story</h2>') && o.includes('</div><h1>About</h1>'), 'hidden theme demo team removed, real content kept');
+
 console.log('\nHelpers');
 ok(shortTitle('Advanced Pipe Stress Engineering Course in Mumbai: Complete Career Guide (2026) - Trinkets Institute') === 'Advanced Pipe Stress Engineering Course in Mumbai | Trinkets Institute'.slice(0, 0) + 'Advanced Pipe Stress Engineering Course in Mumbai', 'very long title → keyword part');
 ok(trimDescription('A'.repeat(120) + '. ' + 'B'.repeat(80)).endsWith('.'), 'long description ends at a sentence');

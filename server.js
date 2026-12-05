@@ -50,10 +50,13 @@ app.use(cookieParser());
 
 // ── theme demo pages: 301 to the closest real page (lib/removed.js) ──
 app.use(require('./lib/removed').middleware);
+// sign-in, account and admin pages stay out of search results
+app.use((req, res, next) => { if (require('./lib/removed').isPrivate(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 
 // ── sitemaps & robots.txt of the copied site (before static files, so a
 //    stray saved copy can never shadow them) ─────────────────────
 app.use(mirror.sitemaps);
+app.use(require('./routes/llms'));                  // /llms.txt for AI assistants
 
 // ── static files ──────────────────────────────────────────────
 // ./public holds the copy of the WordPress site's assets (npm run mirror) and

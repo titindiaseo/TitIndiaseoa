@@ -59,7 +59,7 @@ router.get('/sitemap/', (req, res) => {
       .map(([slug, p]) => ({ slug, title: pageTitle(p.course, p.city) }))
       .sort((a, b) => a.title.localeCompare(b.title)),
   }));
-  res.render('sitemap', { meta: { title: 'Sitemap' }, staticPages: STATIC_PAGES, groups, posts });
+  res.render('sitemap', { meta: { title: 'Sitemap', description: 'Every page on the Trinkets Institute of Technology website: courses by city and category, blog articles, and pages about the institute in Mulund, Mumbai.' }, staticPages: STATIC_PAGES, groups, posts });
 });
 
 module.exports = router;

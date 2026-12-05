@@ -59,7 +59,7 @@ const FILES = {
 };
 ['/wp-content/uploads/2024/02/logo.png', '/wp-content/uploads/2025/05/esc.jpg', '/wp-content/uploads/a.jpg', '/wp-content/uploads/a-300.jpg', '/wp-content/uploads/a-600.jpg', '/wp-content/uploads/hero.jpg', '/wp-content/uploads/bg.png', '/wp-content/uploads/staad-pro-course-in-hyderabad.jpg', '/wp-content/uploads/piping-engineering-course-in-mumbai.jpg', '/wp-content/uploads/hvac-engineering-course-in-pune.jpg'].forEach((f) => { FILES[f] = 'IMG'; });
 const sitemapIndex = `<?xml version="1.0"?><?xml-stylesheet type="text/xsl" href="//localhost:${SRC_PORT}/main-sitemap.xsl"?><sitemapindex><sitemap><loc>${SRC}/page-sitemap.xml</loc></sitemap></sitemapindex>`;
-const pageSitemap = `<?xml version="1.0"?><urlset>${['/', '/about-us/', '/contact/', '/courses/', '/courses/piping-engineering-course-in-mumbai/', '/home-university-learnpress/'].map((u) => `<url><loc>${SRC}${u}</loc></url>`).join('')}</urlset>`;
+const pageSitemap = `<?xml version="1.0"?><urlset>${['/', '/about-us/', '/contact/', '/courses/', '/courses/piping-engineering-course-in-mumbai/', '/home-university-learnpress/', '/cart/', '/my-account/', '/reset-password/'].map((u) => `<url><loc>${SRC}${u}</loc></url>`).join('')}</urlset>`;
 
 const fake = http.createServer((req, res) => {
   const p = req.url.split('?')[0];
@@ -148,6 +148,7 @@ const fake = http.createServer((req, res) => {
   r = await get('/main-sitemap.xsl'); ok(r.status === 200 && (r.headers.get('content-type') || '').startsWith('text/xsl'), 'sitemap stylesheet served (formatted view in browser)');
   r = await get('/page-sitemap.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/courses/`), 'child sitemap served with this domain');
   ok(!html.includes('home-university-learnpress') && html.includes(`${base}/about-us/`), 'theme demo pages left out of the sitemap');
+  ok(!html.includes('/cart/') && !html.includes('/my-account/') && !html.includes('/reset-password/'), 'shop and account pages left out of the sitemap');
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(r.status === 200 && html.includes(`${base}/page-sitemap.xml`), 'sitemap index served with this domain');
   ok(!html.includes('category-sitemap.xml'), 'category sitemap left out of the index');
   r = await get('/category-sitemap.xml'); ok(r.status === 410, '/category-sitemap.xml → 410 Gone');
@@ -156,6 +157,9 @@ const fake = http.createServer((req, res) => {
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(!html.includes(`localhost:${SRC_PORT}`) && html.includes('xml-stylesheet') && html.includes(`${base}/page-sitemap.xml`), 'sitemap index: original layout, links to this server');
   r = await get('/no-such-page/'); html = await r.text(); ok(r.status === 404 && html.includes('Oops! Page not found'), 'WordPress 404 page used');
   r = await get('/admin/'); ok(r.status === 302, 'app pages (admin) still handled by the app');
+  r = await get('/cart/'); ok(r.status === 301 && r.headers.get('location') === '/', 'old shop page /cart/ → 301 home');
+  r = await get('/login/'); ok((r.headers.get('x-robots-tag') || '').includes('noindex'), 'sign-in page has noindex');
+  r = await get('/llms.txt'); html = await r.text(); ok(r.status === 200 && html.startsWith('# Trinkets Institute of Technology') && html.includes('ISO 9001:2015') && !html.includes('Lorem ipsum'), '/llms.txt built from site data');
 
   console.log('\nCourse search');
   r = await get('/courses/?search_query=piping&tpc_lp_course_filter=all'); html = await r.text();
