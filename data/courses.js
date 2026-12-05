@@ -202,7 +202,7 @@ const BASE_COURSES = [
   sw('spi', 'SPI (SmartPlant Instrumentation)', 'spi-smartplant-instrumentation', ['spi-course'], '2025/05/spi-course-590x430.jpg', true,
     'Instrument engineering database, datasheets, wiring and loop diagrams with SPI (INtools).',
     ['SPI Overview & Domain Setup', 'Instrument Index Module', 'Process Data Module', 'Specifications / Datasheets', 'Calculation Module', 'Wiring Module', 'Loop Drawings', 'Hook-ups', 'Browsers & Reports', 'Administration Basics'], ['SPI Engineer', 'Instrumentation Design Engineer', 'SPI Administrator']),
-  sw('caesar-ii', 'CEASER II', 'ceaser-ii', ['caesar-ii-course'], '2025/05/Caesar-590x422.webp', true,
+  sw('caesar-ii', 'CAESAR II', 'ceaser-ii', ['caesar-ii-course'], '2025/05/Caesar-590x422.webp', true,
     'Pipe stress analysis with CAESAR II to ASME B31 codes.',
     ['Pipe Stress Fundamentals', 'CAESAR II Interface', 'Piping Input', 'Restraints & Boundary Conditions', 'Load Cases', 'Static Analysis', 'Code Compliance Reports', 'Nozzle Loads', 'Spring Hanger Design', 'Flange Leakage', 'Wind & Seismic Loads', 'Dynamic Analysis Introduction'], ['Pipe Stress Engineer', 'Piping Engineer']),
   sw('staad-pro', 'STAAD Pro', 'staad-pro', ['staad-pro-course'], '2025/05/Staad-Pro-590x430.png', true,

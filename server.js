@@ -50,6 +50,7 @@ app.use(cookieParser());
 
 // ── theme demo pages: 301 to the closest real page (lib/removed.js) ──
 app.use(require('./lib/removed').middleware);
+app.use(require('./lib/listings').middleware);   // course list pages past the last page
 // sign-in, account and admin pages stay out of search results
 app.use((req, res, next) => { if (require('./lib/removed').isPrivate(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 

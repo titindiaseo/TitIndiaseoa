@@ -17,7 +17,9 @@ const STATIC_PAGES = ['/', '/about-us/', '/our-courses/', '/our-courses/pg-diplo
   '/our-courses/design-and-drafting-courses/', '/courses/', '/corporate-training/', '/services/', '/placements/', '/gallery-awards/',
   '/testimonials/', '/contact/', '/blog/', '/disclaimer/', '/privacy-policy/', '/terms-conditions/'];
 
-const courseSlugs = () => [...coursePages.keys()];
+const { isKeptCourse } = require('../lib/removed');
+// only the course pages that stay after the consolidation (the other city pages 301)
+const courseSlugs = () => [...coursePages.keys()].filter(isKeptCourse);
 const CHUNK = Math.ceil(courseSlugs().length / 3);
 
 function urlset(urls) {
@@ -55,7 +57,7 @@ router.get('/robots.txt', (req, res) => {
 router.get('/sitemap/', (req, res) => {
   const groups = Object.values(CATEGORIES).map((cat) => ({
     cat,
-    items: [...coursePages.entries()].filter(([, p]) => p.course.category === cat.id)
+    items: [...coursePages.entries()].filter(([s, p]) => p.course.category === cat.id && isKeptCourse(s))
       .map(([slug, p]) => ({ slug, title: pageTitle(p.course, p.city) }))
       .sort((a, b) => a.title.localeCompare(b.title)),
   }));

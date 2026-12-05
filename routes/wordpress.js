@@ -14,6 +14,7 @@ const { parse } = require('node-html-parser');
 const store = require('../lib/store');
 const mailer = require('../lib/mailer');
 const mirror = require('../lib/mirror');
+const removed = require('../lib/removed');
 const { check } = require('../lib/validate');
 const auth = require('./auth');
 const { pages: coursePages } = require('../data/courses');
@@ -174,7 +175,7 @@ router.get('/courses/', (req, res, next) => {
   const grid = root.querySelector('.edubin-course-archive') || root.querySelector('.learn-press-courses');
   if (!grid) return next();
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits = mirror.state.cards.filter((c) => words.every((w) => c.title.toLowerCase().includes(w)));
+  const hits = mirror.state.cards.filter((c) => words.every((w) => c.title.toLowerCase().includes(w)) && !removed.targetFor(String(c.href).replace(/^\{\{ORIGIN\}\}/, '')));
   grid.set_content(hits.length ? hits.map((c) => c.html).join('\n') : `<div style="padding:30px 15px;width:100%"><p>No courses found for “${esc(q)}”.</p></div>`);
   root.querySelectorAll('.learn-press-pagination, .navigation.pagination, .edubin-pagination, nav.pagination, .page-numbers').forEach((n) => n.remove());
   root.querySelectorAll('input[name="search_query"]').forEach((i) => i.setAttribute('value', q));

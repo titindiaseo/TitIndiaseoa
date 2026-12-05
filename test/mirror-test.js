@@ -42,10 +42,10 @@ const PAGES = {
   '/about-us/': head('About') + '<main><h1>About Trinkets</h1></main>' + foot,
   '/contact/': head('Contact') + '<main><form class="wpforms-form" data-formid="19413"><div id="wpforms-19413-field_1-container" class="wpforms-field wpforms-field-name"><label class="wpforms-field-label">Full Name</label></div></form></main>' + foot,
   '/courses/': head('Courses') + `<main><form class="edubin-archive-course-search-form" action="${SRC}/courses/"><input name="search_query"></form><div class="edubin-lms-courses-grid edubin-row edubin-course-archive">${card('staad-pro-course-in-hyderabad', 'STAAD Pro Course in Hyderabad')}${card('piping-engineering-course-in-mumbai', 'Piping Engineering Course in Mumbai')}</div><nav class="navigation pagination"><a class="page-numbers" href="${SRC}/courses/page/2/">2</a></nav></main>` + foot,
-  '/courses/page/2/': head('Courses 2') + `<main><div class="edubin-lms-courses-grid edubin-row edubin-course-archive">${card('hvac-engineering-course-in-pune', 'HVAC Engineering Course in Pune')}</div></main>` + foot,
+  '/courses/page/2/': head('Courses 2') + `<main><div class="edubin-lms-courses-grid edubin-row edubin-course-archive">${card('hvac-engineering-course-in-thane', 'HVAC Engineering Course in Thane')}</div></main>` + foot,
   '/courses/piping-engineering-course-in-mumbai/': head('#1 Piping Engineering Course in Mumbai') + '<main><h1>Piping Engineering Course in Mumbai</h1></main>' + foot,
   '/courses/staad-pro-course-in-hyderabad/': head('STAAD') + '<main>STAAD</main>' + foot,
-  '/courses/hvac-engineering-course-in-pune/': head('HVAC') + '<main>HVAC</main>' + foot,
+  '/courses/hvac-engineering-course-in-thane/': head('HVAC') + '<main>HVAC</main>' + foot,
   '/blog/page/2/': head('Blog 2') + '<main>Older</main>' + foot,
   '/home-university-learnpress/': head('Theme demo') + '<main>Demo page</main>' + foot,
 };
@@ -57,7 +57,7 @@ const FILES = {
   '/wp-content/plugins/elementor/lazy-chunk.js': '/* only loaded at runtime */',
   '/wp-content/themes/edubin/fonts/f.woff2': 'FONT',
 };
-['/wp-content/uploads/2024/02/logo.png', '/wp-content/uploads/2025/05/esc.jpg', '/wp-content/uploads/a.jpg', '/wp-content/uploads/a-300.jpg', '/wp-content/uploads/a-600.jpg', '/wp-content/uploads/hero.jpg', '/wp-content/uploads/bg.png', '/wp-content/uploads/staad-pro-course-in-hyderabad.jpg', '/wp-content/uploads/piping-engineering-course-in-mumbai.jpg', '/wp-content/uploads/hvac-engineering-course-in-pune.jpg'].forEach((f) => { FILES[f] = 'IMG'; });
+['/wp-content/uploads/2024/02/logo.png', '/wp-content/uploads/2025/05/esc.jpg', '/wp-content/uploads/a.jpg', '/wp-content/uploads/a-300.jpg', '/wp-content/uploads/a-600.jpg', '/wp-content/uploads/hero.jpg', '/wp-content/uploads/bg.png', '/wp-content/uploads/staad-pro-course-in-hyderabad.jpg', '/wp-content/uploads/piping-engineering-course-in-mumbai.jpg', '/wp-content/uploads/hvac-engineering-course-in-thane.jpg'].forEach((f) => { FILES[f] = 'IMG'; });
 const sitemapIndex = `<?xml version="1.0"?><?xml-stylesheet type="text/xsl" href="//localhost:${SRC_PORT}/main-sitemap.xsl"?><sitemapindex><sitemap><loc>${SRC}/page-sitemap.xml</loc></sitemap></sitemapindex>`;
 const pageSitemap = `<?xml version="1.0"?><urlset>${['/', '/about-us/', '/contact/', '/courses/', '/courses/piping-engineering-course-in-mumbai/', '/home-university-learnpress/', '/cart/', '/my-account/', '/reset-password/'].map((u) => `<url><loc>${SRC}${u}</loc></url>`).join('')}</urlset>`;
 
@@ -112,7 +112,7 @@ const fake = http.createServer((req, res) => {
     ok(r.status === 200 && x.includes(`${base}/page-sitemap.xml`) && x.includes(`${base}/lp_course-sitemap.xml`), '[blocked] sitemap index built from copied pages');
     ok(!x.includes('Forbidden') && !x.includes(`localhost:${SRC_PORT}`), '[blocked] no raw/forbidden copy served');
     r = await fetch(base + '/lp_course-sitemap.xml'); x = await r.text();
-    ok(x.includes(`${base}/courses/piping-engineering-course-in-mumbai/`) && x.includes(`${base}/courses/hvac-engineering-course-in-pune/`), '[blocked] course sitemap lists course pages');
+    ok(x.includes(`${base}/courses/piping-engineering-course-in-mumbai/`) && x.includes(`${base}/courses/hvac-engineering-course-in-thane/`), '[blocked] course sitemap lists course pages');
     r = await fetch(base + '/page-sitemap.xml'); x = await r.text();
     ok(x.includes(`<loc>${base}/</loc>`) && x.includes(`${base}/about-us/`) && !x.includes('__404') && !x.includes('/courses/page/2/'), '[blocked] page sitemap lists pages (no 404 / pagination)');
     r = await fetch(base + '/robots.txt'); ok((await r.text()).includes(`Sitemap: ${base}/sitemap_index.xml`), '[blocked] robots.txt points to sitemap');
@@ -157,6 +157,9 @@ const fake = http.createServer((req, res) => {
   r = await get('/sitemap_index.xml'); html = await r.text(); ok(!html.includes(`localhost:${SRC_PORT}`) && html.includes('xml-stylesheet') && html.includes(`${base}/page-sitemap.xml`), 'sitemap index: original layout, links to this server');
   r = await get('/no-such-page/'); html = await r.text(); ok(r.status === 404 && html.includes('Oops! Page not found'), 'WordPress 404 page used');
   r = await get('/admin/'); ok(r.status === 302, 'app pages (admin) still handled by the app');
+  r = await get('/courses/staad-pro-course-in-hyderabad/'); ok(r.status === 301 && r.headers.get('location') === '/courses/staad-pro-course-in-mumbai/', 'consolidated city page → 301 main course page');
+  r = await get('/courses/page/2/'); ok(r.status === 301 && r.headers.get('location') === '/courses/', 'course list page past the new last page → 301 /courses/');
+  r = await get('/courses/'); html = await r.text(); ok(html.includes('HVAC Engineering Course in Thane') && !html.includes('STAAD Pro Course in Hyderabad') && !html.includes('page-numbers'), 'course list rebuilt from the pages that stay');
   r = await get('/cart/'); ok(r.status === 301 && r.headers.get('location') === '/', 'old shop page /cart/ → 301 home');
   r = await get('/login/'); ok((r.headers.get('x-robots-tag') || '').includes('noindex'), 'sign-in page has noindex');
   r = await get('/llms.txt'); html = await r.text(); ok(r.status === 200 && html.startsWith('# Trinkets Institute of Technology') && html.includes('ISO 9001:2015') && !html.includes('Lorem ipsum'), '/llms.txt built from site data');
@@ -165,7 +168,7 @@ const fake = http.createServer((req, res) => {
   r = await get('/courses/?search_query=piping&tpc_lp_course_filter=all'); html = await r.text();
   ok(html.includes('Piping Engineering Course in Mumbai') && !html.includes('STAAD Pro Course in Hyderabad'), 'search filters course cards');
   ok(!html.includes('page-numbers') && html.includes('value="piping"'), 'pagination removed, search box keeps query');
-  r = await get('/courses/?search_query=hvac'); ok((await r.text()).includes('HVAC Engineering Course in Pune'), 'search finds cards from page 2');
+  r = await get('/courses/?search_query=hvac'); ok((await r.text()).includes('HVAC Engineering Course in Thane'), 'search finds cards from page 2');
   r = await get('/courses/?search_query=zzz'); ok((await r.text()).includes('No courses found'), 'no-results message');
 
   console.log('\nWPForms (same request the real WPForms script sends)');

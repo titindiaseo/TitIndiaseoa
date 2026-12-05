@@ -278,3 +278,26 @@ body.single-lp_course .curriculum-container button[type=submit]:hover {
 @media (max-width: 767px) {
   .edubin-slider .content-box h1.tit-home-h1 { font-size: 15px; margin-bottom: 8px; }
 }
+
+/* Course pages (lib/seo.js courseBlock): how to join + the course in other cities */
+.tit-course-cities {
+  max-width: 1200px;
+  margin: 10px auto 40px;
+  padding: 28px 30px;
+  background: #f5f8fc;
+  border-radius: 10px;
+  color: #333;
+}
+.tit-course-cities h2 { font-size: 24px; line-height: 1.3; margin: 0 0 12px; color: #0f2c5b; }
+.tit-course-cities h2 + p { margin-top: 0; }
+.tit-course-cities p { margin: 0 0 10px; line-height: 1.7; }
+.tit-course-cities p + h2, .tit-course-cities p:last-of-type + h2 { margin-top: 24px; }
+.tit-course-cities a { color: #1658b3; }
+.tit-city-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 20px; }
+.tit-city-links li { margin: 0; }
+.tit-city-links a { text-decoration: none; }
+.tit-city-links a:hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  .tit-course-cities { margin: 10px 15px 30px; padding: 20px 18px; }
+  .tit-course-cities h2 { font-size: 20px; }
+}

@@ -113,5 +113,9 @@ o = enhance(blog, '/blog/', 7);
 ok(!/Demo post|Related demo|Photography|WordPress|BBA/.test(o), 'demo post cards, demo categories and demo tags removed');
 ok(o.includes('Real post') && o.includes('Uncategorized') && o.includes('>Piping<'), 'real posts, categories and tags kept');
 
+console.log('\nConsolidated course pages');
+const article = enhance(`<!DOCTYPE html><html><head><title>Course in Thane</title></head><body class="single single-lp_course"><div class="post-29726 lp_course type-lp_course hentry"><h1>Advance Pipe Stress Engineering Course in Thane</h1><p>See also the <a href="{{ORIGIN}}/courses/staad-pro-course-in-hyderabad/">STAAD Pro course</a>.</p></div></body></html>`, '/courses/advance-pipe-stress-engineering-course-in-thane/', 3);
+ok(article.includes('<h1>Advance Pipe Stress Engineering Course in Thane</h1>') && article.includes('href="{{ORIGIN}}/courses/staad-pro-course-in-mumbai/"'), 'a page linking to a consolidated city page keeps its content; the link points at the main course page');
+
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nAll enhancement checks passed ✔');
 process.exit(failures ? 1 : 0);

@@ -284,3 +284,120 @@ After the fixes below, the same crawl was run against the new code on a local se
    - Bing powers ChatGPT search and Copilot.
    - Listings on education directories (Shiksha, Collegedunia, Justdial, Sulekha) with the same name, address and phone.
 7. **http://www.titindia.com takes 2 redirects** (to https://www, then to https://titindia.com). Minor. In Vercel → Domains, point www straight at titindia.com.
+
+---
+
+## 7. Course pages – content review (5 Dec 2026)
+
+**What was checked:**
+- All 472 course pages, including the example /courses/staad-pro-course-in-hyderabad/.
+- Main text with the menu, header and footer removed.
+- Text overlap between pages, with the city name masked.
+- Internal links from a full crawl.
+- The FAQ shown on the page and recurring errors.
+
+### 7.1 Why most course pages do not rank
+
+**1. The city pages are copies.** For 15 of the 19 courses that have city pages, the pages are word-for-word the same apart from the city name (median overlap 100%). For example, /courses/staad-pro-course-in-hyderabad/ and /courses/staad-pro-course-in-mumbai/ are the same 1,215 words. Half of all course pages contain no text that appears nowhere else on the site.
+- Google shows one version of duplicated pages and filters out the rest.
+- Its spam policy names "pages for different cities that funnel users to one place" as **doorway pages**. These can pull down the whole site, not only the copies.
+
+**2. The pages say "in Hyderabad" but give a Hyderabad visitor no real Hyderabad information.**
+- They say "TIT's Mulund campus connects you to this ecosystem" (254 non-Mumbai pages mention Mulund this way).
+- There are no Hyderabad batch details, students, employers or reviews.
+
+**3. Weak internal links.** City pages were linked only from the /courses/ listings: 4 internal links each, against 627 for the Mumbai pages in the menu.
+
+**4. Claims that can hurt trust, and AI answers:**
+
+| Claim | Pages |
+|---|---|
+| "Bentley / Hexagon / AVEVA-authorized certificates" (true only if TIT is an authorised training partner) | 174 |
+| "100% Placement Guarantee" or "100% Job Guarantee" in the title, while the same pages say "80% success rate" | 13 |
+| "100% placement / job" claims of any kind | 81 |
+| FAQ answers about other institutes: "₹15,000 to ₹40,000 depending on the institute", "most reputed institutes in Hyderabad…" | 382 |
+
+Answer engines would quote these FAQ answers as TIT's own fee and policy.
+
+**5. Mistakes:**
+- "CEASAR II" and "CEASER II" (22 + 22 pages) instead of CAESAR II;
+- "100% Placement Supports" / "Jobs Supports" in about 110 titles.
+
+### 7.2 Fixed in code
+- CAESAR II spelling corrected:
+  - on every page;
+  - in the course list (`data/courses.js`), so enquiry forms show the correct name;
+  - in the WPForms choices.
+- "Supports" corrected to "Support" in titles and og:/twitter: titles.
+- New "<Course> course in other cities" block before the FAQ on 431 course pages. It links to the main course page and to every other city page for that course. Internal links per course page went from 4 to 26 (median).
+- FAQ answers written about other institutes are dropped. TIT's own answers on duration, certificate, fees, location and online batches take their place. FAQ markup now only carries TIT's answers.
+
+### 7.3 What it takes to rank the course pages – decision needed
+Code cannot make 463 copies rank. Choose one:
+
+**A. Consolidate (fastest, safest).** Keep:
+- the ~49 main course pages;
+- the cities students can really attend: Mumbai, Thane, Navi Mumbai;
+- an "Online" page per course;
+- Chennai, if the Chennai branch runs the course.
+
+301 the other city pages to the main course page. Rankings then build on fewer, stronger pages, and the main pages can target "online" and "near me" searches.
+
+**B. Make each city page useful (slow, ongoing).** Start with the 20–30 course + city pairs with real demand (Search Console impressions show which). Give each page about 400–600 words of its own:
+- online batch timings;
+- students from that city who joined and where they work;
+- local employers that hire for the skill;
+- a fee for online students;
+- a real review.
+
+Noindex the rest until they are written.
+
+**Facts needed from the institute (for either option):**
+1. Real fees, or a fee range, and the duration for each course.
+2. Is TIT an authorised training partner of Bentley, Hexagon, AVEVA or Autodesk? If not, the "authorized certificate" wording should go.
+3. Should "100% Placement / Job Guarantee" stay in titles? It conflicts with the "80% success rate" on the same pages.
+4. Which courses run at the Chennai and Ludhiana branches?
+5. Faculty names and experience for each course. Named experts help E-E-A-T and AI answers.
+
+### 7.4 Decision: consolidate (option A) – done in code
+**Kept – 74 course pages:**
+- 45 Mumbai pages;
+- 19 Navi Mumbai pages;
+- 8 Thane pages;
+- the online piping engineering page;
+- /courses/spi-smartplant-instrumentation/.
+
+The list is `KEEP_CITIES` in `lib/removed.js`.
+
+**Redirected – 398 city pages:**
+- They 301 to the main course page, e.g. /courses/staad-pro-course-in-hyderabad/ → /courses/staad-pro-course-in-mumbai/.
+- No redirect chains, and every target page exists.
+- The three old electrical pages (Chennai, Nashik, Surat) go to the Mumbai electrical page.
+- Chennai pages are redirected for now. If the Chennai branch teaches a course, add `'chennai'` to `KEEP_CITIES` to bring those pages back.
+
+**What changes with it:**
+- **Sitemaps** list 118 URLs instead of 513. The /sitemap/ page lists only the pages that stay.
+- **Course lists** are rebuilt from the cards of the pages that stay, main course pages first:
+  - /courses/: 8 pages instead of 47;
+  - Software courses: 5 pages;
+  - PG Diploma: 3 pages.
+  - Old list pages past the end (e.g. /courses/page/20/) 301 to the first page.
+- **Links in menus, blog posts and the "other cities" block** point straight at the final page.
+- **Course search** only returns the pages that stay.
+
+**Local crawl after the change:**
+- 149 pages, against 627 before.
+- 0 broken or redirecting internal links.
+- 0 duplicate titles; every page has one H1.
+- Duplicate descriptions are only on noindex tag and author pages.
+
+**After deploy:**
+- Submit /sitemap_index.xml again in Search Console.
+- Expect Google to take a few weeks to drop the old city URLs.
+
+**Still needed for the kept pages:** the Navi Mumbai and Thane pages are still copies of the Mumbai text. Give each its own section, such as:
+- travel time from Navi Mumbai or Thane to Mulund;
+- students from that area;
+- batch timings that suit commuters.
+
+Otherwise Google will still treat them as duplicates of the Mumbai page.

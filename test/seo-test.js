@@ -85,6 +85,17 @@ o = seo(`<html><head><title>About</title></head><body><div class="e-con"><div cl
 <div class="elementor-element elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-con"><h2>Meet our Teachers</h2><div class="elementor-element elementor-invisible elementor-widget elementor-widget-edubin-teacher-addons"><div class="elementor-widget-container"><div class="teacher"><a href="https://thepixelcurve.com/edubin/lp/team-single/"><img src="https://thepixelcurve.com/x.jpg"></a><h4>Damian Green</h4><span>Chairman</span></div></div></div></div></div><h1>About</h1></body></html>`, '/about-us/');
 ok(!o.includes('thepixelcurve') && !o.includes('Damian Green') && !o.includes('Meet our Teachers') && o.includes('<h2>Our story</h2>') && o.includes('</div><h1>About</h1>'), 'hidden theme demo team removed, real content kept');
 
+console.log('\nCourse city pages');
+o = seo(`<!DOCTYPE html><html><head><title>Best CAESAR II Course in Hyderabad | 100% Placement Supports</title><meta property="og:title" content="Best CAESAR II Course in Hyderabad | 100% Jobs Supports" /></head><body class="single single-lp_course"><h1>CAESAR II Course in Hyderabad</h1><p>Pair it with the CEASAR II and CEASER II tools.</p><section class="tit-faq" id="faq"></section></body></html>`, '/courses/caesar-ii-course-in-hyderabad/');
+ok(!/CEAS[AE]R/.test(o) && o.includes('the CAESAR II and CAESAR II tools'), 'CAESAR misspellings corrected');
+ok(o.includes('| 100% Placement Support</title>') && o.includes('100% Job Support"'), '"Supports" grammar fixed in title and og:title');
+const block = (o.match(/<section class="tit-course-cities">[\s\S]*?<\/section>/) || [''])[0];
+ok(block && o.indexOf('tit-course-cities') < o.indexOf('class="tit-faq"'), 'other-cities block placed before the FAQ');
+ok(block.includes(`href="${O}/courses/caesar-ii-course-in-mumbai/"`) && block.includes('/courses/caesar-ii-course-in-navi-mumbai/') && !block.includes('caesar-ii-course-in-pune/') && !block.includes('caesar-ii-course-in-hyderabad/'), 'links to the main course page and the kept cities only, not to itself');
+const { faqsFor } = require('../data/faqs');
+const f = faqsFor('/courses/staad-pro-course-in-hyderabad/', [{ q: 'What is the fee structure for the STAAD Pro course in Hyderabad?', a: '<p>The fee typically ranges between ₹15,000 to ₹40,000, depending on the institute.</p>' }, { q: 'What is STAAD Pro?', a: '<p>Structural design software.</p>' }]);
+ok(f.length === 12 && f[0].q === 'What is STAAD Pro?' && !f.some((x) => /15,000/.test(x.a)), 'FAQ answers about other institutes replaced by TIT answers');
+
 console.log('\nHelpers');
 ok(shortTitle('Advanced Pipe Stress Engineering Course in Mumbai: Complete Career Guide (2026) - Trinkets Institute') === 'Advanced Pipe Stress Engineering Course in Mumbai | Trinkets Institute'.slice(0, 0) + 'Advanced Pipe Stress Engineering Course in Mumbai', 'very long title → keyword part');
 ok(trimDescription('A'.repeat(120) + '. ' + 'B'.repeat(80)).endsWith('.'), 'long description ends at a sentence');

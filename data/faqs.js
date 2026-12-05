@@ -93,6 +93,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
  * @param {{q:string, a:string}[]} existing  questions already on the page (answer = HTML)
  * @returns {{q:string, a:string}[]} 12 items, answers as HTML
  */
+// Old WordPress answers written about "institutes in <city>" in general (other institutes' fees,
+// "depending on the institute"): answer engines would quote them as TIT's answer, so they are replaced.
+const THIRD_PARTY = /depending on the (training )?institute|most (reputed )?institutes|institutes in [A-Z]|varies (from|between) institutes|₹\s?[\d,]+\s*(to|-|–)\s*₹/i;
+const plain = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&#8377;|&#x20b9;/gi, '₹');
+
 function faqsFor(urlPath, existing = []) {
   const c = loadCustom()[urlPath];
   if (Array.isArray(c) && c.length) return c.slice(0, 12).map((x) => ({ q: x.q, a: /<[a-z]/i.test(x.a) ? x.a : `<p>${esc(x.a)}</p>` }));
@@ -101,7 +106,7 @@ function faqsFor(urlPath, existing = []) {
   const page = slug && coursePages.get(slug);
   const pool = page ? coursePool(page.course, page.city) : GENERIC;
 
-  const out = existing.slice(0, 12);
+  const out = existing.filter((e) => !THIRD_PARTY.test(plain(e.a))).slice(0, 12);
   const covered = new Set();
   for (const e of out) for (const [t, re] of Object.entries(TOPICS)) if (re.test(e.q)) covered.add(t);
   for (const [topic, q, a] of pool) {
