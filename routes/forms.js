@@ -66,7 +66,7 @@ router.post('/api/enquiry', limiter, async (req, res, next) => {
     if (!ok) return reply(req, res, 422, { ok: false, message: 'Please correct the highlighted fields.', errors });
 
     await store.insert('enquiries', { ...data, status: 'new', ...meta(req) });
-    mailer.notifyAdmin(`New Course Enquiry – ${data.course}`, { Name: data.name, Phone: data.phone, Email: data.email, Course: data.course, Page: meta(req).page }, data.email);
+    await mailer.notifyAdmin(`New Course Enquiry – ${data.course}`, { Name: data.name, Phone: data.phone, Email: data.email, Course: data.course, Page: meta(req).page }, data.email);
     return reply(req, res, 200, { ok: true, message: 'Thank you! Your enquiry has been submitted. Our counsellor will contact you shortly.' });
   } catch (e) { next(e); }
 });
@@ -85,7 +85,7 @@ router.post('/api/contact', limiter, async (req, res, next) => {
     if (!ok) return reply(req, res, 422, { ok: false, message: 'Please correct the highlighted fields.', errors });
 
     await store.insert('contacts', { ...data, status: 'new', ...meta(req) });
-    mailer.notifyAdmin('New Contact Form Message', { Name: `${data.first_name} ${data.last_name}`, Email: data.email, Mobile: data.mobile, Message: data.message }, data.email);
+    await mailer.notifyAdmin('New Contact Form Message', { Name: `${data.first_name} ${data.last_name}`, Email: data.email, Mobile: data.mobile, Message: data.message }, data.email);
     return reply(req, res, 200, { ok: true, message: 'Thanks for contacting us! We will get back to you soon.' });
   } catch (e) { next(e); }
 });
@@ -106,7 +106,7 @@ router.post('/api/curriculum', limiter, async (req, res, next) => {
 
     const title = pageTitle(page.course, page.city);
     const row = await store.insert('curriculum_requests', { ...data, course: title, courseSlug: slug, status: 'new', ...meta(req) });
-    mailer.notifyAdmin(`Curriculum Download – ${title}`, { Name: data.full_name, Email: data.email, Mobile: data.mobile, Course: title }, data.email);
+    await mailer.notifyAdmin(`Curriculum Download – ${title}`, { Name: data.full_name, Email: data.email, Mobile: data.mobile, Course: title }, data.email);
     const url = `/courses/${slug}/curriculum/?r=${row.id}`;
     if (wantsJson(req)) return res.json({ ok: true, message: 'Thank you! Your curriculum is ready.', download: url });
     return res.redirect(303, url);
@@ -128,7 +128,7 @@ router.post('/api/corporate', limiter, async (req, res, next) => {
     if (!ok) return reply(req, res, 422, { ok: false, message: 'Please correct the highlighted fields.', errors });
 
     await store.insert('corporate', { ...data, status: 'new', ...meta(req) });
-    mailer.notifyAdmin(`Corporate Training Enquiry – ${data.company}`, { Name: data.name, Company: data.company, Email: data.email, Phone: data.phone, 'Team size': data.team_size, Requirement: data.requirement }, data.email);
+    await mailer.notifyAdmin(`Corporate Training Enquiry – ${data.company}`, { Name: data.name, Company: data.company, Email: data.email, Phone: data.phone, 'Team size': data.team_size, Requirement: data.requirement }, data.email);
     return reply(req, res, 200, { ok: true, message: 'Thank you! Our corporate training team will contact you shortly.' });
   } catch (e) { next(e); }
 });

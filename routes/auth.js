@@ -63,7 +63,7 @@ async function registerUser({ username, email, password, confirm }) {
     username: data.username, email: data.email.toLowerCase(), name: data.username, role: 'student',
     passwordHash: await bcrypt.hash(data.password, 10),
   });
-  mailer.send({ to: user.email, subject: 'Welcome to Trinkets Institute of Technology', html: `<p>Hi ${user.username},</p><p>Your account has been created. You can sign in at <a href="${BASE_URL()}/login/">${BASE_URL()}/login/</a>.</p>` });
+  await mailer.send({ to: user.email, subject: 'Welcome to Trinkets Institute of Technology', html: `<p>Hi ${user.username},</p><p>Your account has been created. You can sign in at <a href="${BASE_URL()}/login/">${BASE_URL()}/login/</a>.</p>` });
   return { ok: true, user };
 }
 

@@ -99,27 +99,28 @@ async function wpformsSubmit(req, res) {
   }
 
   const meta = { formId, page: pageUrl.replace(/^https?:\/\/[^/]+/, ''), pageTitle, ip: req.ip, userAgent: (req.get('user-agent') || '').slice(0, 300), status: spam ? 'spam' : 'new', ...(spam ? { spam: true } : {}) };
-  const notify = (...a) => { if (!spam) mailer.notifyAdmin(...a); };
+  // awaited: on Vercel nothing runs after the response is sent
+  const notify = (...a) => (spam ? null : mailer.notifyAdmin(...a));
   let extraHtml = '';
 
   {
     if (map.kind === 'contact') {
       await store.insert('contacts', { first_name: first, last_name: last, email: data.email, mobile: data.phone, message: data.message, ...meta });
-      notify('New Contact Form Message', { Name: data.name, Email: data.email, Mobile: data.phone, Message: data.message, Page: meta.page }, data.email);
+      await notify('New Contact Form Message', { Name: data.name, Email: data.email, Mobile: data.phone, Message: data.message, Page: meta.page }, data.email);
     } else if (map.kind === 'curriculum') {
       const slug = (meta.page.match(/^\/courses\/([^/]+)\/?/) || [])[1] || '';
       const row = await store.insert('curriculum_requests', { full_name: data.name, email: data.email, mobile: data.phone, course: data.course, courseSlug: slug, ...meta });
-      notify(`Curriculum Download – ${data.course}`, { Name: data.name, Email: data.email, Mobile: data.phone, Course: data.course, Page: meta.page }, data.email);
+      await notify(`Curriculum Download – ${data.course}`, { Name: data.name, Email: data.email, Mobile: data.phone, Course: data.course, Page: meta.page }, data.email);
       if (slug && coursePages.has(slug) && !mirror.state.forms[formId]?.confirmation) {
         extraHtml = `<p><a href="/courses/${esc(slug)}/curriculum/?r=${row.id}" target="_blank" rel="noopener"><strong>Click here to view / download the curriculum</strong></a></p>`;
       }
     } else if (map.kind === 'enquiry') {
       await store.insert('enquiries', { name: data.name, phone: data.phone, email: data.email, course: data.course, ...meta });
-      notify(`New Course Enquiry – ${data.course}`, { Name: data.name, Phone: data.phone, Email: data.email, Course: data.course, Page: meta.page }, data.email);
+      await notify(`New Course Enquiry – ${data.course}`, { Name: data.name, Phone: data.phone, Email: data.email, Course: data.course, Page: meta.page }, data.email);
     } else {
       const all = Object.fromEntries(Object.entries(fields).map(([id, v]) => [(def[id] && def[id].label) || `Field ${id}`, flat(v)]));
       await store.insert('enquiries', { name: data.name, phone: data.phone, email: data.email, course: data.course || '', fields: all, ...meta });
-      notify(`New Form Entry (form ${formId})`, { ...all, Page: meta.page }, data.email);
+      await notify(`New Form Entry (form ${formId})`, { ...all, Page: meta.page }, data.email);
     }
   }
 

@@ -8,6 +8,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const store = require('../lib/store');
+const mailer = require('../lib/mailer');
 const leads = require('../lib/leads');
 const chart = require('../lib/chart');
 const { check } = require('../lib/validate');
@@ -251,7 +252,18 @@ router.get('/settings/', superOnly, (req, res) => {
     forms,
     outbox: store.all('outbox').length,
     smtp: Boolean(process.env.SMTP_HOST),
+    lastMailError: store.all('outbox').filter((m) => m.error).slice(-1)[0] || null,
   });
+});
+
+// Send a test email to the lead-notification addresses and show the result
+router.post('/settings/test-email/', superOnly, async (req, res) => {
+  const to = mailer.adminTo();
+  if (!mailer.configured()) { flash(req, 'error', 'Email sending is not set up (no SMTP settings), so no test email was sent.'); return res.redirect(303, '/admin/settings/'); }
+  const r = await mailer.send({ to, subject: 'Test email – Trinkets Institute website', html: '<p>This is a test from Admin → Settings. New-lead emails will arrive like this one.</p>' });
+  if (r && r.error) flash(req, 'error', `The test email to ${to} failed: ${r.error}`);
+  else flash(req, 'success', `Test email sent to ${to}. Check the inbox (and the spam folder).`);
+  res.redirect(303, '/admin/settings/');
 });
 
 router.post('/settings/', superOnly, async (req, res) => {

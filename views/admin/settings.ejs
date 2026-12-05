@@ -9,6 +9,9 @@
       <input name="notifyEmails" value="<%= notify %>" placeholder="info@titindia.com, counsellor@titindia.com">
       <small class="adm-muted">Separate several addresses with commas.</small>
     </label>
+    <% if (smtp && lastMailError) { %>
+      <p class="adm-note adm-note--warn">The last email could not be sent (<%= lastMailError.failedAt ? new Date(lastMailError.failedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'date unknown' %>): <code><%= lastMailError.error %></code>. Check the SMTP settings in Vercel. With Gmail, SMTP_PASS must be an app password.</p>
+    <% } %>
     <% if (!smtp) { %>
       <p class="adm-note adm-note--warn">Email sending is not set up yet (no SMTP settings in <code>.env</code>), so notifications are not being emailed<%= outbox ? ` – ${outbox} are waiting in storage/outbox.json` : '' %>. All leads are still saved here in the dashboard.</p>
     <% } %>
@@ -34,6 +37,12 @@
   </section>
 
   <div class="adm-toolbar"><button class="adm-btn adm-btn--primary">Save settings</button></div>
+</form>
+
+<form method="post" action="/admin/settings/test-email/" class="adm-toolbar">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="adm-btn">Send a test email to the addresses above</button>
+  <small class="adm-muted">Save first if you changed the addresses.</small>
 </form>
 
 <%- include('_bottom') %>
